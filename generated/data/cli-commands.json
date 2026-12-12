@@ -269,7 +269,8 @@
       "options": [
         "--json",
         "--profile",
-        "--project"
+        "--project",
+        "--push"
       ]
     },
     {
