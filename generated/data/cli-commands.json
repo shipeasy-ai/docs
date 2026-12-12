@@ -102,6 +102,21 @@
       ]
     },
     {
+      "path": "shipeasy i18n diff",
+      "aliases": [],
+      "args": [],
+      "options": [
+        "--from",
+        "--json",
+        "--missing",
+        "--out",
+        "--project",
+        "--same-as-source",
+        "--stale",
+        "--to"
+      ]
+    },
+    {
       "path": "shipeasy i18n extract",
       "aliases": [],
       "args": [
