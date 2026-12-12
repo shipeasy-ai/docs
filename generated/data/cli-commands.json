@@ -102,6 +102,21 @@
       ]
     },
     {
+      "path": "shipeasy i18n diff",
+      "aliases": [],
+      "args": [],
+      "options": [
+        "--from",
+        "--json",
+        "--missing",
+        "--out",
+        "--project",
+        "--same-as-source",
+        "--stale",
+        "--to"
+      ]
+    },
+    {
       "path": "shipeasy i18n extract",
       "aliases": [],
       "args": [
@@ -116,6 +131,54 @@
         "--no-publish",
         "--profile",
         "--project"
+      ]
+    },
+    {
+      "path": "shipeasy i18n glossary",
+      "aliases": [],
+      "args": [],
+      "options": []
+    },
+    {
+      "path": "shipeasy i18n glossary archive",
+      "aliases": [],
+      "args": [
+        {
+          "name": "id",
+          "required": true,
+          "variadic": false
+        }
+      ],
+      "options": [
+        "--json",
+        "--project"
+      ]
+    },
+    {
+      "path": "shipeasy i18n glossary list",
+      "aliases": [],
+      "args": [],
+      "options": [
+        "--json",
+        "--profile",
+        "--project",
+        "--q"
+      ]
+    },
+    {
+      "path": "shipeasy i18n glossary set",
+      "aliases": [],
+      "args": [],
+      "options": [
+        "--do-not-translate",
+        "--file",
+        "--json",
+        "--note",
+        "--profile",
+        "--project",
+        "--style",
+        "--term",
+        "--translation"
       ]
     },
     {
@@ -200,6 +263,7 @@
       "options": [
         "--force",
         "--json",
+        "--needs-review",
         "--profile",
         "--project"
       ]
@@ -254,7 +318,8 @@
       "options": [
         "--json",
         "--profile",
-        "--project"
+        "--project",
+        "--push"
       ]
     },
     {
