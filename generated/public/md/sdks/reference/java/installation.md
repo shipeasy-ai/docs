@@ -20,20 +20,20 @@ Generated from the SDK's own `/docs/` — also served raw at [`https://shipeasy-
 <dependency>
   <groupId>ai.shipeasy</groupId>
   <artifactId>shipeasy</artifactId>
-  <version>0.24.0</version>
+  <version>0.25.0</version>
 </dependency>
 ```
 
 ### Gradle (Kotlin DSL)
 
 ```kotlin
-implementation("ai.shipeasy:shipeasy:0.24.0")
+implementation("ai.shipeasy:shipeasy:0.25.0")
 ```
 
 ### Gradle (Groovy DSL)
 
 ```groovy
-implementation 'ai.shipeasy:shipeasy:0.24.0'
+implementation 'ai.shipeasy:shipeasy:0.25.0'
 ```
 
 ## Optional, `provided`-scope dependencies

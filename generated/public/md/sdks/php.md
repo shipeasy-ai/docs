@@ -70,6 +70,7 @@ all backed by the same configured SDK, so you never construct anything heavy:
 - `Shipeasy\withRequestOverrides()` — scope the signed DevTools `se_ov` cookie around a request so server reads honour it (automatic under PHP-FPM; see [Advanced](https://docs.shipeasy.ai/sdks/reference/php/advanced)).
 - `Shipeasy\see()` / `seeViolation()` / `controlFlowException()` — error reporting.
 - `Shipeasy\bootstrapScriptTag()` / `i18nScriptTag()` / `devtoolsScriptTag()` — SSR script tags (every argument optional; defaults from `configure()`).
+- `Shipeasy\t()` / `i18nLocale()` / `i18nFormat()` / `i18nHeadTags()` / `i18nInlineData()` — server-side i18n (translate, locale, formatters, head tags).
 - `Shipeasy\onChange()` — change listener (long-running runtimes only).
 
 ## Pages

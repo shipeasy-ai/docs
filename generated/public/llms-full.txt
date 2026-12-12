@@ -11056,7 +11056,7 @@ Returns a single page of tracked production errors as a **bare JSON array** (no 
 
 Tracked errors are never filed by hand — an ingestion path (worker log drain / the `see()` SDK reporter) folds each occurrence into a row keyed by `fingerprint`, bumping `count` and `lastSeenAt`. This surface only reads them and (via PATCH) flips their `status`.
 
-This list reads the stored rows, which are folded in on a schedule (twice an hour), so an error reported for the first time can take up to ~30 minutes to show up here. To confirm a just-reported error sooner, read it by fingerprint with `GET /api/admin/errors/{id}` and id `ae:<fingerprint>`, or open the dashboard's Errors list, which shows it within seconds.
+Occurrences are rolled up into stored rows on a schedule (twice an hour), and this list adds everything reported since the last roll-up, so a new error shows up within seconds of being reported. Stored rows get their `count`, `lastSeenAt`, and a missing `causedByFingerprint` brought up to date. An error reported for the first time and not yet rolled up is listed with id `ae:<fingerprint>`; it is always `open`, so it appears only when `status` is `open` or `all`. Pass that id to `GET /api/admin/errors/{id}` like any other.
 
 **Use case:** Snapshot the project's open issues for a triage dashboard, or drive a CI gate that fails the build when any `open` error of `kind: uncaught` exists in `prod`.
 
@@ -13068,7 +13068,7 @@ network call per evaluation.
 <dependency>
   <groupId>ai.shipeasy</groupId>
   <artifactId>shipeasy</artifactId>
-  <version>0.24.0</version>
+  <version>0.25.0</version>
 </dependency>
 ```
 
@@ -13238,7 +13238,7 @@ path.
 ### Install
 
 ```kotlin
-implementation("ai.shipeasy:shipeasy-kotlin:0.24.0")
+implementation("ai.shipeasy:shipeasy-kotlin:0.25.0")
 ```
 
 Full wiring — frameworks, options, env vars — is in [Installation](https://docs.shipeasy.ai/sdks/reference/kotlin/installation).
@@ -13271,7 +13271,8 @@ its own.
 
 A handful of top-level package functions cover everything else without naming a
 heavyweight object: `overrideFlag` / `overrideConfig` / `clearOverrides`, `onChange`, `bootstrapScriptTag` / `i18nScriptTag` /
-`devtoolsScriptTag`, `withRequestOverrides` (honor signed DevTools overrides on
+`devtoolsScriptTag`, server-side i18n (`t` / `i18nLocale` / `i18nFormat` /
+`i18nInlineData` / `i18nHeadTags`), `withRequestOverrides` (honor signed DevTools overrides on
 server reads), and the
 `see()` family.
 
@@ -13469,6 +13470,7 @@ all backed by the same configured SDK, so you never construct anything heavy:
 - `Shipeasy\withRequestOverrides()` — scope the signed DevTools `se_ov` cookie around a request so server reads honour it (automatic under PHP-FPM; see [Advanced](https://docs.shipeasy.ai/sdks/reference/php/advanced)).
 - `Shipeasy\see()` / `seeViolation()` / `controlFlowException()` — error reporting.
 - `Shipeasy\bootstrapScriptTag()` / `i18nScriptTag()` / `devtoolsScriptTag()` — SSR script tags (every argument optional; defaults from `configure()`).
+- `Shipeasy\t()` / `i18nLocale()` / `i18nFormat()` / `i18nHeadTags()` / `i18nInlineData()` — server-side i18n (translate, locale, formatters, head tags).
 - `Shipeasy\onChange()` — change listener (long-running runtimes only).
 
 ### Pages
@@ -13591,7 +13593,7 @@ The Shipeasy Swift SDK — a native client SDK on SwiftPM, authenticating with t
 Generated from the Swift SDK repo's own `/docs/` — the same Markdown `shipeasy docs get --sdk swift overview` returns, served raw at [`https://shipeasy-ai.github.io/sdk-swift/pages/overview.md`](https://shipeasy-ai.github.io/sdk-swift/pages/overview.md). Edit it in the SDK repo, not here.
 
 `Shipeasy` is the **native client** Swift SDK for [Shipeasy](https://shipeasy.ai) —
-feature flags, dynamic configs, and killswitches for an
+feature flags, dynamic configs, killswitches, and i18n for an
 iOS / macOS / tvOS / watchOS app. It uses a **public client key** (`pk_…`, safe
 to embed in a shipped app), evaluates one device user server-side over
 `POST /sdk/evaluate`, and serves cheap local reads from the cached response.
@@ -13599,7 +13601,7 @@ to embed in a shipped app), evaluates one device user server-side over
 ### Install
 
 ```bash
-.package(url: "https://github.com/shipeasy-ai/sdk-swift.git", from: "3.1.0")
+.package(url: "https://github.com/shipeasy-ai/sdk-swift.git", from: "3.2.0")
 ```
 
 Full wiring — frameworks, options, env vars — is in [Installation](https://docs.shipeasy.ai/sdks/reference/swift/installation).

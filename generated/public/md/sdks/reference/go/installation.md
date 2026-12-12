@@ -71,7 +71,7 @@ Every field is optional except `APIKey`.
 | `LogLevel` | `string` | `"warn"` | SDK log verbosity: `silent`, `error`, `warn`, `info`, `debug`. Gates the `[shipeasy] ` background-failure logs. See [Configuration](https://docs.shipeasy.ai/sdks/reference/go/configuration#fail-safe-reads--the-loglevel-option). |
 | `ClientKey` | `string` | — | **Public** client key (`sdk_client_…`) — the default the SSR i18n / devtools tags carry. Never the server key. See [Advanced](https://docs.shipeasy.ai/sdks/reference/go/advanced#ssr-bootstrap). |
 | `ProjectID` | `string` | — | Your project id (`proj_…`) — read by `DevtoolsScriptTag`. See [Advanced](https://docs.shipeasy.ai/sdks/reference/go/advanced#devtools-overlay-tag). |
-| `CDNBaseURL` | `string` | `https://cdn.shipeasy.ai` | CDN origin the SSR tags are built against. |
+| `CDNBaseURL` | `string` | `https://cdn.shipeasy.ai` | CDN origin the SSR tags are built against, and that `T` fetches i18n strings from. |
 
 The full init/poll vs one-shot semantics and change listeners live on the
 [Configuration](https://docs.shipeasy.ai/sdks/reference/go/configuration) page.

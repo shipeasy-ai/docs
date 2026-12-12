@@ -41,7 +41,8 @@ its own.
 
 A handful of top-level package functions cover everything else without naming a
 heavyweight object: `overrideFlag` / `overrideConfig` / `clearOverrides`, `onChange`, `bootstrapScriptTag` / `i18nScriptTag` /
-`devtoolsScriptTag`, `withRequestOverrides` (honor signed DevTools overrides on
+`devtoolsScriptTag`, server-side i18n (`t` / `i18nLocale` / `i18nFormat` /
+`i18nInlineData` / `i18nHeadTags`), `withRequestOverrides` (honor signed DevTools overrides on
 server reads), and the
 `see()` family.
 
