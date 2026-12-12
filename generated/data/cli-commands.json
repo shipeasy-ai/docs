@@ -134,6 +134,54 @@
       ]
     },
     {
+      "path": "shipeasy i18n glossary",
+      "aliases": [],
+      "args": [],
+      "options": []
+    },
+    {
+      "path": "shipeasy i18n glossary archive",
+      "aliases": [],
+      "args": [
+        {
+          "name": "id",
+          "required": true,
+          "variadic": false
+        }
+      ],
+      "options": [
+        "--json",
+        "--project"
+      ]
+    },
+    {
+      "path": "shipeasy i18n glossary list",
+      "aliases": [],
+      "args": [],
+      "options": [
+        "--json",
+        "--profile",
+        "--project",
+        "--q"
+      ]
+    },
+    {
+      "path": "shipeasy i18n glossary set",
+      "aliases": [],
+      "args": [],
+      "options": [
+        "--do-not-translate",
+        "--file",
+        "--json",
+        "--note",
+        "--profile",
+        "--project",
+        "--style",
+        "--term",
+        "--translation"
+      ]
+    },
+    {
       "path": "shipeasy i18n install-loader",
       "aliases": [],
       "args": [],
@@ -215,6 +263,7 @@
       "options": [
         "--force",
         "--json",
+        "--needs-review",
         "--profile",
         "--project"
       ]
