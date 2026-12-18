@@ -8,7 +8,7 @@ An installable agent skill for the Ruby SDK. Fetch it with `shipeasy docs skill 
 ````markdown
 ---
 name: shipeasy-ruby
-description: Use Shipeasy (feature flags, configs, kill switches, A/B experiments, i18n) from Ruby. Covers Shipeasy.configure + Client.new(user), get_flag/get_config/universe(name).assign/get_killswitch, track, testing, OpenFeature.
+description: Use Shipeasy (feature flags, configs, kill switches, A/B experiments, i18n) from Ruby. Covers Shipeasy.configure + Client.new(user), modular requires (c.modules), get_flag/get_config/universe(name).assign/get_killswitch, track, testing, OpenFeature.
 ---
 
 # Shipeasy Ruby SDK
@@ -51,6 +51,37 @@ the default (one-shot fetch, no thread) is serverless-friendly.
 
 → More: `pages/installation.md` (per-framework setup + generator),
 `pages/configuration.md` (every option).
+
+## Modules — load only what you use
+
+`gem "shipeasy-sdk"` loads every module and starts them all (no change needed).
+To load less, require core + the modules you use and list them — nothing else
+(or the gems it needs) is loaded, and only what they need is fetched:
+
+```ruby
+# Gemfile
+gem "shipeasy-sdk", require: %w[shipeasy/core shipeasy/flags shipeasy/errors]
+
+# config/initializers/shipeasy.rb
+Shipeasy.configure do |c|
+  c.api_key = ENV.fetch("SHIPEASY_SERVER_KEY")
+  c.modules = [Shipeasy::Flags, Shipeasy::Errors]
+end
+```
+
+| Module | require | Covers |
+| --- | --- | --- |
+| `Shipeasy::Flags` | `shipeasy/flags` | get_flag / get_flag_detail / get_config / get_killswitch, flag+config overrides, on_change |
+| `Shipeasy::Experiments` | `shipeasy/experiments` | universe(name).assign, exposures, override_experiment |
+| `Shipeasy::Events` | `shipeasy/events` | track |
+| `Shipeasy::Errors` | `shipeasy/errors` | see / see_violation / control_flow_exception, add_extras |
+| `Shipeasy::I18n` | `shipeasy/i18n` | t, format, locale, i18n tags, Rails helpers + I18n backend |
+| `Shipeasy::BugReports` | `shipeasy/bug_reports` | `create_bug` / `create_feature_request` (client key; needs `gem "faraday"`) |
+
+Under `shipeasy/core`, an unset `c.modules` starts nothing. Calling a module that
+is not configured never raises: it warns once (naming the module to add) and
+returns the not-ready default (`get_flag` → `default`, `track` → nil, `see` →
+no-op). → More: `pages/modules.md`.
 
 ## Evaluate (bound `Client.new(user)` — NO user arg)
 
@@ -98,6 +129,10 @@ Shipeasy::Client.new({ "user_id" => "u_123" }).get_flag("new_checkout") # => tru
 # flip a value on the spot, mid-test:
 Shipeasy.override_flag("new_checkout", false)
 Shipeasy.clear_overrides
+
+# i18n: serve a profile's strings from memory (renders even under render_keys_only)
+Shipeasy.configure_for_testing(strings: { "ru:prod" => { "mail.hi" => "Привет" } })
+Shipeasy.override_strings("ru:prod", "mail.bye" => "Пока")
 ```
 
 Offline (real rules from a snapshot / file):
@@ -176,11 +211,25 @@ Outside views (mailers, jobs, services — Rails optional), with the JS SDK's
 Shipeasy::I18n.t("email.welcome.subject", "Welcome, {{name}}", name: user.name, profile: "ru:prod")
 ```
 
+Values and fallbacks are ICU messages, rendered the same as the JS SDK and the
+CDN loader: `{{name}}` / `{name}`, `{n, number}` (`integer`, `percent`),
+`{d, date}` / `{d, time}` (`short` … `full`; a `Time`, `Date`, epoch ms or ISO
+string), `{n, plural, offset:1 =0 {…} one {# …} other {# …}}`,
+`{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}`,
+`{g, select, female {…} other {…}}`. A missing variable or a broken block
+renders as its source text; it never raises. No apostrophe quoting.
+
+```ruby
+Shipeasy::I18n.t("reply", "{g, select, female {She} other {They}} replied", g: user.gender)
+Shipeasy::I18n.t("due", "Due {d, date}", d: task.due_at, profile: "ru:prod") # "Due 05.03.2026"
+```
+
 Dates, numbers, money and lists in the profile's locale (same strings as the JS
 SDK's `i18n.format`; Rails optional):
 
 ```ruby
 Shipeasy::I18n.format.date(order.created_at, profile: "ru:prod")   # "11.12.2026"
+Shipeasy::I18n.format.date(t, weekday: :short, month: :short, day: :numeric) # Intl.DateTimeFormat keys: "Mon, Dec 21"
 Shipeasy::I18n.format.currency(10, "EUR", profile: "ru:prod")      # "10,00 €"
 Shipeasy::I18n.format.list(%w[SMS email], profile: "ru:prod")      # "SMS и email"
 Shipeasy::I18n.format.relative(-3, unit: :day, profile: "ru:prod") # "3 дня назад"

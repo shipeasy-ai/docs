@@ -3,7 +3,7 @@ title: "Go"
 description: "The Shipeasy Go server SDK — context-aware client, local evaluation, configs, killswitches, and metric tracking."
 ---
 
-<DocMeta status="Production ready" read="5 min read" updated="December 12, 2026" works="Go 1.21+" />
+<DocMeta status="Production ready" read="5 min read" updated="December 15, 2026" works="Go 1.21+" />
 
 <Callout type="info">Generated from the Go SDK repo's own `/docs/` — the same Markdown `shipeasy docs get --sdk go overview` returns, served raw at [`https://shipeasy-ai.github.io/sdk-go/pages/overview.md`](https://shipeasy-ai.github.io/sdk-go/pages/overview.md). Edit it in the SDK repo, not here.</Callout>
 
@@ -12,6 +12,10 @@ description: "The Shipeasy Go server SDK — context-aware client, local evaluat
 killswitches, metric tracking, and structured error reporting.
 Evaluation is **local** against a cached copy of the edge blobs — there is no
 network call on the hot path.
+
+The SDK is one core package plus six modules (flags, experiments, events,
+errors, i18n, bugreports). The examples use the all-in-one package, which links
+and starts all of them; to link only what you use, see [Modules](modules.md).
 
 ## Install
 

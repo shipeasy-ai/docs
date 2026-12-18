@@ -3,7 +3,7 @@ title: "Ruby"
 description: "The Shipeasy Ruby gem — fork-safe singleton, Rails railtie, local evaluation, configs, killswitches, and metric tracking."
 ---
 
-<DocMeta status="Production ready" read="4 min read" updated="December 12, 2026" works="Ruby 3.0+ · Rails · Sinatra · Rack" />
+<DocMeta status="Production ready" read="5 min read" updated="December 15, 2026" works="Ruby 3.0+ · Rails · Sinatra · Rack" />
 
 <Callout type="info">Generated from the Ruby SDK repo's own `/docs/` — the same Markdown `shipeasy docs get --sdk ruby overview` returns, served raw at [`https://shipeasy-ai.github.io/sdk-ruby/pages/overview.md`](https://shipeasy-ai.github.io/sdk-ruby/pages/overview.md). Edit it in the SDK repo, not here.</Callout>
 
@@ -45,6 +45,13 @@ flags.get_config("button_color")
 flags.track("purchase", { revenue: 49 })             # on conversion
 flags.get_killswitch("payments")
 ```
+
+## Modules
+
+The gem is one core plus six modules (flags, experiments, events, errors, i18n,
+bug reports). `gem "shipeasy-sdk"` loads them all; require `shipeasy/core` plus
+the ones you use and list them in `c.modules` to load nothing else. See
+[modules](modules.md).
 
 ## What the bound `Client` does
 

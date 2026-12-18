@@ -3,7 +3,7 @@ title: "Java"
 description: "The Shipeasy Java server SDK — configure once, bind a Client per request, servlet anon filter, local evaluation, configs, killswitches, and metric tracking."
 ---
 
-<DocMeta status="Production ready" read="4 min read" updated="December 12, 2026" works="Java 17+ · Maven · Gradle" />
+<DocMeta status="Production ready" read="4 min read" updated="December 15, 2026" works="Java 17+ · Maven · Gradle" />
 
 <Callout type="info">Generated from the Java SDK repo's own `/docs/` — the same Markdown `shipeasy docs get --sdk java overview` returns, served raw at [`https://shipeasy-ai.github.io/sdk-java/pages/overview.md`](https://shipeasy-ai.github.io/sdk-java/pages/overview.md). Edit it in the SDK repo, not here.</Callout>
 
@@ -19,7 +19,7 @@ network call per evaluation.
 <dependency>
   <groupId>ai.shipeasy</groupId>
   <artifactId>shipeasy</artifactId>
-  <version>0.25.0</version>
+  <version>0.27.0</version>
 </dependency>
 ```
 
@@ -58,9 +58,14 @@ throw it away.
 Constructing a `Client` before `configure()` has run throws
 `IllegalStateException`.
 
+The SDK is modular: pass `.modules(FlagsModule.INSTANCE, ErrorsModule.INSTANCE)`
+to the configure options to start only what you use — no other module fetches
+or is even loaded. With no list every module starts. See [Modules](modules.md).
+
 ## Pages
 
 - [Installation](/sdks/reference/java/installation) — Maven/Gradle coordinates, per-framework wiring, and the canonical `configure()` setup with its options table.
+- [Modules](modules.md) — start only the feature modules you use (`.modules(FlagsModule.INSTANCE, ...)`); the rest never load.
 - [Configuration](/sdks/reference/java/configuration) — `configure()`, the `attributes` transform, one-shot vs background poll, env vars.
 - [Flags](/sdks/reference/java/flags) — `getFlag`, defaults, `getFlagDetail`.
 - [Configs](/sdks/reference/java/configs) — `getConfig`, typed values, defaults.

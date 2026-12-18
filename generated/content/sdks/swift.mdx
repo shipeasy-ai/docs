@@ -3,7 +3,7 @@ title: "Swift"
 description: "The Shipeasy Swift SDK — a native client SDK on SwiftPM, authenticating with the public client key, for flags, configs, killswitches, and metric tracking."
 ---
 
-<DocMeta status="Production ready" read="4 min read" updated="December 12, 2026" works="iOS 15+ · macOS 12+ · tvOS 15+ · watchOS 8+ · SwiftPM" />
+<DocMeta status="Production ready" read="5 min read" updated="December 15, 2026" works="iOS 15+ · macOS 12+ · tvOS 15+ · watchOS 8+ · SwiftPM" />
 
 <Callout type="info">Generated from the Swift SDK repo's own `/docs/` — the same Markdown `shipeasy docs get --sdk swift overview` returns, served raw at [`https://shipeasy-ai.github.io/sdk-swift/pages/overview.md`](https://shipeasy-ai.github.io/sdk-swift/pages/overview.md). Edit it in the SDK repo, not here.</Callout>
 
@@ -16,7 +16,7 @@ to embed in a shipped app), evaluates one device user server-side over
 ## Install
 
 ```bash
-.package(url: "https://github.com/shipeasy-ai/sdk-swift.git", from: "3.2.0")
+.package(url: "https://github.com/shipeasy-ai/sdk-swift.git", from: "3.4.0")
 ```
 
 Full wiring — frameworks, options, env vars — is in [Installation](/sdks/reference/swift/installation).
@@ -64,10 +64,17 @@ fractional rollout on every launch. See
 | `client.track(_:properties:)` | Conversion telemetry (fire-and-forget). |
 | `see(_:)` family           | Structured error reporting. See [error-reporting](/sdks/reference/swift/error-reporting). |
 
+Each feature is its own module — `ShipeasyFlags`, `ShipeasyExperiments`,
+`ShipeasyEvents`, `ShipeasyErrors`, `ShipeasyI18n` — on top of `ShipeasyCore`.
+Link only the ones you use and list them in
+`configureClient(clientKey:modules:)`; the `Shipeasy` product is the full
+barrel. See [modules](modules.md).
+
 ## Pages
 
 - [installation](/sdks/reference/swift/installation) — SwiftPM dependency, platforms, where to call `configureClient`, and custom anon-id stores.
 - [configuration](/sdks/reference/swift/configuration) — `configureClient(...)`, every option, the persisted anon-id, `shipeasyClient()`.
+- [modules](modules.md) — link only what you use: `ShipeasyCore` + module products, `configureClient(modules:)`.
 - [flags](/sdks/reference/swift/flags) — `getFlag`, defaults.
 - [configs](/sdks/reference/swift/configs) — `getConfig`, defaults, typed reads.
 - [killswitches](/sdks/reference/swift/killswitches) — `getKillswitch` + named override switches.

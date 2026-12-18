@@ -10,6 +10,10 @@ documents an error's product **consequence**, not just its stack. It mirrors
 `@shipeasy/sdk` (TS) and the other server SDKs. Reports are POSTed
 fire-and-forget to `/collect`.
 
+`see()` is the **errors** module (`ai.shipeasy.errors.ErrorsModule`). It starts
+by default; with an explicit module list, include `ErrorsModule.INSTANCE` —
+an errors-only app fetches no rules at all. See [Modules](modules.md).
+
 ## The grammar
 
 ```java

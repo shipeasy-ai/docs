@@ -3,7 +3,7 @@ title: "Python"
 description: "The Shipeasy Python server SDK — local evaluation, configs, WSGI/ASGI anon middleware, and metric tracking."
 ---
 
-<DocMeta status="Production ready" read="4 min read" updated="December 12, 2026" works="Python 3.8+ · Django · Flask · FastAPI" />
+<DocMeta status="Production ready" read="5 min read" updated="December 15, 2026" works="Python 3.8+ · Django · Flask · FastAPI" />
 
 <Callout type="info">Generated from the Python SDK repo's own `/docs/` — the same Markdown `shipeasy docs get --sdk python overview` returns, served raw at [`https://shipeasy-ai.github.io/sdk-python/pages/overview.md`](https://shipeasy-ai.github.io/sdk-python/pages/overview.md). Edit it in the SDK repo, not here.</Callout>
 
@@ -53,6 +53,14 @@ config = client.get_config("billing_copy")
 client.track("purchase", {"amount": 49})  # on conversion
 ```
 
+## Modules
+
+The package is one core plus six modules (flags, experiments, events, errors,
+i18n, bug reports). `import shipeasy` loads them all and `shipeasy.configure()`
+starts them all; import `shipeasy.core` plus the ones you use and list them in
+`configure(..., modules=[flags, errors])` to load nothing else. See
+[modules](modules.md).
+
 ## What the bound `Client` does
 
 Everything you need per request is on `Client(user)` — no user argument on any
@@ -80,6 +88,7 @@ After any of them, you read the same way: `shipeasy.Client(user)`.
 
 - [installation](/sdks/reference/python/installation) — `pip install shipeasy`, frameworks, `configure()`
 - [configuration](/sdks/reference/python/configuration) — `configure()`, keys, `attributes`, one-shot vs poll, options
+- [modules](modules.md) — load only what you use: `shipeasy.core` + `modules=[...]`
 - [flags](/sdks/reference/python/flags) — `get_flag`, `get_flag_detail`, defaults
 - [configs](/sdks/reference/python/configs) — `get_config`, typed decode, defaults
 - [killswitches](/sdks/reference/python/killswitches) — `get_killswitch`

@@ -8,7 +8,7 @@ An installable agent skill for the Go SDK. Fetch it with `shipeasy docs skill --
 ````markdown
 ---
 name: shipeasy-go
-description: Use Shipeasy (feature flags, configs, kill switches, A/B experiments, i18n) from Go. Covers Configure() + NewClient(user), GetFlag/GetConfig/Universe().Assign()/GetKillswitch, Track, testing, OpenFeature.
+description: Use Shipeasy (feature flags, configs, kill switches, A/B experiments, i18n) from Go. Covers Configure() + NewClient(user), the module list (core + flags/experiments/events/errors/i18n/bugreports), GetFlag/GetConfig/Universe().Assign()/GetKillswitch, Track, testing, OpenFeature.
 ---
 
 # Shipeasy Go SDK
@@ -30,6 +30,32 @@ go get github.com/shipeasy-ai/sdk-go
 ```go
 import shipeasy "github.com/shipeasy-ai/sdk-go"
 ```
+
+### Modules — link only what you use
+
+The SDK is core + six module packages: `flags` (flags, configs, kill switches),
+`experiments` (universes, exposures, sticky bucketing), `events` (`Track`),
+`errors` (`See` family — import as `seerrors`), `i18n` (`T`, tags, formatters),
+`bugreports` (public bug/feature intake, client key). The all-in-one
+`shipeasy` package links and starts all six. To link only some, import
+`github.com/shipeasy-ai/sdk-go/core` + those modules and list them — ONE
+configure call:
+
+```go
+core.Configure(core.Options{
+    APIKey:  os.Getenv("SHIPEASY_SERVER_KEY"),
+    Modules: []core.Module{flags.Module, seerrors.Module}, // only these fetch/poll/answer
+})
+c := core.NewClient(user)          // same Client as shipeasy.NewClient
+seerrors.See(err).CausesThe("checkout").To("retry")
+```
+
+Under `core`, unset `Modules` starts nothing (one warning). Calling a module you
+did not list never panics: it logs one warning naming the import + entry to add
+and returns the not-ready default (`GetFlag` false, `T` the key, `Track` no-op).
+Test helpers (`OverrideFlag` / `OverrideExperiment`, seeded `TestOptions`)
+panic without their module. Reference:
+<https://shipeasy-ai.github.io/sdk-go/pages/modules.md>
 
 ## Configure once, bind per request
 
@@ -192,10 +218,16 @@ Reference: <https://shipeasy-ai.github.io/sdk-go/pages/openfeature.md>
 
 ## i18n
 
-Translate on the server with `shipeasy.T(key, vars, opts...)` — `{{name}}`
-interpolation, a numeric `"count"` picks the CLDR plural form (`key.one` /
-`.few` / `.many` / `.other`, then `key`), ICU `{count, plural, ...}` blocks
-expand, a missing key returns the key.
+Translate on the server with `shipeasy.T(key, vars, opts...)` — a numeric
+`"count"` picks the CLDR plural form (`key.one` / `.few` / `.many` / `.other`,
+then `key`), a missing key returns the key. Values are ICU messages, rendered
+identically to the browser loader and every SDK: `{{name}}` / `{name}`,
+`{n, number[, integer|percent]}`, `{d, date}` / `{d, time}` (`time.Time`, epoch
+ms or ISO string), `{n, plural, [offset:k] =0 {…} one {# …} other {# …}}`,
+`{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}`,
+`{g, select, female {…} other {…}}`; `#` = locale-formatted number of the
+innermost plural. A missing var or malformed block renders its source text; no
+apostrophe quoting.
 `shipeasy.TFallback(key, fallback, vars, opts...)` returns `fallback` (rendered
 with the same vars + plural rules) when the key is missing or the profile is
 unreachable. Network off (`ConfigureForTesting`, non-production default) ⇒ both
