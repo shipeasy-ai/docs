@@ -68,6 +68,25 @@ snippets <https://shipeasy-ai.github.io/sdk-ts/snippets/release/flags.md> ·
 <https://shipeasy-ai.github.io/sdk-ts/snippets/release/configs.md> ·
 <https://shipeasy-ai.github.io/sdk-ts/snippets/release/killswitches.md>
 
+## Modules — import only what you use
+
+`@shipeasy/sdk/server` and `@shipeasy/sdk/client` carry every module. To bundle
+less, import the `…/core` entry plus the modules you need and list them:
+
+```ts
+import { configure, Client } from "@shipeasy/sdk/server/core";   // or /client/core
+import { flagsModule } from "@shipeasy/sdk/server/flags";          // flags + configs + kill switches
+import { errorsModule, see } from "@shipeasy/sdk/server/errors";   // see()
+
+configure({ apiKey: process.env.SHIPEASY_SERVER_KEY!, modules: [flagsModule, errorsModule] });
+```
+
+Modules: `flagsModule`, `experimentsModule`, `eventsModule` (track), `errorsModule`
+(see), `i18nModule`, and browser-only `bugReportsModule`
+(`@shipeasy/sdk/client/bug-reports`: `submitPublicBug` / `submitPublicFeature`).
+A read whose module is missing warns once and returns its default; `override*`
+test helpers throw. Reference: <https://shipeasy-ai.github.io/sdk-ts/pages/modules.md>
+
 ## Experiments + track (Client-only, end to end)
 
 ```ts
@@ -106,6 +125,8 @@ i18n.t("checkout.cta", "Place order");
 i18n.t("cart.count", "{{count}} items", { count: cart.length });
 // plurals: { count } selects key.one/.few/.many/.other (Intl.PluralRules),
 // or an ICU block: "{count, plural, one {# item} other {# items}}"
+// ICU also: {n, number[, integer|percent]}, {d, date|time}, {n, selectordinal, …},
+// {g, select, … other {…}}, {name}. Same output on server SDKs and the CDN loader
 ```
 
 Format dates, numbers and lists through `i18n.format` — `date` / `time` /
@@ -228,8 +249,10 @@ Shake several times fast to open (expo-sensors; or `ref.open()`). Login runs
 device-auth via the app's own scheme (PKCE — the deep link never carries the
 token) and unlocks User / Gates / Configs / Experiments / Feedback / I18n /
 Events panels, with live value forcing through the SDK's programmatic
-overrides. The sheet opens content-sized; drag its grab handle up — or tap it —
-to fill the screen, drag down to dismiss. Install it alongside the SDK — `npm install @shipeasy/react-native-devtools
+overrides. The sheet always opens content-sized; drag its grab handle up — or tap
+it — to fill the screen, swipe down (or tap the backdrop) to dismiss. The bug /
+feature forms open full screen, and an unsent draft survives every way out except
+the form's own Cancel. Install it alongside the SDK — `npm install @shipeasy/react-native-devtools
 react-hook-form @hookform/resolvers` — it is a separate package so an app that
 only reads flags never pulls a UI toolchain in.
 Full reference: <https://shipeasy-ai.github.io/sdk-ts/pages/react-native-devtools.md>
