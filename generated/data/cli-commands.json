@@ -404,9 +404,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy metrics create",
@@ -463,9 +461,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy metrics events create",
@@ -493,16 +489,13 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy metrics events list",
       "aliases": [],
       "args": [],
       "options": [
-        "--data",
         "--q"
       ]
     },
@@ -532,9 +525,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy metrics grammar",
@@ -547,7 +538,6 @@
       "aliases": [],
       "args": [],
       "options": [
-        "--data",
         "--q"
       ]
     },
@@ -577,9 +567,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy metrics unarchive",
@@ -591,9 +579,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy metrics update",
@@ -653,7 +639,6 @@
       "aliases": [],
       "args": [],
       "options": [
-        "--data",
         "--field",
         "--item",
         "--limit",
@@ -671,9 +656,7 @@
       "path": "shipeasy ops agents list",
       "aliases": [],
       "args": [],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy ops alerts",
@@ -693,17 +676,13 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy ops alerts channels",
       "aliases": [],
       "args": [],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy ops alerts create",
@@ -741,7 +720,6 @@
       "aliases": [],
       "args": [],
       "options": [
-        "--data",
         "--q"
       ]
     },
@@ -812,14 +790,49 @@
       "options": []
     },
     {
+      "path": "shipeasy ops brain brief",
+      "aliases": [],
+      "args": [],
+      "options": [
+        "--item",
+        "--limit",
+        "--paths",
+        "--task"
+      ]
+    },
+    {
       "path": "shipeasy ops brain coverage",
       "aliases": [],
       "args": [],
       "options": [
-        "--data",
         "--depth",
         "--slug",
         "--topic"
+      ]
+    },
+    {
+      "path": "shipeasy ops brain decide",
+      "aliases": [],
+      "args": [
+        {
+          "name": "title",
+          "required": true,
+          "variadic": false
+        }
+      ],
+      "options": [
+        "--about",
+        "--as-of",
+        "--by",
+        "--chosen",
+        "--item",
+        "--question",
+        "--rejected",
+        "--slug",
+        "--supersedes",
+        "--tags",
+        "--trail",
+        "--why"
       ]
     },
     {
@@ -833,8 +846,7 @@
         }
       ],
       "options": [
-        "--data",
-        "--slug"
+        "--item"
       ]
     },
     {
@@ -842,7 +854,6 @@
       "aliases": [],
       "args": [],
       "options": [
-        "--data",
         "--depth",
         "--limit",
         "--slug"
@@ -862,14 +873,14 @@
       "args": [
         {
           "name": "q",
-          "required": true,
+          "required": false,
           "variadic": false
         }
       ],
       "options": [
-        "--data",
+        "--item",
         "--limit",
-        "--q",
+        "--status",
         "--type"
       ]
     },
@@ -878,7 +889,6 @@
       "aliases": [],
       "args": [],
       "options": [
-        "--data",
         "--limit"
       ]
     },
@@ -886,9 +896,7 @@
       "path": "shipeasy ops brain status",
       "aliases": [],
       "args": [],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy ops bug",
@@ -955,9 +963,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy ops checklist list",
@@ -969,9 +975,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy ops checklist update",
@@ -1027,9 +1031,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy ops comments upload-media",
@@ -1119,7 +1121,6 @@
       "aliases": [],
       "args": [],
       "options": [
-        "--data",
         "--status"
       ]
     },
@@ -1148,9 +1149,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy ops fired-alerts update",
@@ -1179,7 +1178,6 @@
         }
       ],
       "options": [
-        "--data",
         "--include"
       ]
     },
@@ -1245,9 +1243,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy ops investigations update",
@@ -1322,7 +1318,6 @@
       "args": [],
       "options": [
         "--closed-since",
-        "--data",
         "--limit",
         "--offset",
         "--owner",
@@ -1345,7 +1340,6 @@
       "aliases": [],
       "args": [],
       "options": [
-        "--data",
         "--item",
         "--kind",
         "--limit",
@@ -1400,7 +1394,6 @@
         }
       ],
       "options": [
-        "--data",
         "--kind"
       ]
     },
@@ -1456,7 +1449,6 @@
         }
       ],
       "options": [
-        "--data",
         "--status"
       ]
     },
@@ -1518,9 +1510,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy ops questions list",
@@ -1533,7 +1523,6 @@
         }
       ],
       "options": [
-        "--data",
         "--status"
       ]
     },
@@ -1553,9 +1542,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy ops review-agents create",
@@ -1580,9 +1567,7 @@
       "path": "shipeasy ops review-agents list",
       "aliases": [],
       "args": [],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy ops review-agents update",
@@ -1634,9 +1619,7 @@
       "path": "shipeasy ops routing-rules list",
       "aliases": [],
       "args": [],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy ops trail-gates",
@@ -1648,9 +1631,7 @@
       "path": "shipeasy ops trail-gates get",
       "aliases": [],
       "args": [],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy ops trail-gates set",
@@ -1783,9 +1764,7 @@
       "path": "shipeasy projects current",
       "aliases": [],
       "args": [],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy projects update",
@@ -1863,9 +1842,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy release configs create",
@@ -1897,9 +1874,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy release configs list",
@@ -1907,7 +1882,6 @@
       "args": [],
       "options": [
         "--cursor",
-        "--data",
         "--limit",
         "--q"
       ]
@@ -1961,9 +1935,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy release experiments create",
@@ -2010,9 +1982,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy release experiments list",
@@ -2020,7 +1990,6 @@
       "args": [],
       "options": [
         "--cursor",
-        "--data",
         "--limit",
         "--q",
         "--status"
@@ -2057,9 +2026,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy release experiments reanalyze",
@@ -2071,9 +2038,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy release experiments restore",
@@ -2097,9 +2062,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy release experiments set-metrics",
@@ -2150,7 +2113,6 @@
         }
       ],
       "options": [
-        "--data",
         "--metric"
       ]
     },
@@ -2170,9 +2132,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy release experiments universes create",
@@ -2199,7 +2159,6 @@
       "args": [],
       "options": [
         "--cursor",
-        "--data",
         "--limit",
         "--q"
       ]
@@ -2275,7 +2234,6 @@
         }
       ],
       "options": [
-        "--data",
         "--limit"
       ]
     },
@@ -2289,9 +2247,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy release flags attributes",
@@ -2309,9 +2265,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy release flags attributes create",
@@ -2341,16 +2295,13 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy release flags attributes list",
       "aliases": [],
       "args": [],
       "options": [
-        "--data",
         "--q"
       ]
     },
@@ -2407,9 +2358,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy release flags enable",
@@ -2421,9 +2370,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy release flags get",
@@ -2435,9 +2382,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy release flags list",
@@ -2445,7 +2390,6 @@
       "args": [],
       "options": [
         "--cursor",
-        "--data",
         "--limit",
         "--q"
       ]
@@ -2466,9 +2410,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy release flags templates create",
@@ -2498,16 +2440,13 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy release flags templates list",
       "aliases": [],
       "args": [],
       "options": [
-        "--data",
         "--q",
         "--query"
       ]
@@ -2565,9 +2504,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy release flags whitelist-add",
@@ -2631,9 +2568,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy release killswitch create",
@@ -2662,9 +2597,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy release killswitch list",
@@ -2672,7 +2605,6 @@
       "args": [],
       "options": [
         "--cursor",
-        "--data",
         "--limit",
         "--q"
       ]
@@ -2885,16 +2817,13 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy tags list",
       "aliases": [],
       "args": [],
       "options": [
-        "--data",
         "--q"
       ]
     },
@@ -3023,9 +2952,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy trails create",
@@ -3064,7 +2991,6 @@
         }
       ],
       "options": [
-        "--data",
         "--files"
       ]
     },
@@ -3123,9 +3049,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy trails link-pr",
@@ -3152,7 +3076,6 @@
       "args": [],
       "options": [
         "--cursor",
-        "--data",
         "--f",
         "--health",
         "--limit",
@@ -3188,9 +3111,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy trails marketing cancel",
@@ -3207,9 +3128,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy trails marketing create",
@@ -3244,9 +3163,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy trails marketing get",
@@ -3263,9 +3180,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy trails marketing list",
@@ -3277,9 +3192,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy trails marketing mark-delivered",
@@ -3317,9 +3230,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy trails marketing request-changes",
@@ -3350,9 +3261,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy trails marketing submit",
@@ -3369,9 +3278,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy trails marketing update",
@@ -3410,17 +3317,13 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy trails marketing-lists list",
       "aliases": [],
       "args": [],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy trails marketing-lists upload",
@@ -3436,6 +3339,113 @@
         "--attestation",
         "--contacts",
         "--csv"
+      ]
+    },
+    {
+      "path": "shipeasy trails marketing-media",
+      "aliases": [],
+      "args": [],
+      "options": []
+    },
+    {
+      "path": "shipeasy trails marketing-media archive",
+      "aliases": [],
+      "args": [
+        {
+          "name": "handle",
+          "required": true,
+          "variadic": false
+        },
+        {
+          "name": "mediaId",
+          "required": true,
+          "variadic": false
+        }
+      ],
+      "options": []
+    },
+    {
+      "path": "shipeasy trails marketing-media generate",
+      "aliases": [],
+      "args": [
+        {
+          "name": "handle",
+          "required": true,
+          "variadic": false
+        }
+      ],
+      "options": [
+        "--aspect-ratio",
+        "--duration-seconds",
+        "--image-url",
+        "--input",
+        "--kind",
+        "--model",
+        "--prompt"
+      ]
+    },
+    {
+      "path": "shipeasy trails marketing-media generation",
+      "aliases": [],
+      "args": [
+        {
+          "name": "handle",
+          "required": true,
+          "variadic": false
+        },
+        {
+          "name": "generationId",
+          "required": true,
+          "variadic": false
+        }
+      ],
+      "options": []
+    },
+    {
+      "path": "shipeasy trails marketing-media generations",
+      "aliases": [],
+      "args": [
+        {
+          "name": "handle",
+          "required": true,
+          "variadic": false
+        }
+      ],
+      "options": []
+    },
+    {
+      "path": "shipeasy trails marketing-media generator",
+      "aliases": [],
+      "args": [],
+      "options": []
+    },
+    {
+      "path": "shipeasy trails marketing-media list",
+      "aliases": [],
+      "args": [
+        {
+          "name": "handle",
+          "required": true,
+          "variadic": false
+        }
+      ],
+      "options": []
+    },
+    {
+      "path": "shipeasy trails marketing-media upload",
+      "aliases": [],
+      "args": [
+        {
+          "name": "handle",
+          "required": true,
+          "variadic": false
+        }
+      ],
+      "options": [
+        "--content-base64",
+        "--filename",
+        "--mime-type",
+        "--url"
       ]
     },
     {
@@ -3497,9 +3507,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy trails milestones update",
@@ -3562,9 +3570,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy trails promote-finding",
@@ -3602,9 +3608,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy trails release-facts",
@@ -3617,7 +3621,6 @@
         }
       ],
       "options": [
-        "--data",
         "--proxy"
       ]
     },
@@ -3631,9 +3634,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy trails resources",
@@ -3667,9 +3668,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy trails resources remove",
@@ -3686,9 +3685,7 @@
           "variadic": false
         }
       ],
-      "options": [
-        "--data"
-      ]
+      "options": []
     },
     {
       "path": "shipeasy trails resume-autopilot",
@@ -3805,7 +3802,6 @@
       ],
       "options": [
         "--before",
-        "--data",
         "--decisions",
         "--limit"
       ]
@@ -3821,7 +3817,6 @@
         }
       ],
       "options": [
-        "--data",
         "--pr-url"
       ]
     },
@@ -3922,9 +3917,7 @@
       "path": "shipeasy whoami",
       "aliases": [],
       "args": [],
-      "options": [
-        "--data"
-      ]
+      "options": []
     }
   ]
 }
