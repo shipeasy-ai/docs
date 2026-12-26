@@ -2,10 +2,14 @@
 
 Source: https://docs.shipeasy.ai/sdks/reference/go/configuration
 
-> Call Configure once at process start. It stores the api key and the optional Attributes transform as a package global, and kicks off a background fetch so a…
+> Using only some features? Import github.com/shipeasy-ai/sdk-go/core plus the module packages you need and list them in Options.Modules — see Modules.…
 
 > **Note**
 Generated from the SDK's own `/docs/` — also served raw at [`https://shipeasy-ai.github.io/sdk-go/pages/configuration.md`](https://shipeasy-ai.github.io/sdk-go/pages/configuration.md).
+
+> Using only some features? Import `github.com/shipeasy-ai/sdk-go/core` plus the
+> module packages you need and list them in `Options.Modules` — see
+> [Modules](modules.md). Everything on this page works the same under `core`.
 
 ## `Configure` — the front door
 

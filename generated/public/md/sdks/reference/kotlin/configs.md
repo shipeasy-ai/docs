@@ -2,10 +2,12 @@
 
 Source: https://docs.shipeasy.ai/sdks/reference/kotlin/configs
 
-> getConfig(name) returns the typed value of a dynamic config — a JSON value (String, Number, Boolean, Map, List, or null) managed in the dashboard.
+> Needs FlagsModule (ai.shipeasy.flags) when you pass a modules list to configure — see Modules.
 
 > **Note**
 Generated from the SDK's own `/docs/` — also served raw at [`https://shipeasy-ai.github.io/sdk-kotlin/pages/configs.md`](https://shipeasy-ai.github.io/sdk-kotlin/pages/configs.md).
+
+> Needs `FlagsModule` (`ai.shipeasy.flags`) when you pass a `modules` list to `configure` — see [Modules](modules.md).
 
 `getConfig(name)` returns the typed value of a dynamic config — a JSON value
 (`String`, `Number`, `Boolean`, `Map`, `List`, or `null`) managed in the

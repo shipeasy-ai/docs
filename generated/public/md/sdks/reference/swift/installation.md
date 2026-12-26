@@ -21,7 +21,7 @@ every other page assumes it has already run once at app launch.
 Add the package to your `Package.swift` dependencies:
 
 ```bash
-.package(url: "https://github.com/shipeasy-ai/sdk-swift.git", from: "3.2.0")
+.package(url: "https://github.com/shipeasy-ai/sdk-swift.git", from: "3.4.0")
 ```
 
 ### SwiftPM — `Package.swift`
@@ -30,7 +30,7 @@ The full dependency + target wiring:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/shipeasy-ai/sdk-swift.git", from: "3.2.0"),
+    .package(url: "https://github.com/shipeasy-ai/sdk-swift.git", from: "3.4.0"),
 ]
 ```
 
@@ -45,11 +45,42 @@ dependencies: [
 )
 ```
 
+### Modular — only the modules you use
+
+The SDK is a core plus feature modules, each its own library product. Instead
+of the all-in-one `Shipeasy` product, depend on `ShipeasyCore` and the modules
+you call, then list them in `configureClient(clientKey:modules:)`:
+
+```swift
+.target(
+    name: "YourApp",
+    dependencies: [
+        .product(name: "ShipeasyCore", package: "sdk-swift"),
+        .product(name: "ShipeasyFlags", package: "sdk-swift"),   // flags, configs, killswitches
+        .product(name: "ShipeasyErrors", package: "sdk-swift"),  // see()
+    ]
+)
+```
+
+```swift
+import ShipeasyCore
+import ShipeasyFlags
+import ShipeasyErrors
+
+configureClient(clientKey: "pk_live_…", modules: [FlagsModule(), ErrorsModule()])
+```
+
+Code and network calls for the modules you leave out never ship. The products
+are `ShipeasyFlags`, `ShipeasyExperiments`, `ShipeasyEvents`, `ShipeasyErrors`
+and `ShipeasyI18n` — see [modules](modules.md). The rest of this page uses the
+`Shipeasy` barrel, which registers every module.
+
 ### SwiftPM — Xcode (Add Package)
 
 In Xcode: **File ▸ Add Package Dependencies…**, paste
 `https://github.com/shipeasy-ai/sdk-swift.git`, choose the **Up to Next Major**
-rule from `1.0.0`, and add the `Shipeasy` library product to your app target.
+rule from `3.4.0`, and add the `Shipeasy` library product (or `ShipeasyCore` plus
+the module products you use) to your app target.
 
 Then import it anywhere:
 

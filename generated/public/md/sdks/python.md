@@ -53,6 +53,14 @@ config = client.get_config("billing_copy")
 client.track("purchase", {"amount": 49})  # on conversion
 ```
 
+## Modules
+
+The package is one core plus six modules (flags, experiments, events, errors,
+i18n, bug reports). `import shipeasy` loads them all and `shipeasy.configure()`
+starts them all; import `shipeasy.core` plus the ones you use and list them in
+`configure(..., modules=[flags, errors])` to load nothing else. See
+[modules](modules.md).
+
 ## What the bound `Client` does
 
 Everything you need per request is on `Client(user)` — no user argument on any
@@ -80,6 +88,7 @@ After any of them, you read the same way: `shipeasy.Client(user)`.
 
 - [installation](https://docs.shipeasy.ai/sdks/reference/python/installation) — `pip install shipeasy`, frameworks, `configure()`
 - [configuration](https://docs.shipeasy.ai/sdks/reference/python/configuration) — `configure()`, keys, `attributes`, one-shot vs poll, options
+- [modules](modules.md) — load only what you use: `shipeasy.core` + `modules=[...]`
 - [flags](https://docs.shipeasy.ai/sdks/reference/python/flags) — `get_flag`, `get_flag_detail`, defaults
 - [configs](https://docs.shipeasy.ai/sdks/reference/python/configs) — `get_config`, typed decode, defaults
 - [killswitches](https://docs.shipeasy.ai/sdks/reference/python/killswitches) — `get_killswitch`

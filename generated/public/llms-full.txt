@@ -2072,7 +2072,6 @@ shipeasy metrics events list [options]
 | Option | | Description |
 | --- | --- | --- |
 | `--q <value>` | optional | Case-insensitive substring filter across the resource's human-readable text columns (e.g. `name`, `title`, `description`). OR-matched across those columns; omit to return everything. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy metrics events create`
 
@@ -2104,10 +2103,6 @@ shipeasy metrics events get [options] <id>
 | --- | --- | --- |
 | `id` | required | Stable opaque event id (`evt_…`) or the event's `name`. |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 ##### `shipeasy metrics events update`
 
 Update an event
@@ -2138,10 +2133,6 @@ shipeasy metrics events archive [options] <id>
 | --- | --- | --- |
 | `id` | required | Stable opaque event id (`evt_…`) or the event's `name`. |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 ##### `shipeasy metrics events approve`
 
 Approve a pending event
@@ -2171,7 +2162,6 @@ shipeasy metrics list [options]
 | Option | | Description |
 | --- | --- | --- |
 | `--q <value>` | optional | Case-insensitive substring filter across the resource's human-readable text columns (e.g. `name`, `title`, `description`). OR-matched across those columns; omit to return everything. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 #### `shipeasy metrics create`
 
@@ -2209,10 +2199,6 @@ shipeasy metrics show [options] <id>
 | --- | --- | --- |
 | `id` | required | Stable opaque metric id (`met_…`) or the metric's `name`. |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 #### `shipeasy metrics update`
 
 Update a metric
@@ -2249,10 +2235,6 @@ shipeasy metrics archive [options] <id>
 | --- | --- | --- |
 | `id` | required | Stable opaque metric id (`met_…`) or the metric's `name`. |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 #### `shipeasy metrics unarchive`
 
 Unarchive a metric
@@ -2264,10 +2246,6 @@ shipeasy metrics unarchive [options] <id>
 | Argument | | Description |
 | --- | --- | --- |
 | `id` | required | Stable opaque metric id (`met_…`) or the metric's `name`. |
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 #### `shipeasy metrics series`
 
@@ -2326,7 +2304,6 @@ shipeasy ops activity list [options]
 | `--since <value>` | optional | Only entries strictly after this ISO-8601 instant. |
 | `--until <value>` | optional | Only entries strictly before this ISO-8601 instant. |
 | `--limit <value>` | optional | Maximum entries to return (1-200). Defaults to 100. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 #### `shipeasy ops agents`
 
@@ -2344,10 +2321,6 @@ List connected AI agents
 shipeasy ops agents list [options]
 ```
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 #### `shipeasy ops alerts`
 
 Alert rules: the metric-threshold definitions the analysis cron evaluates each run.
@@ -2364,10 +2337,6 @@ List Slack channels
 shipeasy ops alerts channels [options]
 ```
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 ##### `shipeasy ops alerts list`
 
 List alert rules
@@ -2379,7 +2348,6 @@ shipeasy ops alerts list [options]
 | Option | | Description |
 | --- | --- | --- |
 | `--q <value>` | optional | Case-insensitive substring filter across the resource's human-readable text columns (e.g. `name`, `title`, `description`). OR-matched across those columns; omit to return everything. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy ops alerts create`
 
@@ -2466,10 +2434,6 @@ shipeasy ops alerts archive [options] <id>
 | --- | --- | --- |
 | `id` | required | Stable opaque alert-rule id (`ar_…`) or the rule's `name`. |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 #### `shipeasy ops attachments`
 
 Screenshots, recordings, and files attached to a bug or feature request — the evidence a QA lane captures at verification time.
@@ -2514,28 +2478,24 @@ Brain status and seeding guide
 shipeasy ops brain status [options]
 ```
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 ##### `shipeasy ops brain search`
 
 Search the project brain
 
 ```bash
-shipeasy ops brain search [options] <q>
+shipeasy ops brain search [options] [q]
 ```
 
 | Argument | | Description |
 | --- | --- | --- |
-| `q` | required | — |
+| `q` | optional | Free-text query, e.g. `checkout retry`. |
 
 | Option | | Description |
 | --- | --- | --- |
-| `--q <value>` | optional | Free-text query, e.g. `checkout retry`. |
 | `--type <value>` | optional | Only notes of this type. |
 | `--limit <value>` | optional | Maximum notes to return (1-100). Defaults to 20. |
-| `--data <value>` | optional | Request body as a JSON object. |
+| `--status <value>` | optional | Only notes in this status, or `all` for every status. By default `stub` and `merged` notes are left out: neither is an answer. |
+| `--item <value>` | optional | The ops item you are working (`42`), so the team can see which work the search was for. |
 
 ##### `shipeasy ops brain get`
 
@@ -2547,12 +2507,11 @@ shipeasy ops brain get [options] <slug>
 
 | Argument | | Description |
 | --- | --- | --- |
-| `slug` | required | — |
+| `slug` | required | The note's slug: `flag/checkout`, `item/42`, `file/apps/web/src/a.ts`, `checkout-retry-policy`. |
 
 | Option | | Description |
 | --- | --- | --- |
-| `--slug <value>` | optional | The note's slug: `flag/checkout`, `item/42`, `file/apps/web/src/a.ts`, `checkout-retry-policy`. |
-| `--data <value>` | optional | Request body as a JSON object. |
+| `--item <value>` | optional | The ops item you are working (`42`), so the team can see which work the note was read for. |
 
 ##### `shipeasy ops brain coverage`
 
@@ -2567,7 +2526,6 @@ shipeasy ops brain coverage [options]
 | `--topic <value>` | optional | The subject to check, e.g. `checkout retries`. Pass this or `slug`; with neither, the whole brain is checked (its newest 300 notes). |
 | `--slug <value>` | optional | Check a note and its neighbourhood instead of a search. |
 | `--depth <value>` | optional | Hops around the matches to include (0-2). Defaults to 1. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy ops brain graph`
 
@@ -2582,7 +2540,6 @@ shipeasy ops brain graph [options]
 | `--slug <value>` | optional | The note to start from. |
 | `--depth <value>` | optional | Hops to follow (1-4). Defaults to 2. |
 | `--limit <value>` | optional | Maximum notes (1-300). Defaults to 100. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy ops brain sources`
 
@@ -2595,11 +2552,10 @@ shipeasy ops brain sources [options]
 | Option | | Description |
 | --- | --- | --- |
 | `--limit <value>` | optional | Maximum sources (1-200). Defaults to 50. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy ops brain ingest`
 
-Teach the brain
+Teach the brain what the work taught
 
 ```bash
 shipeasy ops brain ingest [options]
@@ -2608,6 +2564,48 @@ shipeasy ops brain ingest [options]
 | Option | | Description |
 | --- | --- | --- |
 | `--notes <value>` | optional | One to twenty notes, each reconciled into the note its title lands on. |
+
+##### `shipeasy ops brain brief`
+
+Read the brief before you change something
+
+```bash
+shipeasy ops brain brief [options]
+```
+
+| Option | | Description |
+| --- | --- | --- |
+| `--item <value>` | optional | The work the brief is for: an ops item (`42`, or its id) or a trail (`T-12`). |
+| `--task <value>` | optional | What you are about to do, in words, e.g. `retry failed card captures`. |
+| `--paths <value>` | optional | Repo paths you are about to touch, comma-separated — files, or a directory for everything under it (up to 10). |
+| `--limit <value>` | optional | Maximum notes (1-12). Defaults to 6. |
+
+##### `shipeasy ops brain decide`
+
+Record a decision the moment it is made
+
+```bash
+shipeasy ops brain decide [options] <title>
+```
+
+| Argument | | Description |
+| --- | --- | --- |
+| `title` | required | The decision in one line, e.g. `Capture retries stop at 3`. It names the note: the same title again updates that decision instead of adding a second one. |
+
+| Option | | Description |
+| --- | --- | --- |
+| `--chosen <value>` | optional | What was chosen. Defaults to the title. |
+| `--question <value>` | optional | What needed deciding, e.g. `How many times should capture retry?`. |
+| `--why <value>` | optional | The reason for the call, in the decider's words. A decision without one is flagged for a person to fill in. |
+| `--rejected <value>` | optional | The alternatives turned down — each a label (`No retry`) or `{"label": "Retry until success", "why": "double charges"}`. (repeatable) |
+| `--by <value>` | optional | Who made the call — an email or a name. Defaults to the caller. When a person decided in your session, name the person. |
+| `--item <value>` | optional | The ops item it was made on — its number (`42`) or id. Ties the decision to that item, and makes it count as the item's record. |
+| `--trail <value>` | optional | The trail it was made on, e.g. `T-3`. |
+| `--about <value>` | optional | What it concerns, so the decision is handed to whoever touches those next: `flag/checkout`, a repo path (`apps/web/src/retry.ts`), `#42`, or a concept by name (`Idempotency key`). (repeatable) |
+| `--supersedes <value>` | optional | Slugs or titles of earlier decisions this one replaces. They are kept as history and marked superseded. (repeatable) |
+| `--tags <value>` | optional | The project's own tags (see `tags list`). Any tag the project does not have comes back in `dropped.tags`. |
+| `--as-of <value>` | optional | When it was decided, as an ISO date (`2026-12-25`) or date-time. Defaults to now. |
+| `--slug <value>` | optional | Update THIS existing decision in place rather than the one the title names. Fields left out keep their value, so adding a reason takes only `slug`, `title` and `why`. |
 
 #### `shipeasy ops checklist`
 
@@ -2628,10 +2626,6 @@ shipeasy ops checklist list [options] <handle>
 | Argument | | Description |
 | --- | --- | --- |
 | `handle` | required | Per-project item number (e.g. `7`) or the full ops item id. |
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy ops checklist add`
 
@@ -2684,10 +2678,6 @@ shipeasy ops checklist archive [options] <handle> <itemId>
 | `handle` | required | Per-project item number (e.g. `7`) or the full ops item id. |
 | `itemId` | required | The checklist line id (from `list`, `add` or `ops get` → `checklist`). |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 #### `shipeasy ops comments`
 
 Comments on a queue item — the discussion thread that hangs off any bug, feature request, or auto-filed error/alert ticket.
@@ -2707,10 +2697,6 @@ shipeasy ops comments list [options] <handle>
 | Argument | | Description |
 | --- | --- | --- |
 | `handle` | required | Per-project item number (e.g. `7`) or the full ops item id. |
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy ops comments create`
 
@@ -2768,7 +2754,6 @@ shipeasy ops fired-alerts list [options]
 | Option | | Description |
 | --- | --- | --- |
 | `--status <value>` | optional | Filter by lifecycle state. Defaults to `active` (currently firing); `all` returns every status. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy ops fired-alerts update`
 
@@ -2799,10 +2784,6 @@ shipeasy ops fired-alerts relax-options [options] <id>
 | Argument | | Description |
 | --- | --- | --- |
 | `id` | required | The fired alert's id (or its ops item number). |
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy ops fired-alerts noise`
 
@@ -2840,10 +2821,6 @@ shipeasy ops investigations list [options] <handle>
 | Argument | | Description |
 | --- | --- | --- |
 | `handle` | required | Per-project item number (e.g. `7`) or the full ops item id. |
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy ops investigations create`
 
@@ -2933,7 +2910,6 @@ shipeasy ops memory search [options]
 | `--trail <value>` | optional | A trail — its handle (e.g. `T-12`) or full id. Its title, intent and goal become the query; its own entries and its items' are excluded. |
 | `--kind <value>` | optional | Only entries of this kind. |
 | `--limit <value>` | optional | Maximum entries to return (1-50). Defaults to 10. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 #### `shipeasy ops qa-notes`
 
@@ -2958,7 +2934,6 @@ shipeasy ops qa-notes list [options] <handle>
 | Option | | Description |
 | --- | --- | --- |
 | `--kind <value>` | optional | Only notes of this kind. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy ops qa-notes create`
 
@@ -3001,7 +2976,6 @@ shipeasy ops qa-questions list [options] <handle>
 | Option | | Description |
 | --- | --- | --- |
 | `--status <value>` | optional | Only questions in this status. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy ops qa-questions ask`
 
@@ -3061,7 +3035,6 @@ shipeasy ops questions list [options] <handle>
 | Option | | Description |
 | --- | --- | --- |
 | `--status <value>` | optional | Filter by question status, or `all` (the default). |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy ops questions ask`
 
@@ -3097,7 +3070,7 @@ shipeasy ops questions answer [options] <handle> <questionId>
 
 | Option | | Description |
 | --- | --- | --- |
-| `--selected <value>` | optional | The option labels picked — exactly one for a single-select question (unless answering only with `other`), one or more for `multiSelect`. A platform action option (`action` set) is picked alone. |
+| `--selected <value>` | optional | The option labels picked — exactly one for a single-select question (unless answering only with `other`), one or more for `multiSelect`. A platform action option (`action` set) is picked alone. (repeatable) |
 | `--other <value>` | optional | A free-text "Other" answer — or, sent with a platform action option, the note that action posts on the item. |
 
 ##### `shipeasy ops questions cancel`
@@ -3112,10 +3085,6 @@ shipeasy ops questions cancel [options] <handle> <questionId>
 | --- | --- | --- |
 | `handle` | required | Per-project item number (e.g. `7`) or the full ops item id, or a trail handle (e.g. `T-12`) for a question on a trail. |
 | `questionId` | required | The question id (from `ask` or `list`). |
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 #### `shipeasy ops review-agents`
 
@@ -3132,10 +3101,6 @@ List review agents
 ```bash
 shipeasy ops review-agents list [options]
 ```
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy ops review-agents create`
 
@@ -3197,10 +3162,6 @@ shipeasy ops review-agents archive [options] <agentId>
 | --- | --- | --- |
 | `agentId` | required | The review agent's id or key. |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 #### `shipeasy ops routing-rules`
 
 Tag automation rules — the project's "when an item carries tag X, do Y" settings.
@@ -3216,10 +3177,6 @@ List tag automation rules
 ```bash
 shipeasy ops routing-rules list [options]
 ```
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy ops routing-rules create`
 
@@ -3257,10 +3214,6 @@ Show the merge gates
 ```bash
 shipeasy ops trail-gates get [options]
 ```
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy ops trail-gates set`
 
@@ -3420,7 +3373,6 @@ shipeasy ops list [options]
 | `--owner <value>` | optional | Narrow to items owned by one person OR one agent. Matches a person by `users.id`, email, or display name, and an agent by connector id, display name, or kebab-case handle — e.g. `owner=Claude` or `owner=alice@acme.dev`. Case-insensitive exact match. |
 | `--reporter <value>` | optional | Narrow to items filed by one reporter — an email, matched case-insensitive and exact against `reporterEmail`. Items with no reporter never match. While set, `status=all` also returns `pending_approval` items: public intake files every ticket as `pending_approval`, and a reporter must see the ticket they just filed. |
 | `--closed-since <value>` | optional | ISO-8601 timestamp. Items still being worked are always returned; `resolved` and `wont_fix` items only when they closed at or after this time (see `closedAt`). Combines with `status` like any other filter. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 #### `shipeasy ops create`
 
@@ -3531,7 +3483,6 @@ shipeasy ops get [options] <handle>
 | Option | | Description |
 | --- | --- | --- |
 | `--include <value>` | optional | `linked` inlines the content of every other member of the item's link group as `linkedItems`. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 #### `shipeasy ops update`
 
@@ -3645,7 +3596,7 @@ shipeasy ops notify [options]
 | --- | --- | --- |
 | `--title <value>` | optional | One-line headline of what's blocked. |
 | `--summary <value>` | optional | One sentence: why it can't be fixed in code. Renders markdown. |
-| `--steps <value>` | optional | Ordered steps the human should take to unblock — self-contained (the human reads only this card, not the agent's transcript), 3–6 steps, each naming the exact file, command, env var, or dashboard page. Renders markdown. |
+| `--steps <value>` | optional | Ordered steps the human should take to unblock — self-contained (the human reads only this card, not the agent's transcript), 3–6 steps, each naming the exact file, command, env var, or dashboard page. Renders markdown. (repeatable) |
 | `--href <value>` | optional | Dashboard-relative deep link to the related item. `null` is accepted and treated as "no link". |
 | `--dedupe-key <value>` | optional | Stable per-escalation key (e.g. `feedback:7`) so re-runs dedupe to one row. |
 
@@ -3664,10 +3615,6 @@ Show the current project
 ```bash
 shipeasy projects current [options]
 ```
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 #### `shipeasy projects upsert`
 
@@ -3730,7 +3677,6 @@ shipeasy tags list [options]
 | Option | | Description |
 | --- | --- | --- |
 | `--q <value>` | optional | Case-insensitive substring filter on the tag name. Omit to return every tag. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 #### `shipeasy tags get`
 
@@ -3744,10 +3690,6 @@ shipeasy tags get [options] <entityType> <entityId>
 | --- | --- | --- |
 | `entityType` | required | The kind of item — `ops`, `flag`, `config`, `killswitch`, `metric`, `error` or `alert_rule`. |
 | `entityId` | required | The item's handle — an ops item's number (e.g. `7`) or id; a flag/config/killswitch/metric/alert rule's name or id; a tracked error's id. |
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 #### `shipeasy tags set`
 
@@ -3847,10 +3789,6 @@ shipeasy trails items remove [options] <handle> <itemHandle>
 | `handle` | required | The trail's handle (`T-12`) or its id. |
 | `itemHandle` | required | The queue item's per-project number (e.g. `42`) or its full id. |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 #### `shipeasy trails marketing`
 
 The emails, posts and ads a trail's marketing channels deliver.
@@ -3870,10 +3808,6 @@ shipeasy trails marketing list [options] <handle>
 | Argument | | Description |
 | --- | --- | --- |
 | `handle` | required | The trail's handle (`T-12`) or its id. |
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy trails marketing create`
 
@@ -3908,10 +3842,6 @@ shipeasy trails marketing get [options] <handle> <assetId>
 | `handle` | required | The trail's handle (`T-12`) or its id. |
 | `assetId` | required | The marketing asset's id (`TrailMarketingAsset.id`). |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 ##### `shipeasy trails marketing update`
 
 Edit a marketing asset
@@ -3944,10 +3874,6 @@ shipeasy trails marketing submit [options] <handle> <assetId>
 | `handle` | required | The trail's handle (`T-12`) or its id. |
 | `assetId` | required | The marketing asset's id (`TrailMarketingAsset.id`). |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 ##### `shipeasy trails marketing request-changes`
 
 Ask for changes to a marketing asset
@@ -3978,10 +3904,6 @@ shipeasy trails marketing approve [options] <handle> <assetId>
 | `handle` | required | The trail's handle (`T-12`) or its id. |
 | `assetId` | required | The marketing asset's id (`TrailMarketingAsset.id`). |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 ##### `shipeasy trails marketing cancel`
 
 Cancel a marketing asset
@@ -3995,10 +3917,6 @@ shipeasy trails marketing cancel [options] <handle> <assetId>
 | `handle` | required | The trail's handle (`T-12`) or its id. |
 | `assetId` | required | The marketing asset's id (`TrailMarketingAsset.id`). |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 ##### `shipeasy trails marketing deliver`
 
 Deliver a marketing asset now
@@ -4011,10 +3929,6 @@ shipeasy trails marketing deliver [options] <handle> <assetId>
 | --- | --- | --- |
 | `handle` | required | The trail's handle (`T-12`) or its id. |
 | `assetId` | required | The marketing asset's id (`TrailMarketingAsset.id`). |
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy trails marketing mark-delivered`
 
@@ -4048,10 +3962,6 @@ shipeasy trails marketing preview [options] <handle> <assetId>
 | `handle` | required | The trail's handle (`T-12`) or its id. |
 | `assetId` | required | The marketing asset's id (`TrailMarketingAsset.id`). |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 ##### `shipeasy trails marketing results`
 
 Read each delivered asset's results
@@ -4063,10 +3973,6 @@ shipeasy trails marketing results [options] <handle>
 | Argument | | Description |
 | --- | --- | --- |
 | `handle` | required | The trail's handle (`T-12`) or its id. |
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 #### `shipeasy trails marketing-lists`
 
@@ -4083,10 +3989,6 @@ List contact lists
 ```bash
 shipeasy trails marketing-lists list [options]
 ```
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy trails marketing-lists upload`
 
@@ -4118,9 +4020,112 @@ shipeasy trails marketing-lists archive [options] <listId>
 | --- | --- | --- |
 | `listId` | required | The contact list's id (`MarketingList.id`). |
 
+#### `shipeasy trails marketing-media`
+
+Images and videos a trail's marketing uses: uploaded, fetched from a URL, or generated by the project's connected media generator (Higgsfield, on the project's own key and inside the spend limits a person set).
+
+```bash
+shipeasy trails marketing-media [options] [command]
+```
+
+##### `shipeasy trails marketing-media list`
+
+List a trail's marketing media
+
+```bash
+shipeasy trails marketing-media list [options] <handle>
+```
+
+| Argument | | Description |
+| --- | --- | --- |
+| `handle` | required | The trail's handle (`T-12`) or its id. |
+
+##### `shipeasy trails marketing-media upload`
+
+Add an image or a video to a trail
+
+```bash
+shipeasy trails marketing-media upload [options] <handle>
+```
+
+| Argument | | Description |
+| --- | --- | --- |
+| `handle` | required | The trail's handle (`T-12`) or its id. |
+
 | Option | | Description |
 | --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
+| `--content-base64 <value>` | optional | The file bytes, base64-encoded (a bare string or a `data:<mime>;base64,` URI). Pass this or `url`, not both. |
+| `--url <value>` | optional | A public https URL for the server to fetch the file from (no IP literals or internal hosts; max 25 MiB). Pass this or `contentBase64`, not both. |
+| `--filename <value>` | optional | File name, e.g. `launch-hero.png`. Defaults to the last segment of `url`, else `file`. |
+| `--mime-type <value>` | optional | Media type, e.g. `image/png`. Defaults from the data URI, the fetched response, or the filename extension. |
+
+##### `shipeasy trails marketing-media archive`
+
+Archive a trail's marketing media
+
+```bash
+shipeasy trails marketing-media archive [options] <handle> <mediaId>
+```
+
+| Argument | | Description |
+| --- | --- | --- |
+| `handle` | required | The trail's handle (`T-12`) or its id. |
+| `mediaId` | required | The media's id (`TrailMarketingMedia.id`). |
+
+##### `shipeasy trails marketing-media generations`
+
+List a trail's media generations
+
+```bash
+shipeasy trails marketing-media generations [options] <handle>
+```
+
+| Argument | | Description |
+| --- | --- | --- |
+| `handle` | required | The trail's handle (`T-12`) or its id. |
+
+##### `shipeasy trails marketing-media generate`
+
+Generate an image or a video for a trail
+
+```bash
+shipeasy trails marketing-media generate [options] <handle>
+```
+
+| Argument | | Description |
+| --- | --- | --- |
+| `handle` | required | The trail's handle (`T-12`) or its id. |
+
+| Option | | Description |
+| --- | --- | --- |
+| `--kind <value>` | optional | What the file is, decided by its real type and never by the name it came with. |
+| `--prompt <value>` | optional | What to make. For a video that starts from `imageUrl`, describe the motion and the camera. |
+| `--image-url <value>` | optional | A public https picture to start from — a `TrailMarketingMedia.url` works. For a video it is the first frame, and picks an image-to-video model when no `model` is named. |
+| `--aspect-ratio <value>` | optional | Width to height, e.g. `16:9`, `9:16`, `1:1`. The model refuses a ratio it does not make. |
+| `--duration-seconds <value>` | optional | Video only — length in whole seconds. Longer costs more; the model has its own minimum and maximum. |
+| `--model <value>` | optional | The generator's endpoint id, to use a specific model. Omit it for the default — `meta/muse-image-2.0/text-to-image` for an image, `meta/muse-video-2.0/text-to-video` for a video, `kling-video/v4.5-preview/image-to-video` for a video with `imageUrl`. |
+| `--input <value>` | optional | Extra parameters of the chosen model, passed to it as they are (e.g. `{"resolution":"480p"}`). `prompt`, `imageUrl`, `aspectRatio` and `durationSeconds` above win over the same parameter here. |
+
+##### `shipeasy trails marketing-media generation`
+
+Get a media generation
+
+```bash
+shipeasy trails marketing-media generation [options] <handle> <generationId>
+```
+
+| Argument | | Description |
+| --- | --- | --- |
+| `handle` | required | The trail's handle (`T-12`) or its id. |
+| `generationId` | required | The generation's id (`TrailMarketingGeneration.id`). |
+
+##### `shipeasy trails marketing-media generator`
+
+Get the project's media generator
+
+```bash
+shipeasy trails marketing-media generator [options]
+```
 
 #### `shipeasy trails milestones`
 
@@ -4182,10 +4187,6 @@ shipeasy trails milestones remove [options] <handle> <milestoneId>
 | `handle` | required | The trail's handle (`T-12`) or its id. |
 | `milestoneId` | required | The milestone's id (`TrailMilestone.id`). |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 #### `shipeasy trails resources`
 
 The flags, configs, kill switches, metrics, alert rules, events and i18n keys a trail ships or depends on, each with a role (`ships_behind`, `rollback`, `measures`, `guards`, `copy`, `touched`) and its live state.
@@ -4205,10 +4206,6 @@ shipeasy trails resources list [options] <handle>
 | Argument | | Description |
 | --- | --- | --- |
 | `handle` | required | The trail's handle (`T-12`) or its id. |
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy trails resources add`
 
@@ -4241,10 +4238,6 @@ shipeasy trails resources remove [options] <handle> <id>
 | `handle` | required | The trail's handle (`T-12`) or its id. |
 | `id` | required | The trail's link to the resource (`TrailResource.id`), not the entity's own id. |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 #### `shipeasy trails list`
 
 List trails
@@ -4268,7 +4261,6 @@ shipeasy trails list [options]
 | `--sort <value>` | optional | A column id, `-` prefixed for descending (`-updated`). An unknown column is a `400`. |
 | `--cursor <value>` | optional | Opaque cursor returned in the previous page's `next_cursor`. Omit for the first page. |
 | `--limit <value>` | optional | Page size (1–200). A page shorter than `limit` is the last one. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 #### `shipeasy trails create`
 
@@ -4289,7 +4281,7 @@ shipeasy trails create [options] <title>
 | `--priority <value>` | optional | Initial triage priority, or `null`. |
 | `--owner-id <value>` | optional | The `users.id` of the person to own the trail, or `null`. |
 | `--owner-connector-id <value>` | optional | The agent connector to own the trail, or `null`. |
-| `--repos <value>` | optional | Repos (`owner/repo`) the trail may open changes in. |
+| `--repos <value>` | optional | Repos (`owner/repo`) the trail may open changes in. (repeatable) |
 | `--origin-item <value>` | optional | Ship this: a queue item (number or id) to create the trail from. Its description seeds `body` when that is omitted, and it becomes the trail's first item with source `origin`. |
 | `--start-date <value>` | optional | The calendar day work starts (`YYYY-MM-DD`), or `null`. |
 | `--target-date <value>` | optional | The calendar day the trail is meant to ship by (`YYYY-MM-DD`), or `null`. |
@@ -4313,7 +4305,6 @@ shipeasy trails get [options] <handle>
 | Option | | Description |
 | --- | --- | --- |
 | `--files <value>` | optional | Include each merged change's full `changedFiles` list. Omitted, `changedFiles` is `null`. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 #### `shipeasy trails update`
 
@@ -4335,7 +4326,7 @@ shipeasy trails update [options] <handle>
 | `--priority <value>` | optional | Triage priority; `null` clears it. |
 | `--owner-id <value>` | optional | The `users.id` of the person owner; `null` unassigns. |
 | `--owner-connector-id <value>` | optional | The agent connector owner; `null` unassigns. |
-| `--repos <value>` | optional | Replaces the trail's repo scope. |
+| `--repos <value>` | optional | Replaces the trail's repo scope. (repeatable) |
 | `--start-date <value>` | optional | The calendar day work starts (`YYYY-MM-DD`); `null` clears it. |
 | `--target-date <value>` | optional | The calendar day the trail is meant to ship by (`YYYY-MM-DD`); `null` clears it. |
 | `--health <value>` | optional | Set the health by hand; `null` goes back to the derived health. |
@@ -4370,10 +4361,6 @@ shipeasy trails reopen [options] <handle>
 | --- | --- | --- |
 | `handle` | required | The trail's handle (`T-12`) or its id. |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 #### `shipeasy trails link-pr`
 
 Link a pull request to a trail
@@ -4406,7 +4393,6 @@ shipeasy trails unlink-pr [options] <handle>
 | Option | | Description |
 | --- | --- | --- |
 | `--pr-url <value>` | optional | The pull request's URL. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 #### `shipeasy trails start`
 
@@ -4498,10 +4484,6 @@ shipeasy trails plan-revisions [options] <handle>
 | --- | --- | --- |
 | `handle` | required | The trail's handle (`T-12`) or its id. |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 #### `shipeasy trails timeline`
 
 Read a trail's timeline
@@ -4519,7 +4501,6 @@ shipeasy trails timeline [options] <handle>
 | `--before <value>` | optional | ISO-8601 time; only events strictly before it (the `next` of the previous page). |
 | `--limit <value>` | optional | Most events to return (1-200). Defaults to 50. |
 | `--decisions <value>` | optional | Only the decisions. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 #### `shipeasy trails release-facts`
 
@@ -4536,7 +4517,6 @@ shipeasy trails release-facts [options] <handle>
 | Option | | Description |
 | --- | --- | --- |
 | `--proxy <value>` | optional | What to read the traffic from — `metric:<key>`, `event:<name>` or `flag:<key>`. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 #### `shipeasy trails pause-rollout`
 
@@ -4750,10 +4730,6 @@ shipeasy trails confirm-suspect [options] <handle> <suspectId>
 | `handle` | required | The trail's handle (`T-12`) or its id. |
 | `suspectId` | required | The suspect id (from `trails get`). |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 #### `shipeasy trails reject-suspect`
 
 Reject a suspected regression
@@ -4766,10 +4742,6 @@ shipeasy trails reject-suspect [options] <handle> <suspectId>
 | --- | --- | --- |
 | `handle` | required | The trail's handle (`T-12`) or its id. |
 | `suspectId` | required | The suspect id (from `trails get`). |
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ### `shipeasy release`
 
@@ -4800,7 +4772,6 @@ shipeasy release configs list [options]
 | `--limit <value>` | optional | Page size (1–500). Defaults to 100. |
 | `--cursor <value>` | optional | Opaque cursor returned in the previous page's `next_cursor`. Omit for the first page. |
 | `--q <value>` | optional | Case-insensitive substring filter across the resource's human-readable text columns (e.g. `name`, `title`, `description`). OR-matched across those columns; omit to return everything. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy release configs create`
 
@@ -4836,10 +4807,6 @@ shipeasy release configs get [options] <id>
 | --- | --- | --- |
 | `id` | required | Stable opaque config id (`cfg_…`) or the config's `name`. |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 ##### `shipeasy release configs update`
 
 Update a dynamic config
@@ -4872,10 +4839,6 @@ shipeasy release configs archive [options] <id>
 | Argument | | Description |
 | --- | --- | --- |
 | `id` | required | Stable opaque config id (`cfg_…`) or the config's `name`. |
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy release configs update-schema`
 
@@ -4920,7 +4883,6 @@ shipeasy release flags attributes list [options]
 | Option | | Description |
 | --- | --- | --- |
 | `--q <value>` | optional | Case-insensitive substring filter across the resource's human-readable text columns (e.g. `name`, `title`, `description`). OR-matched across those columns; omit to return everything. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ###### `shipeasy release flags attributes create`
 
@@ -4937,7 +4899,7 @@ shipeasy release flags attributes create [options] <name>
 | Option | | Description |
 | --- | --- | --- |
 | `--type <value>` | optional | Declared value type of a targeting attribute. |
-| `--enum-values <value>` | optional | Allowed values when `type` is `enum` (required in that case — 422 otherwise); `null` for non-enum types. |
+| `--enum-values <value>` | optional | Allowed values when `type` is `enum` (required in that case — 422 otherwise); `null` for non-enum types. (repeatable) |
 | `--required <value>` | optional | Whether the attribute must be present on the evaluation context. |
 | `--description <value>` | optional | Optional human note shown in the dashboard. |
 | `--sdk-path <value>` | optional | Optional dotted path the SDK reads the value from. |
@@ -4954,10 +4916,6 @@ shipeasy release flags attributes get [options] <id>
 | --- | --- | --- |
 | `id` | required | The attribute id. |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 ###### `shipeasy release flags attributes update`
 
 Update a targeting attribute
@@ -4973,7 +4931,7 @@ shipeasy release flags attributes update [options] <id>
 | Option | | Description |
 | --- | --- | --- |
 | `--type <value>` | optional | Declared value type of a targeting attribute. |
-| `--enum-values <value>` | optional | Replacement allowed values (for `enum`), or `null` to clear. |
+| `--enum-values <value>` | optional | Replacement allowed values (for `enum`), or `null` to clear. (repeatable) |
 | `--required <value>` | optional | Whether the attribute must be present on the evaluation context. |
 | `--description <value>` | optional | Optional human note shown in the dashboard. |
 | `--sdk-path <value>` | optional | Optional dotted path the SDK reads the value from. |
@@ -4989,10 +4947,6 @@ shipeasy release flags attributes archive [options] <id>
 | Argument | | Description |
 | --- | --- | --- |
 | `id` | required | The attribute id. |
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy release flags templates`
 
@@ -5014,7 +4968,6 @@ shipeasy release flags templates list [options]
 | --- | --- | --- |
 | `--q <value>` | optional | Case-insensitive substring filter across the resource's human-readable text columns (e.g. `name`, `title`, `description`). OR-matched across those columns; omit to return everything. |
 | `--query <value>` | optional | Deprecated alias for `q`, kept working for one release. Prefer `q`. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ###### `shipeasy release flags templates create`
 
@@ -5047,10 +5000,6 @@ shipeasy release flags templates get [options] <id>
 | Argument | | Description |
 | --- | --- | --- |
 | `id` | required | Built-in slug (`country`) or customer template id (`gtpl_…`). |
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ###### `shipeasy release flags templates update`
 
@@ -5085,10 +5034,6 @@ shipeasy release flags templates archive [options] <id>
 | --- | --- | --- |
 | `id` | required | Customer template id (`gtpl_…`) or its `name`. |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 ##### `shipeasy release flags list`
 
 List feature gates
@@ -5102,7 +5047,6 @@ shipeasy release flags list [options]
 | `--limit <value>` | optional | Page size (1–500). Defaults to 100. |
 | `--cursor <value>` | optional | Opaque cursor returned in the previous page's `next_cursor`. Omit for the first page. |
 | `--q <value>` | optional | Case-insensitive substring filter across the resource's human-readable text columns (e.g. `name`, `title`, `description`). OR-matched across those columns; omit to return everything. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy release flags create`
 
@@ -5142,10 +5086,6 @@ shipeasy release flags get [options] <id>
 | --- | --- | --- |
 | `id` | required | Stable opaque gate id (`gat_…`) or the gate's `name`. |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 ##### `shipeasy release flags update`
 
 Update a feature gate
@@ -5183,10 +5123,6 @@ shipeasy release flags archive [options] <id>
 | --- | --- | --- |
 | `id` | required | Stable opaque gate id (`gat_…`) or the gate's `name`. |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 ##### `shipeasy release flags enable`
 
 Enable a gate
@@ -5199,10 +5135,6 @@ shipeasy release flags enable [options] <id>
 | --- | --- | --- |
 | `id` | required | Stable opaque gate id (`gat_…`) or the gate's `name`. |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 ##### `shipeasy release flags disable`
 
 Disable a gate
@@ -5214,10 +5146,6 @@ shipeasy release flags disable [options] <id>
 | Argument | | Description |
 | --- | --- | --- |
 | `id` | required | Stable opaque gate id (`gat_…`) or the gate's `name`. |
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy release flags activity`
 
@@ -5234,7 +5162,6 @@ shipeasy release flags activity [options] <id>
 | Option | | Description |
 | --- | --- | --- |
 | `--limit <value>` | optional | Max rows to return (1–100). Defaults to 20. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy release flags whitelist`
 
@@ -5247,10 +5174,6 @@ shipeasy release flags whitelist [options] <id>
 | Argument | | Description |
 | --- | --- | --- |
 | `id` | required | Stable opaque gate id (`gat_…`) or the gate's `name`. |
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy release flags whitelist-add`
 
@@ -5267,7 +5190,7 @@ shipeasy release flags whitelist-add [options] <id>
 | Option | | Description |
 | --- | --- | --- |
 | `--attr <value>` | optional | Identity attribute to match on. Only honoured when the gate has no whitelist yet (this call creates it); passing an attribute that disagrees with an existing whitelist is a 409 rather than a silent re-key of the entries already there. |
-| `--entries <value>` | optional | Identities to admit. Already-listed entries are skipped, so the call is idempotent. |
+| `--entries <value>` | optional | Identities to admit. Already-listed entries are skipped, so the call is idempotent. (repeatable) |
 
 ##### `shipeasy release flags whitelist-set`
 
@@ -5284,7 +5207,7 @@ shipeasy release flags whitelist-set [options] <id>
 | Option | | Description |
 | --- | --- | --- |
 | `--attr <value>` | optional | Identity attribute to match on. Defaults to the whitelist's current attribute, or `email` when the gate has no whitelist yet. |
-| `--entries <value>` | optional | The complete whitelist after the call. Pass `[]` to remove the whitelist from the gate entirely. |
+| `--entries <value>` | optional | The complete whitelist after the call. Pass `[]` to remove the whitelist from the gate entirely. (repeatable) |
 
 ##### `shipeasy release flags whitelist-remove`
 
@@ -5300,7 +5223,7 @@ shipeasy release flags whitelist-remove [options] <id>
 
 | Option | | Description |
 | --- | --- | --- |
-| `--entries <value>` | optional | Identities to stop admitting. Entries that aren't listed are skipped, so the call is idempotent. |
+| `--entries <value>` | optional | Identities to stop admitting. Entries that aren't listed are skipped, so the call is idempotent. (repeatable) |
 
 #### `shipeasy release killswitch`
 
@@ -5323,7 +5246,6 @@ shipeasy release killswitch list [options]
 | `--limit <value>` | optional | Page size (1–500). Defaults to 100. |
 | `--cursor <value>` | optional | Opaque cursor returned in the previous page's `next_cursor`. Omit for the first page. |
 | `--q <value>` | optional | Case-insensitive substring filter across the resource's human-readable text columns (e.g. `name`, `title`, `description`). OR-matched across those columns; omit to return everything. |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy release killswitch create`
 
@@ -5356,10 +5278,6 @@ shipeasy release killswitch get [options] <id>
 | --- | --- | --- |
 | `id` | required | Stable opaque killswitch id (`ksw_…`) or the killswitch's `name`. |
 
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
-
 ##### `shipeasy release killswitch update`
 
 Update a killswitch
@@ -5390,10 +5308,6 @@ shipeasy release killswitch archive [options] <id>
 | Argument | | Description |
 | --- | --- | --- |
 | `id` | required | Stable opaque killswitch id (`ksw_…`) or the killswitch's `name`. |
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ##### `shipeasy release killswitch set`
 
@@ -5472,10 +5386,6 @@ Show the current project
 ```bash
 shipeasy whoami [options]
 ```
-
-| Option | | Description |
-| --- | --- | --- |
-| `--data <value>` | optional | Request body as a JSON object. |
 
 ### `shipeasy setup`
 
@@ -6358,6 +6268,9 @@ All error codes:
 | `METRIC_NOT_FOUND` | The referenced metric does not exist or is not visible to the caller. |
 | `METRIC_UNKNOWN_ID` | The supplied metric id is malformed or not recognised. |
 | `AGENT_NOT_CONNECTED` | The named AI agent type has no connected trigger connector in this project — list the available agents (`ops agents list` / `GET /api/admin/agent-profiles`) and use one of those, or connect the agent under Settings → Triggers. |
+| `GENERATOR_NOT_CONNECTED` | The project has no media generator connected, or the connected key is no longer accepted — a person connects Higgsfield under Settings → Trails. |
+| `GENERATOR_BALANCE` | The project's balance at the media generator is too low for the request — a person adds funds there. |
+| `SPEND_LIMIT` | The request would cost more than the project allows — past its limit for one generation, or past what is left of its limit for the day (resets 00:00 UTC). A person changes either under Settings → Trails. |
 
 Hand-written tools (`projects_upsert` and auth) layer the `.shipeasy` bind or the device-auth flow on top of the admin API rather than being plain spec calls, so they don't use this envelope. All filesystem / AST tooling (project detection, i18n source scanners / codemods / loader install) now lives in the `shipeasy` CLI, not this MCP server.
 
@@ -7741,6 +7654,10 @@ fire claimed is adopted by the FIRST session to ack it. A run silent past
 the stuck-run threshold (6h), or `takeover: true`, is superseded instead.
 A human ack never replaces an open agent run.
 
+**Brain.** The answer carries `brain`: the item's brain brief — up to
+five decisions, pitfalls and conventions tied to it. Read them before you
+design (`ops brain brief --item <n>` returns more).
+
 **Use case:** Call this first when picking an item up, so the team sees
 who/what is working on it in real time.
 
@@ -7997,7 +7914,14 @@ _Errors_ — beyond the [common errors](#errors):
 
 **Get one queue item**
 
-Fetch a single queue item by its per-project `number` or full id.
+Fetch a single queue item by its per-project `number` or full id. An
+agent's read also carries `brain`: the decisions, pitfalls and conventions
+the project brain ties to the item. Read them before you design.
+
+`brain` holds up to five notes, best first, each with why it is there; a
+decision carries what was chosen, over what and why. Follow them, or say
+why not. Open one with `ops brain get <slug>`, and ask for more (by task
+words or by the files you will touch) with `ops brain brief`.
 
 An item linked to others (blocked by / blocking / duplicate of) carries its `group`: every connected item, and the `master` agent runs work through. Pass `include=linked` to inline the other members' content as `linkedItems`, so one call reads the whole group.
 
@@ -8541,6 +8465,10 @@ _Parameters_
 | `autopilot.maxFixRounds` | required | `integer` | Fix rounds per change before autopilot hands the trail over. _(0–10)_ |
 | `autopilot.maxPullBacks` | required | `integer` | Pull-backs of the rollout before autopilot hands the trail over. _(0–10)_ |
 | `autopilot.maxRuns` | required | `integer` | Agent runs autopilot may start in all (build, fix and investigation runs). _(0–100)_ |
+| `autopilot.marketing` | optional | `object` | Whether, and how far, autopilot approves a trail's marketing drafts. Off unless a person turns it on (`approve` defaults to `false`), so turning autopilot on for the code never starts sending marketing. With it on, a draft submitted for review is approved as `autopilot (authorized by <the person who turned autopilot on>)` when it is inside these limits, and approval is what sends it at its timing. A draft outside them — a channel not listed, an email past `maxRecipients`, copy that still has a placeholder — never pauses autopilot; it stays in review for a person, who is told. The plan's daily email cap, the suppression list and the `marketing.pause_sends` kill switch apply to an autopilot approval exactly as to a person's. Each field omitted keeps its current value. |
+| `autopilot.marketing.approve` | optional | `boolean` | Whether autopilot approves marketing drafts in a person's place. |
+| `autopilot.marketing.channels` | optional | `"blog" \| "email" \| "social" \| "ads" \| "landing" \| "community" \| "press" \| "in_app" \| "other"[]` | Plan channels autopilot may approve on. Empty = any. |
+| `autopilot.marketing.maxRecipients` | optional | `any` | The most recipients one email autopilot approves may reach, after suppressed addresses are removed. `null` = no limit of its own (the plan's daily cap still applies). |
 | `intakeMatching` | optional | `boolean` | Whether new and still-open errors, alerts, bugs and feature requests are compared with the project's open trails. A confident match attaches the item to the trail with the evidence; a weak one lands under the trail's possibly related list for its owner to confirm or reject. Matching never creates a trail. _(default `true`)_ |
 | `repos` | optional | `object` | Per-repo overrides keyed by `owner/repo`. An override replaces the project's `checks.required` for changes in that repo; every other gate stays project-wide. |
 
@@ -8991,20 +8919,64 @@ on its own from the work (every item, trail, PR, file, flag and metric is
 a note, linked the moment anything mentions it) and from knowledge sent
 in, which is reconciled into what is already known: later and stronger
 sources rewrite weaker or older ones, and every rewrite keeps a revision.
-Search it before you design; teach it what you learned.
+Three habits: read the brief before you design or change something
+(`brief`), record a decision the moment a person makes one (`decide`),
+and teach it what the work taught before you close out (`ingest`).
+
+##### `ops_brain_brief`
+
+**Read the brief before you change something**
+
+Call this BEFORE you design or change anything in an area: what did the
+team already decide, what breaks here. Returns the few decisions, pitfalls
+and conventions tied to an item (`item`), the files you will touch
+(`paths`) or the task in words (`task`), and why each is there.
+
+Pass at least one of `item`, `task` and `paths`; together they narrow the
+brief. Notes come best first: linked to the work through the graph (the
+item's neighbourhood, whatever links to those files), then sharing a
+project tag with the item, then matching the words. A decision carries
+what was chosen, over what and why. Follow what the brief says, or say
+why not; open a note with `ops brain get <slug>` when its line is not
+enough. Only active knowledge is returned, and never the answers to the
+item's own questions (the item already carries those). `ops get` and
+`ops ack` carry the same brief for their item as `brain`.
+
+**Use cases**
+
+- **Picking up an item** — `ops brain brief --item 42`.
+- **Before editing code** — `ops brain brief --paths apps/web/src/checkout/retry.ts,apps/web/src/billing`.
+- **Before designing** — `ops brain brief --task "retry failed card captures"`.
+
+_Parameters_
+
+| Parameter | | Type | Description |
+| --- | --- | --- | --- |
+| `item` | optional | `string` | The work the brief is for: an ops item (`42`, or its id) or a trail (`T-12`). _(length 1–100)_ |
+| `task` | optional | `string` | What you are about to do, in words, e.g. `retry failed card captures`. _(length 1–500)_ |
+| `paths` | optional | `string` | Repo paths you are about to touch, comma-separated — files, or a directory for everything under it (up to 10). _(length 1–2000)_ |
+| `limit` | optional | `integer` | Maximum notes (1-12). Defaults to 6. _(1–12)_ |
+
+_Errors_ — beyond the [common errors](#errors):
+
+- `BAD_REQUEST` — Malformed request (bad JSON, missing project scope).
+- `NOT_FOUND` — The resource does not exist or is not visible to the caller.
+- `VALIDATION` — The request body failed structural (schema) validation.
 
 ##### `ops_brain_coverage`
 
 **Check how complete the brain is on a topic**
 
-What the brain knows about a topic, and what it is missing, as a ranked
-worklist. It takes the notes matching `topic` (or `slug` and its
-neighbours), then checks them for gaps: subjects other notes link to that
-nobody wrote, thin notes, notes with no summary, notes that name code but
-are not grounded in it, anchors whose code changed, held claims, live
+Call this when asked whether the brain is complete on a topic, or to
+fill its gaps. Returns the notes in scope, a 0-100 `score`, and `gaps`
+worst first; `next` is the worklist of what to write.
+
+It takes the notes matching `topic` (or `slug` and its neighbours), then
+checks them for gaps: subjects other notes link to that nobody wrote,
+thin notes, notes with no summary, notes that name code but are not
+grounded in it, anchors whose code changed, held claims, live
 contradictions, notes untouched for six months, and the kinds of
-knowledge still missing (no pitfall, no decision…). `score` is 0-100.
-`next` is what to write, worst first.
+knowledge still missing (no pitfall, no decision…).
 
 **Use case:** a system keeps the brain complete on what matters. It reads
 `ops brain coverage --topic checkout`, ingests notes that answer `next`,
@@ -9020,16 +8992,76 @@ _Parameters_
 
 _Errors_ — beyond the [common errors](#errors):
 
+- `BAD_REQUEST` — Malformed request (bad JSON, missing project scope).
 - `NOT_FOUND` — The resource does not exist or is not visible to the caller.
+- `VALIDATION` — The request body failed structural (schema) validation.
+
+##### `ops_brain_decide`
+
+**Record a decision the moment it is made**
+
+Call this the moment a person makes a call between alternatives in your
+session, including their answer to a question you asked them: what was
+chosen, over what, and why. Not for an answered `ops questions ask`
+question (it records itself), a routing answer or "no preference".
+
+A decision is the one thing the code cannot show: what was turned down,
+and why. Record it once and every later run that touches the same item,
+files or topic is handed it in its brief instead of re-opening the
+question. Give `title` (the decision in one line), `chosen`, the
+`rejected` alternatives with the reason each lost, `why`, and `by` when a
+person decided. Tie it to the work with `item` or `trail`, and to what it
+concerns with `about` (a flag, a repo path, a concept).
+
+The same `title` again updates that decision instead of adding a second
+one, and `slug` names an existing decision to update in place; either way
+a field left out keeps its value, so adding a reason later is one small
+call. `supersedes` marks the earlier decisions this one replaces. An
+agent's record never overwrites what a person recorded in the dashboard:
+the answer is then `unchanged`, with the record that stands.
+
+**Use case:** the user says "cap capture retries at 3, a fourth lands
+after the idempotency key expires" →
+`ops brain decide "Capture retries stop at 3" --chosen "Retry 3 times with backoff" --rejected "Retry until success" --rejected "No retry" --why "A fourth retry lands after the idempotency key expires" --item 42`.
+
+_Parameters_
+
+| Parameter | | Type | Description |
+| --- | --- | --- | --- |
+| `title` | required | `string` | The decision in one line, e.g. `Capture retries stop at 3`. It names the note: the same title again updates that decision instead of adding a second one. _(length 1–160)_ |
+| `chosen` | optional | `string` | What was chosen. Defaults to the title. _(length 0–200)_ |
+| `question` | optional | `string` | What needed deciding, e.g. `How many times should capture retry?`. _(length 0–500)_ |
+| `why` | optional | `string` | The reason for the call, in the decider's words. A decision without one is flagged for a person to fill in. _(length 0–500)_ |
+| `rejected` | optional | `any[]` | The alternatives turned down — each a label (`No retry`) or `{"label": "Retry until success", "why": "double charges"}`. |
+| `by` | optional | `string` | Who made the call — an email or a name. Defaults to the caller. When a person decided in your session, name the person. _(length 0–200)_ |
+| `item` | optional | `any` | The ops item it was made on — its number (`42`) or id. Ties the decision to that item, and makes it count as the item's record. |
+| `trail` | optional | `string` | The trail it was made on, e.g. `T-3`. _(length 1–60)_ |
+| `about` | optional | `string[]` | What it concerns, so the decision is handed to whoever touches those next: `flag/checkout`, a repo path (`apps/web/src/retry.ts`), `#42`, or a concept by name (`Idempotency key`). |
+| `supersedes` | optional | `string[]` | Slugs or titles of earlier decisions this one replaces. They are kept as history and marked superseded. |
+| `tags` | optional | `string[]` | The project's own tags (see `tags list`). Any tag the project does not have comes back in `dropped.tags`. |
+| `as_of` | optional | `string` | When it was decided, as an ISO date (`2026-12-25`) or date-time. Defaults to now. _(pattern `^\d{4}-\d{2}-\d{2}(T[\d:.]+(Z\|[+-]\d{2}:\d{2}))?$`)_ |
+| `slug` | optional | `string` | Update THIS existing decision in place rather than the one the title names. Fields left out keep their value, so adding a reason takes only `slug`, `title` and `why`. _(length 1–200)_ |
+
+_Errors_ — beyond the [common errors](#errors):
+
+- `BAD_REQUEST` — Malformed request (bad JSON, missing project scope).
+- `NOT_FOUND` — The resource does not exist or is not visible to the caller.
+- `ALREADY_EXISTS` — A resource with this name already exists in the project.
 - `VALIDATION` — The request body failed structural (schema) validation.
 
 ##### `ops_brain_get`
 
 **Read one brain note**
 
-One note in full: body, current facts and their history, held claims,
-every source that asserted it, and every link in and out (a backlink
-reads by its inverse relation — `touched_by`, `superseded_by`).
+Call this to open a note a brief, a search or a `[[slug]]` line in your
+prompt named, before you act on its headline. Returns it in full: body,
+current facts and their history, a decision's record (what was chosen,
+each alternative and why) and every link in and out.
+
+Also: held claims, every source that asserted it, `decides` (the item or
+trail a decision was made on) and `supersededBy` (a later note replaced
+this one — read that instead). A backlink reads by its inverse relation
+(`touched_by`, `superseded_by`).
 
 **Use case:** `ops brain get flag/checkout` shows every item, trail,
 decision and pitfall that mentions the flag.
@@ -9039,18 +9071,22 @@ _Parameters_
 | Parameter | | Type | Description |
 | --- | --- | --- | --- |
 | `slug` | required | `string` | The note's slug: `flag/checkout`, `item/42`, `file/apps/web/src/a.ts`, `checkout-retry-policy`. _(length 1–300)_ |
+| `item` | optional | `string` | The ops item you are working (`42`), so the team can see which work the note was read for. _(length 1–100)_ |
 
 _Errors_ — beyond the [common errors](#errors):
 
+- `BAD_REQUEST` — Malformed request (bad JSON, missing project scope).
 - `NOT_FOUND` — The resource does not exist or is not visible to the caller.
+- `VALIDATION` — The request body failed structural (schema) validation.
 
 ##### `ops_brain_graph`
 
 **Read a neighbourhood of the brain**
 
-The notes within `depth` hops of `slug` (links followed both ways) and the
-edges between them — or, without a slug, the most recently updated notes
-and their edges.
+Call this to see everything around one note — the work, files, flags
+and knowledge it connects. Returns the notes within `depth` hops of
+`slug` (links followed both ways) and the edges between them — or,
+without a slug, the most recently updated notes and their edges.
 
 **Use case:** Everything two hops from `item/42`: its files, the flags it
 mentions, and the pitfalls other work left on them.
@@ -9065,18 +9101,24 @@ _Parameters_
 
 _Errors_ — beyond the [common errors](#errors):
 
+- `BAD_REQUEST` — Malformed request (bad JSON, missing project scope).
 - `NOT_FOUND` — The resource does not exist or is not visible to the caller.
+- `VALIDATION` — The request body failed structural (schema) validation.
 
 ##### `ops_brain_ingest`
 
-**Teach the brain**
+**Teach the brain what the work taught**
 
-Send knowledge in — one to twenty notes. Each is reconciled into the note
-its title lands on rather than added beside it: the later claim wins
-within the same source strength, a weaker source never overwrites a
-stronger one (a person > verified code > a merged PR > a ticket > text
-sent in), every rewrite keeps a revision, and the same text twice changes
-nothing.
+Call this before you close out work that taught something a later run
+needs — a pitfall, a convention, how a component fits, where the code
+lives — and when seeding the brain from the repo. Sends one to twenty
+notes. For a call between alternatives, use `ops brain decide`.
+
+Each note is reconciled into the note its title lands on rather than
+added beside it: the later claim wins within the same source strength, a
+weaker source never overwrites a stronger one (a person > verified code >
+a merged PR > a ticket > text sent in), every rewrite keeps a revision,
+and the same text twice changes nothing.
 
 By default shipeasy's model extracts and verifies the text (billed to the
 project's Jarvis credits). When you already wrote each note in its final
@@ -9089,6 +9131,12 @@ outrank anything said about that code, and it is re-checked when the file
 changes. Tag a note with the project's own tags: `tags:: checkout, ios`
 (see `tags list`). Only tags the project already has are kept; any other
 comes back in `dropped`. Lessons, not logs: one subject per note.
+
+A decision can be written in the markup too: under `type:: decision`, the
+lines `chosen::`, `question::`, `why::` and `by::` and one
+`rejected:: <label> — <why>` line per alternative turned down fill the
+note's decision record (`decided_by:: <name>` reads as `by`). One
+decision made right now is simpler as `ops brain decide`.
 
 **Use case:** Seeding: read README / CLAUDE.md / design docs, then send
 `{notes: [{text: "# Retries are capped\ntype:: convention\n…", extract: false, source: "seed:claude", evidence: [{path: "src/retry.ts", snippet: "export const MAX_RETRIES = 3;"}]}]}`.
@@ -9108,14 +9156,25 @@ _Errors_ — beyond the [common errors](#errors):
 
 **Search the project brain**
 
-Search the project's knowledge graph — conventions, pitfalls, decisions,
-concepts and facts, plus a note for every item, trail, flag, metric, PR
-and file they link. Title and slug hits rank over body hits, and a
-well-linked note over a lonely one. No `q` returns the most recently
-updated notes. Read one in full with `ops brain get <slug>`.
+Call this when you need what the team knows about a topic: "what did we
+decide about X", "why is it done this way". Returns conventions, pitfalls,
+decisions (chosen, rejected, why), concepts and facts, each with the line
+that matched. Starting work? Read `ops brain brief` first.
 
-**Use case:** Before designing a change to checkout, an agent asks what
-the team knows: `ops brain search "checkout retry"`.
+It searches titles, slugs, tags, summaries, bodies and current fact
+values, across the knowledge notes and the note every item, trail, flag,
+metric, PR and file has. A title, slug or tag hit ranks over a body hit,
+knowledge over the entity notes it hangs on, and a well-linked note over
+a lonely one. No `q` returns the most recently updated notes. A decision
+row carries `decision` (chosen, rejected, why, by); read any note in full
+with `ops brain get <slug>`.
+
+A `stub` (a name something links to, nothing written yet) and a `merged`
+note are left out unless `status` asks for them. An empty answer is
+recorded as a gap the team sees, so search for what you actually need.
+
+**Use case:** "What did we decide about checkout retries?" →
+`ops brain search "checkout retry" --type decision`.
 
 _Parameters_
 
@@ -9124,10 +9183,13 @@ _Parameters_
 | `q` | optional | `string` | Free-text query, e.g. `checkout retry`. _(length 1–500)_ |
 | `type` | optional | `"item" \| "trail" \| "flag" \| "config" \| "killswitch" \| "metric" \| "universe" \| "alert" \| "pr" \| "file" \| "concept" \| "decision" \| "convention" \| "pitfall" \| "fact"` | A note's type. Entity notes (`item` … `file`) mirror something that exists elsewhere and are created the first time anything links to them; knowledge notes (`concept`, `decision`, `convention`, `pitfall`, `fact`) hold what the team learned. |
 | `limit` | optional | `integer` | Maximum notes to return (1-100). Defaults to 20. _(1–100)_ |
+| `status` | optional | `"stub" \| "candidate" \| "active" \| "superseded" \| "merged" \| "all"` | Only notes in this status, or `all` for every status. By default `stub` and `merged` notes are left out: neither is an answer. |
+| `item` | optional | `string` | The ops item you are working (`42`), so the team can see which work the search was for. _(length 1–100)_ |
 
 _Errors_ — beyond the [common errors](#errors):
 
 - `BAD_REQUEST` — Malformed request (bad JSON, missing project scope).
+- `VALIDATION` — The request body failed structural (schema) validation.
 
 ##### `ops_brain_sources`
 
@@ -9143,14 +9205,19 @@ _Parameters_
 | --- | --- | --- | --- |
 | `limit` | optional | `integer` | Maximum sources (1-200). Defaults to 50. _(1–200)_ |
 
+_Errors_ — beyond the [common errors](#errors):
+
+- `BAD_REQUEST` — Malformed request (bad JSON, missing project scope).
+- `VALIDATION` — The request body failed structural (schema) validation.
+
 ##### `ops_brain_status`
 
 **Brain status and seeding guide**
 
-What the project brain holds — notes per type, links, candidates, held
-claims, orphans, the intake queue — and `guide`, the playbook for seeding
-or extending it. Call it first when asked to set up, seed or grow the
-brain, and again when done to report what changed.
+Call this first when asked to set up, seed or grow the project brain, and
+again when done to report what changed. Returns what the brain holds —
+notes per type, links, candidates, held claims, the intake queue — and
+`guide`, the playbook for seeding it from the repo.
 
 **Use case:** "Set up our brain" — read the status, follow `guide`
 (read the repo's own knowledge, write notes with `ops brain ingest`), then
@@ -9159,6 +9226,11 @@ read the status again.
 _Parameters_
 
 _No parameters._
+
+_Errors_ — beyond the [common errors](#errors):
+
+- `BAD_REQUEST` — Malformed request (bad JSON, missing project scope).
+- `VALIDATION` — The request body failed structural (schema) validation.
 
 #### Investigations
 
@@ -9786,6 +9858,10 @@ _Parameters_
 | `autopilot.limits.maxFixRounds` | optional | `integer` | — _(0–10)_ |
 | `autopilot.limits.maxPullBacks` | optional | `integer` | — _(0–10)_ |
 | `autopilot.limits.maxRuns` | optional | `integer` | — _(0–100)_ |
+| `autopilot.limits.marketing` | optional | `object` | Whether, and how far, autopilot approves a trail's marketing drafts. Off unless a person turns it on (`approve` defaults to `false`), so turning autopilot on for the code never starts sending marketing. With it on, a draft submitted for review is approved as `autopilot (authorized by <the person who turned autopilot on>)` when it is inside these limits, and approval is what sends it at its timing. A draft outside them — a channel not listed, an email past `maxRecipients`, copy that still has a placeholder — never pauses autopilot; it stays in review for a person, who is told. The plan's daily email cap, the suppression list and the `marketing.pause_sends` kill switch apply to an autopilot approval exactly as to a person's. Each field omitted keeps its current value. |
+| `autopilot.limits.marketing.approve` | optional | `boolean` | Whether autopilot approves marketing drafts in a person's place. |
+| `autopilot.limits.marketing.channels` | optional | `"blog" \| "email" \| "social" \| "ads" \| "landing" \| "community" \| "press" \| "in_app" \| "other"[]` | Plan channels autopilot may approve on. Empty = any. |
+| `autopilot.limits.marketing.maxRecipients` | optional | `any` | The most recipients one email autopilot approves may reach, after suppressed addresses are removed. `null` = no limit of its own (the plan's daily cap still applies). |
 | `listToken` | optional | `string` | REQUIRED. The `listToken` returned by the most recent `trails_list` call. It proves you listed existing trails and confirmed this one doesn't already exist before creating it. Call `trails_list` first if you don't have a fresh token. |
 
 _Errors_ — beyond the [common errors](#errors):
@@ -10267,6 +10343,10 @@ _Parameters_
 | `autopilot.limits.maxFixRounds` | optional | `integer` | — _(0–10)_ |
 | `autopilot.limits.maxPullBacks` | optional | `integer` | — _(0–10)_ |
 | `autopilot.limits.maxRuns` | optional | `integer` | — _(0–100)_ |
+| `autopilot.limits.marketing` | optional | `object` | Whether, and how far, autopilot approves a trail's marketing drafts. Off unless a person turns it on (`approve` defaults to `false`), so turning autopilot on for the code never starts sending marketing. With it on, a draft submitted for review is approved as `autopilot (authorized by <the person who turned autopilot on>)` when it is inside these limits, and approval is what sends it at its timing. A draft outside them — a channel not listed, an email past `maxRecipients`, copy that still has a placeholder — never pauses autopilot; it stays in review for a person, who is told. The plan's daily email cap, the suppression list and the `marketing.pause_sends` kill switch apply to an autopilot approval exactly as to a person's. Each field omitted keeps its current value. |
+| `autopilot.limits.marketing.approve` | optional | `boolean` | Whether autopilot approves marketing drafts in a person's place. |
+| `autopilot.limits.marketing.channels` | optional | `"blog" \| "email" \| "social" \| "ads" \| "landing" \| "community" \| "press" \| "in_app" \| "other"[]` | Plan channels autopilot may approve on. Empty = any. |
+| `autopilot.limits.marketing.maxRecipients` | optional | `any` | The most recipients one email autopilot approves may reach, after suppressed addresses are removed. `null` = no limit of its own (the plan's daily cap still applies). |
 
 _Errors_ — beyond the [common errors](#errors):
 
@@ -10579,8 +10659,10 @@ _Errors_ — beyond the [common errors](#errors):
 #### Marketing
 
 The emails, posts and ads a trail's marketing channels deliver. Each is a
-draft until it is submitted, and goes out only after a person approves it
-— never an agent, a key or autopilot. Every link is UTM-tagged on approve
+draft until it is submitted, and goes out only once it is approved — by a
+person, or by autopilot on a trail where a person turned that on
+(`autopilot.limits.marketing.approve`); never by an agent or a key. Every
+link is UTM-tagged on approve
 so signups are credited to the asset; an approved asset waits in
 `scheduled` until its timing (at release, at full rollout, after the goal,
 or a milestone) arrives. Emails are sent by the platform; posts and ads
@@ -10614,7 +10696,7 @@ _Errors_ — beyond the [common errors](#errors):
 
 **Draft a marketing asset**
 
-Draft an email, post or ad for one of the trail's marketing channels. The channel decides the kind: `email` makes an email, `ads` an ad, every other channel a post. The draft goes nowhere until it is submitted and a person approves it.
+Draft an email, post or ad for one of the trail's marketing channels. The channel decides the kind: `email` makes an email, `ads` an ad, every other channel a post. The draft goes nowhere until it is submitted and approved: by a person, or by autopilot on a trail where a person turned marketing approval on.
 
 Served only while the `trail_marketing` flag is on for the project; otherwise `404`.
 
@@ -10632,13 +10714,13 @@ _Parameters_
 | `timing` | optional | `string` | When it may go out — `before_release` (the default), `at_release`, `at_full_rollout`, `after_goal`, or a milestone's name. _(length 1–120)_ |
 | `content` | required | `object` | The asset's content, typed by kind:
 - `email` — `subject`, `html` and/or `text`.
-- `post` — `body`, optional `media` URLs and a `target` (the Slack channel, the subreddit, the account). A `target` of `slack`, `slack:#channel` or `slack:<channel id>` makes it a Slack post, published through the project's Slack connector on delivery (`slack` alone is the connector's notification channel); any other post is a hand-off a person marks posted.
-- `ad` — `variants` (each a `headline`, `body` and `cta`), `platform`, `budget`, and an optional `audience` description. |
+- `post` — `body`, optional `media` URLs (see `trails marketing-media`) and a `target` (the Slack channel, the subreddit, the account). A `target` of `slack`, `slack:#channel` or `slack:<channel id>` makes it a Slack post, published through the project's Slack connector on delivery (`slack` alone is the connector's notification channel); any other post is a hand-off a person marks posted.
+- `ad` — `variants` (each a `headline`, `body` and `cta`), `platform`, `budget`, optional `media` URLs (the creative), and an optional `audience` description. |
 | `content.subject` | optional | `string` | Email subject line. _(length 0–200)_ |
 | `content.html` | optional | `string` | Email HTML body. _(length 0–200000)_ |
 | `content.text` | optional | `string` | Email plain-text body. _(length 0–100000)_ |
 | `content.body` | optional | `string` | The post's text. _(length 0–40000)_ |
-| `content.media` | optional | `string[]` | Image or video URLs attached to the post. |
+| `content.media` | optional | `string[]` | Image or video URLs the post or the ad carries. Each must be a public https URL the platform it goes out on can fetch — a `TrailMarketingMedia.url` (`trails marketing-media upload`) is one. |
 | `content.target` | optional | `string` | Where the post goes — `slack`, `slack:#channel` or `slack:<channel id>` for a Slack post published on delivery; a subreddit or an account name for a hand-off. _(length 0–200)_ |
 | `content.variants` | optional | `object[]` | The ad's copy variants. |
 | `content.platform` | optional | `string` | The ad platform (Google, Meta, LinkedIn, …). _(length 0–100)_ |
@@ -10766,6 +10848,186 @@ _Errors_ — beyond the [common errors](#errors):
 
 - `NOT_FOUND` — The resource does not exist or is not visible to the caller.
 
+##### `trails_marketing_media_archive`
+
+**Archive a trail's marketing media**
+
+Take a media file down: its public link answers `404` from then on and the file is removed. Refused with `409` while an asset that has not gone out yet (a draft, one in review, an approved or scheduled one) still carries the link — edit the asset first. An asset already delivered does not block it: taking a file down after the fact is the owner's call, and the post that carried it will show a broken image.
+
+Served only while the `trail_marketing` flag is on for the project; otherwise `404`.
+
+Not open to the restricted ops key.
+
+**Use case:** The wrong screenshot was uploaded and it shows a customer's name; take it down.
+
+_Parameters_
+
+| Parameter | | Type | Description |
+| --- | --- | --- | --- |
+| `handle` | required | `string` | The trail's handle (`T-12`) or its id. _(length 1–64; pattern `^(?:T-[0-9]+\|[0-9a-fA-F-]{32,36})$`)_ |
+| `mediaId` | required | `string` | The media's id (`TrailMarketingMedia.id`). _(length 1–64; pattern `^[0-9a-fA-F-]{32,36}$`)_ |
+
+_Errors_ — beyond the [common errors](#errors):
+
+- `NOT_FOUND` — The resource does not exist or is not visible to the caller.
+- `REFERENCED_IN_USE` — The resource cannot be archived/deleted while another resource still references it.
+
+##### `trails_marketing_media_generate`
+
+**Generate an image or a video for a trail**
+
+Ask the project's connected media generator (Higgsfield) for an image or a video. It answers at once with the request `queued`; read it again (`trails marketing-media generation`) until its `status` is final — an image takes seconds, a video minutes. A `completed` generation's file is in the trail's media and its `media.url` goes in a post's or an ad's `media`, or in an email's HTML.
+
+The cost is the project's own: the generator bills the key a person connected. Before anything is made the generator's estimate is checked against the limits that person set — `422` `SPEND_LIMIT` when one generation would cost more than allowed, `429` `SPEND_LIMIT` when the day's limit would be passed, `429` `PLAN_LIMIT` when the plan's generations for the day are used. `409` `GENERATOR_NOT_CONNECTED` when no key is connected, `409` `GENERATOR_BALANCE` when the balance there is too low. A request the generator fails or moderates is not charged and does not count against the day; one that fails after the generator made the file does.
+
+Asking again for exactly what you already have in flight on the trail (same model and input, within ten minutes) answers with that request instead of buying a second — safe to retry after a timeout. Once it has finished, the same ask makes a new one. `422` `VALIDATION` when the trail's media, with what is still being made, already fill it.
+
+Served only while the `trail_marketing` flag is on for the project; otherwise `404`.
+
+Safe for the restricted ops key.
+
+**Use case:** The drafting agent uploaded a screenshot of the new export dialog; it asks for a six-second video that starts from it, for the launch post.
+
+_Parameters_
+
+| Parameter | | Type | Description |
+| --- | --- | --- | --- |
+| `handle` | required | `string` | The trail's handle (`T-12`) or its id. _(length 1–64; pattern `^(?:T-[0-9]+\|[0-9a-fA-F-]{32,36})$`)_ |
+| `kind` | required | `"image" \| "video"` | What the file is, decided by its real type and never by the name it came with. |
+| `prompt` | required | `string` | What to make. For a video that starts from `imageUrl`, describe the motion and the camera. _(length 1–4000)_ |
+| `imageUrl` | optional | `string` | A public https picture to start from — a `TrailMarketingMedia.url` works. For a video it is the first frame, and picks an image-to-video model when no `model` is named. _(length 0–2000; format: uri)_ |
+| `aspectRatio` | optional | `string` | Width to height, e.g. `16:9`, `9:16`, `1:1`. The model refuses a ratio it does not make. _(pattern `^(auto\|[0-9]{1,2}:[0-9]{1,2})$`)_ |
+| `durationSeconds` | optional | `integer` | Video only — length in whole seconds. Longer costs more; the model has its own minimum and maximum. _(1–60)_ |
+| `model` | optional | `string` | The generator's endpoint id, to use a specific model. Omit it for the default — `meta/muse-image-2.0/text-to-image` for an image, `meta/muse-video-2.0/text-to-video` for a video, `kling-video/v4.5-preview/image-to-video` for a video with `imageUrl`. _(length 0–200; pattern `^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*){1,5}$`)_ |
+| `input` | optional | `object` | Extra parameters of the chosen model, passed to it as they are (e.g. `{"resolution":"480p"}`). `prompt`, `imageUrl`, `aspectRatio` and `durationSeconds` above win over the same parameter here. |
+
+_Errors_ — beyond the [common errors](#errors):
+
+- `BAD_REQUEST` — Malformed request (bad JSON, missing project scope).
+- `NOT_FOUND` — The resource does not exist or is not visible to the caller.
+- `VALIDATION` — The request body failed structural (schema) validation.
+- `GENERATOR_NOT_CONNECTED` — The project has no media generator connected, or the connected key is no longer accepted — a person connects Higgsfield under Settings → Trails.
+- `GENERATOR_BALANCE` — The project's balance at the media generator is too low for the request — a person adds funds there.
+- `SPEND_LIMIT` — The request would cost more than the project allows — past its limit for one generation, or past what is left of its limit for the day (resets 00:00 UTC). A person changes either under Settings → Trails.
+- `PLAN_LIMIT` — The action would exceed a plan quota (e.g. the tier's maximum metrics or configs). Upgrade the plan or archive an existing resource.
+
+##### `trails_marketing_media_generation`
+
+**Get a media generation**
+
+One generation, brought up to date with the generator first: this read is what notices that it finished and copies the file into the trail's media. Poll it — every few seconds for an image, every half minute for a video — until `status` is `completed`, `failed`, `nsfw` or `canceled`.
+
+Served only while the `trail_marketing` flag is on for the project; otherwise `404`.
+
+Safe for the restricted ops key.
+
+**Use case:** Wait for the video, then put its `media.url` on the post.
+
+_Parameters_
+
+| Parameter | | Type | Description |
+| --- | --- | --- | --- |
+| `handle` | required | `string` | The trail's handle (`T-12`) or its id. _(length 1–64; pattern `^(?:T-[0-9]+\|[0-9a-fA-F-]{32,36})$`)_ |
+| `generationId` | required | `string` | The generation's id (`TrailMarketingGeneration.id`). _(length 1–64; pattern `^[0-9a-fA-F-]{32,36}$`)_ |
+
+_Errors_ — beyond the [common errors](#errors):
+
+- `NOT_FOUND` — The resource does not exist or is not visible to the caller.
+
+##### `trails_marketing_media_generations`
+
+**List a trail's media generations**
+
+The images and videos asked of the project's media generator on this trail, newest first — each with where it stands, what it was estimated to cost and, once finished, the stored media.
+
+Served only while the `trail_marketing` flag is on for the project; otherwise `404`.
+
+Safe for the restricted ops key.
+
+**Use case:** See whether the launch video asked for ten minutes ago has finished.
+
+_Parameters_
+
+| Parameter | | Type | Description |
+| --- | --- | --- | --- |
+| `handle` | required | `string` | The trail's handle (`T-12`) or its id. _(length 1–64; pattern `^(?:T-[0-9]+\|[0-9a-fA-F-]{32,36})$`)_ |
+
+_Errors_ — beyond the [common errors](#errors):
+
+- `NOT_FOUND` — The resource does not exist or is not visible to the caller.
+
+##### `trails_marketing_media_generator`
+
+**Get the project's media generator**
+
+Whether the project has a media generator connected, the limits a person set on what generating may cost, and what today's generations have used of them. Never the key.
+
+Served only while the `trail_marketing` flag is on for the project; otherwise `404`.
+
+Safe for the restricted ops key.
+
+**Use case:** Before asking for a video, check a generator is connected and how much of today's limit is left.
+
+_Parameters_
+
+_No parameters._
+
+_Errors_ — beyond the [common errors](#errors):
+
+- `NOT_FOUND` — The resource does not exist or is not visible to the caller.
+
+##### `trails_marketing_media_list`
+
+**List a trail's marketing media**
+
+The images and videos added to the trail, newest first, each with the public link a post, an email or an ad can carry. Archived media is left out.
+
+Served only while the `trail_marketing` flag is on for the project; otherwise `404`.
+
+Safe for the restricted ops key.
+
+**Use case:** Find the launch video that was uploaded yesterday and attach it to the LinkedIn post.
+
+_Parameters_
+
+| Parameter | | Type | Description |
+| --- | --- | --- | --- |
+| `handle` | required | `string` | The trail's handle (`T-12`) or its id. _(length 1–64; pattern `^(?:T-[0-9]+\|[0-9a-fA-F-]{32,36})$`)_ |
+
+_Errors_ — beyond the [common errors](#errors):
+
+- `NOT_FOUND` — The resource does not exist or is not visible to the caller.
+
+##### `trails_marketing_media_upload`
+
+**Add an image or a video to a trail**
+
+Add an image or a video the trail's marketing can carry. Send the bytes as `contentBase64` (a bare base64 string or a `data:` URI) or give a public https `url` for the server to fetch — exactly one of the two. Up to 25 MiB; PNG, JPEG, WebP, GIF, MP4, WebM or QuickTime (`415` otherwise). A trail holds at most 200 media that are not archived (`422` beyond; archive one first).
+
+The response carries a public `url`: anyone holding it can fetch the file, which is what lets a social platform, Slack or an email client show it. Put it in a post's or an ad's `media`, or reference it from an email's HTML. Nothing lists these links, and each is unguessable.
+
+Served only while the `trail_marketing` flag is on for the project; otherwise `404`.
+
+Safe for the restricted ops key.
+
+**Use case:** The drafting agent uploads the product screenshot it captured, then writes the post that carries it.
+
+_Parameters_
+
+| Parameter | | Type | Description |
+| --- | --- | --- | --- |
+| `handle` | required | `string` | The trail's handle (`T-12`) or its id. _(length 1–64; pattern `^(?:T-[0-9]+\|[0-9a-fA-F-]{32,36})$`)_ |
+| `contentBase64` | optional | `string` | The file bytes, base64-encoded (a bare string or a `data:<mime>;base64,` URI). Pass this or `url`, not both. |
+| `url` | optional | `string` | A public https URL for the server to fetch the file from (no IP literals or internal hosts; max 25 MiB). Pass this or `contentBase64`, not both. _(format: uri)_ |
+| `filename` | optional | `string` | File name, e.g. `launch-hero.png`. Defaults to the last segment of `url`, else `file`. _(length 0–200)_ |
+| `mimeType` | optional | `string` | Media type, e.g. `image/png`. Defaults from the data URI, the fetched response, or the filename extension. _(length 0–100)_ |
+
+_Errors_ — beyond the [common errors](#errors):
+
+- `BAD_REQUEST` — Malformed request (bad JSON, missing project scope).
+- `NOT_FOUND` — The resource does not exist or is not visible to the caller.
+- `VALIDATION` — The request body failed structural (schema) validation.
+
 ##### `trails_marketing_preview`
 
 **Preview a marketing asset**
@@ -10844,7 +11106,7 @@ _Errors_ — beyond the [common errors](#errors):
 
 **Submit a marketing asset for review**
 
-Move a draft to `in_review`, where a person approves it or asks for changes.
+Move a draft to `in_review`, where a person approves it or asks for changes. On a trail whose autopilot is on with `limits.marketing.approve`, a draft inside those limits is approved at once as `autopilot (authorized by <email>)` and goes out at its timing; one outside them waits for a person.
 
 Served only while the `trail_marketing` flag is on for the project; otherwise `404`.
 
@@ -10885,13 +11147,13 @@ _Parameters_
 | `timing` | optional | `string` | When it may go out. _(length 1–120)_ |
 | `content` | optional | `object` | The asset's content, typed by kind:
 - `email` — `subject`, `html` and/or `text`.
-- `post` — `body`, optional `media` URLs and a `target` (the Slack channel, the subreddit, the account). A `target` of `slack`, `slack:#channel` or `slack:<channel id>` makes it a Slack post, published through the project's Slack connector on delivery (`slack` alone is the connector's notification channel); any other post is a hand-off a person marks posted.
-- `ad` — `variants` (each a `headline`, `body` and `cta`), `platform`, `budget`, and an optional `audience` description. |
+- `post` — `body`, optional `media` URLs (see `trails marketing-media`) and a `target` (the Slack channel, the subreddit, the account). A `target` of `slack`, `slack:#channel` or `slack:<channel id>` makes it a Slack post, published through the project's Slack connector on delivery (`slack` alone is the connector's notification channel); any other post is a hand-off a person marks posted.
+- `ad` — `variants` (each a `headline`, `body` and `cta`), `platform`, `budget`, optional `media` URLs (the creative), and an optional `audience` description. |
 | `content.subject` | optional | `string` | Email subject line. _(length 0–200)_ |
 | `content.html` | optional | `string` | Email HTML body. _(length 0–200000)_ |
 | `content.text` | optional | `string` | Email plain-text body. _(length 0–100000)_ |
 | `content.body` | optional | `string` | The post's text. _(length 0–40000)_ |
-| `content.media` | optional | `string[]` | Image or video URLs attached to the post. |
+| `content.media` | optional | `string[]` | Image or video URLs the post or the ad carries. Each must be a public https URL the platform it goes out on can fetch — a `TrailMarketingMedia.url` (`trails marketing-media upload`) is one. |
 | `content.target` | optional | `string` | Where the post goes — `slack`, `slack:#channel` or `slack:<channel id>` for a Slack post published on delivery; a subreddit or an account name for a hand-off. _(length 0–200)_ |
 | `content.variants` | optional | `object[]` | The ad's copy variants. |
 | `content.platform` | optional | `string` | The ad platform (Google, Meta, LinkedIn, …). _(length 0–100)_ |
@@ -12084,6 +12346,7 @@ everywhere you evaluate.
 | --- | --- |
 | [Installation](https://docs.shipeasy.ai/sdks/reference/typescript/installation) | install command, runtime versions, import lines |
 | [Configuration](https://docs.shipeasy.ai/sdks/reference/typescript/configuration) | `configure()`, `attributes`, env vars, SSR bootstrap |
+| [Modules](./modules.md) | import only the modules you use (`modules: [...]`) |
 | [Flags](https://docs.shipeasy.ai/sdks/reference/typescript/flags) | `getFlag`, `getFlagDetail`, defaults |
 | [Configs](https://docs.shipeasy.ai/sdks/reference/typescript/configs) | `getConfig` typed values + defaults |
 | [Killswitches](https://docs.shipeasy.ai/sdks/reference/typescript/killswitches) | `getKillswitch` semantics |
@@ -12387,6 +12650,10 @@ killswitches, metric tracking, and structured error reporting.
 Evaluation is **local** against a cached copy of the edge blobs — there is no
 network call on the hot path.
 
+The SDK is one core package plus six modules (flags, experiments, events,
+errors, i18n, bugreports). The examples use the all-in-one package, which links
+and starts all of them; to link only what you use, see [Modules](modules.md).
+
 ### Install
 
 ```bash
@@ -12644,6 +12911,14 @@ config = client.get_config("billing_copy")
 client.track("purchase", {"amount": 49})  # on conversion
 ```
 
+### Modules
+
+The package is one core plus six modules (flags, experiments, events, errors,
+i18n, bug reports). `import shipeasy` loads them all and `shipeasy.configure()`
+starts them all; import `shipeasy.core` plus the ones you use and list them in
+`configure(..., modules=[flags, errors])` to load nothing else. See
+[modules](modules.md).
+
 ### What the bound `Client` does
 
 Everything you need per request is on `Client(user)` — no user argument on any
@@ -12671,6 +12946,7 @@ After any of them, you read the same way: `shipeasy.Client(user)`.
 
 - [installation](https://docs.shipeasy.ai/sdks/reference/python/installation) — `pip install shipeasy`, frameworks, `configure()`
 - [configuration](https://docs.shipeasy.ai/sdks/reference/python/configuration) — `configure()`, keys, `attributes`, one-shot vs poll, options
+- [modules](modules.md) — load only what you use: `shipeasy.core` + `modules=[...]`
 - [flags](https://docs.shipeasy.ai/sdks/reference/python/flags) — `get_flag`, `get_flag_detail`, defaults
 - [configs](https://docs.shipeasy.ai/sdks/reference/python/configs) — `get_config`, typed decode, defaults
 - [killswitches](https://docs.shipeasy.ai/sdks/reference/python/killswitches) — `get_killswitch`
@@ -12881,6 +13157,13 @@ flags.track("purchase", { revenue: 49 })             # on conversion
 flags.get_killswitch("payments")
 ```
 
+### Modules
+
+The gem is one core plus six modules (flags, experiments, events, errors, i18n,
+bug reports). `gem "shipeasy-sdk"` loads them all; require `shipeasy/core` plus
+the ones you use and list them in `c.modules` to load nothing else. See
+[modules](modules.md).
+
 ### What the bound `Client` does
 
 Everything you need per request is on `Shipeasy::Client.new(user)` — no user
@@ -13068,7 +13351,7 @@ network call per evaluation.
 <dependency>
   <groupId>ai.shipeasy</groupId>
   <artifactId>shipeasy</artifactId>
-  <version>0.25.0</version>
+  <version>0.27.0</version>
 </dependency>
 ```
 
@@ -13107,9 +13390,14 @@ throw it away.
 Constructing a `Client` before `configure()` has run throws
 `IllegalStateException`.
 
+The SDK is modular: pass `.modules(FlagsModule.INSTANCE, ErrorsModule.INSTANCE)`
+to the configure options to start only what you use — no other module fetches
+or is even loaded. With no list every module starts. See [Modules](modules.md).
+
 ### Pages
 
 - [Installation](https://docs.shipeasy.ai/sdks/reference/java/installation) — Maven/Gradle coordinates, per-framework wiring, and the canonical `configure()` setup with its options table.
+- [Modules](modules.md) — start only the feature modules you use (`.modules(FlagsModule.INSTANCE, ...)`); the rest never load.
 - [Configuration](https://docs.shipeasy.ai/sdks/reference/java/configuration) — `configure()`, the `attributes` transform, one-shot vs background poll, env vars.
 - [Flags](https://docs.shipeasy.ai/sdks/reference/java/flags) — `getFlag`, defaults, `getFlagDetail`.
 - [Configs](https://docs.shipeasy.ai/sdks/reference/java/configs) — `getConfig`, typed values, defaults.
@@ -13238,7 +13526,7 @@ path.
 ### Install
 
 ```kotlin
-implementation("ai.shipeasy:shipeasy-kotlin:0.25.0")
+implementation("ai.shipeasy:shipeasy-kotlin:0.27.0")
 ```
 
 Full wiring — frameworks, options, env vars — is in [Installation](https://docs.shipeasy.ai/sdks/reference/kotlin/installation).
@@ -13276,6 +13564,14 @@ heavyweight object: `overrideFlag` / `overrideConfig` / `clearOverrides`, `onCha
 server reads), and the
 `see()` family.
 
+### Modular: load only what you use
+
+The SDK is a small core plus five modules — flags, experiments, events, errors
+and i18n — each in its own package (`ai.shipeasy.flags`, …). Pass the ones you
+use to `configure(apiKey, modules = listOf(FlagsModule, ErrorsModule))` and the
+others are never loaded, fetched or polled. Without `modules` every module
+starts. See [Modules](modules.md).
+
 ### Shipping in an Android app? Use `ShipeasyClient`
 
 `configure()` / `Client(user)` above is the **server** SDK — it holds a server
@@ -13291,6 +13587,7 @@ users bucket identically across launches. It ships in the companion artifact
 
 - [Installation](https://docs.shipeasy.ai/sdks/reference/kotlin/installation) — Gradle/Maven dependency, runtime, imports, and the canonical `configure()` reference.
 - [Configuration](https://docs.shipeasy.ai/sdks/reference/kotlin/configuration) — `configure()` in full, the `attributes` transform, init/poll.
+- [Modules](modules.md) — the core + five modules, and the `modules` list that picks them.
 - [Flags](https://docs.shipeasy.ai/sdks/reference/kotlin/flags) — `getFlag` / `getFlagDetail`.
 - [Configs](https://docs.shipeasy.ai/sdks/reference/kotlin/configs) — `getConfig`.
 - [Killswitches](https://docs.shipeasy.ai/sdks/reference/kotlin/killswitches) — `getKillswitch`.
@@ -13472,6 +13769,12 @@ all backed by the same configured SDK, so you never construct anything heavy:
 - `Shipeasy\bootstrapScriptTag()` / `i18nScriptTag()` / `devtoolsScriptTag()` — SSR script tags (every argument optional; defaults from `configure()`).
 - `Shipeasy\t()` / `i18nLocale()` / `i18nFormat()` / `i18nHeadTags()` / `i18nInlineData()` — server-side i18n (translate, locale, formatters, head tags).
 - `Shipeasy\onChange()` — change listener (long-running runtimes only).
+- `Shipeasy\createBug()` / `createFeatureRequest()` — public bug / feature intake (client key).
+
+The SDK is **modular**: a core plus six modules (flags, experiments, events,
+errors, i18n, bug reports). Pass `'modules' => [...]` to `configure()` to load
+and fetch only what you use; leave it out and everything starts. See
+[Modules](modules.md).
 
 ### Pages
 
@@ -13601,7 +13904,7 @@ to embed in a shipped app), evaluates one device user server-side over
 ### Install
 
 ```bash
-.package(url: "https://github.com/shipeasy-ai/sdk-swift.git", from: "3.2.0")
+.package(url: "https://github.com/shipeasy-ai/sdk-swift.git", from: "3.4.0")
 ```
 
 Full wiring — frameworks, options, env vars — is in [Installation](https://docs.shipeasy.ai/sdks/reference/swift/installation).
@@ -13649,10 +13952,17 @@ fractional rollout on every launch. See
 | `client.track(_:properties:)` | Conversion telemetry (fire-and-forget). |
 | `see(_:)` family           | Structured error reporting. See [error-reporting](https://docs.shipeasy.ai/sdks/reference/swift/error-reporting). |
 
+Each feature is its own module — `ShipeasyFlags`, `ShipeasyExperiments`,
+`ShipeasyEvents`, `ShipeasyErrors`, `ShipeasyI18n` — on top of `ShipeasyCore`.
+Link only the ones you use and list them in
+`configureClient(clientKey:modules:)`; the `Shipeasy` product is the full
+barrel. See [modules](modules.md).
+
 ### Pages
 
 - [installation](https://docs.shipeasy.ai/sdks/reference/swift/installation) — SwiftPM dependency, platforms, where to call `configureClient`, and custom anon-id stores.
 - [configuration](https://docs.shipeasy.ai/sdks/reference/swift/configuration) — `configureClient(...)`, every option, the persisted anon-id, `shipeasyClient()`.
+- [modules](modules.md) — link only what you use: `ShipeasyCore` + module products, `configureClient(modules:)`.
 - [flags](https://docs.shipeasy.ai/sdks/reference/swift/flags) — `getFlag`, defaults.
 - [configs](https://docs.shipeasy.ai/sdks/reference/swift/configs) — `getConfig`, defaults, typed reads.
 - [killswitches](https://docs.shipeasy.ai/sdks/reference/swift/killswitches) — `getKillswitch` + named override switches.

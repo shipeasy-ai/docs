@@ -10,6 +10,9 @@ Generated from the SDK's own `/docs/` — also served raw at [`https://shipeasy-
 A **flag** (gate) is a boolean that resolves per user against rollout +
 targeting rules defined in the Shipeasy dashboard.
 
+Module: `Shipeasy\Flags\FlagsModule` (on by default; also covers configs and kill
+switches) — see [Modules](modules.md).
+
 ## Read a flag
 
 The user is bound once at `new Client($user)`; `getFlag` takes only the name and

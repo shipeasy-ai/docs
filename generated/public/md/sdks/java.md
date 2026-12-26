@@ -19,7 +19,7 @@ network call per evaluation.
 <dependency>
   <groupId>ai.shipeasy</groupId>
   <artifactId>shipeasy</artifactId>
-  <version>0.25.0</version>
+  <version>0.27.0</version>
 </dependency>
 ```
 
@@ -58,9 +58,14 @@ throw it away.
 Constructing a `Client` before `configure()` has run throws
 `IllegalStateException`.
 
+The SDK is modular: pass `.modules(FlagsModule.INSTANCE, ErrorsModule.INSTANCE)`
+to the configure options to start only what you use — no other module fetches
+or is even loaded. With no list every module starts. See [Modules](modules.md).
+
 ## Pages
 
 - [Installation](https://docs.shipeasy.ai/sdks/reference/java/installation) — Maven/Gradle coordinates, per-framework wiring, and the canonical `configure()` setup with its options table.
+- [Modules](modules.md) — start only the feature modules you use (`.modules(FlagsModule.INSTANCE, ...)`); the rest never load.
 - [Configuration](https://docs.shipeasy.ai/sdks/reference/java/configuration) — `configure()`, the `attributes` transform, one-shot vs background poll, env vars.
 - [Flags](https://docs.shipeasy.ai/sdks/reference/java/flags) — `getFlag`, defaults, `getFlagDetail`.
 - [Configs](https://docs.shipeasy.ai/sdks/reference/java/configs) — `getConfig`, typed values, defaults.

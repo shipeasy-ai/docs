@@ -9,7 +9,7 @@ An installable agent skill for the PHP SDK. Fetch it with `shipeasy docs skill -
 ````markdown
 ---
 name: shipeasy-php
-description: Use Shipeasy (feature flags, configs, kill switches, A/B experiments, i18n) from PHP. Covers configure() + Client($user), getFlag/getConfig/getKillswitch, universe()->assign(), track, testing, OpenFeature.
+description: Use Shipeasy (feature flags, configs, kill switches, A/B experiments, i18n) from PHP. Covers configure() + Client($user), getFlag/getConfig/getKillswitch, universe()->assign(), track, see(), bug intake, the modules option (load only what you use), testing, OpenFeature.
 ---
 
 # Shipeasy PHP SDK
@@ -52,6 +52,27 @@ $d       = $c->getFlagDetail('new_checkout');           // $d->value, $d->reason
 
 `configure()` is first-config-wins and fetches once per request (PHP has no
 background poll). `new Client($user)` throws if called before `configure()`.
+
+**Modular — load only what you use.** Core + six modules; list them in the one
+`configure()` call (leave `modules` out ⇒ every module, the old behaviour):
+
+```php
+configure(getenv('SHIPEASY_SERVER_KEY'), null, ['modules' => [
+    \Shipeasy\Flags\FlagsModule::class,              // getFlag/getConfig/getKillswitch — fetches /sdk/flags
+    \Shipeasy\Errors\ErrorsModule::class,            // see()/seeViolation()
+    // \Shipeasy\Experiments\ExperimentsModule::class — universe()->assign() (fetches both blobs)
+    // \Shipeasy\Events\EventsModule::class          — track()
+    // \Shipeasy\I18n\I18nModule::class              — t(), i18nFormat(), i18n tags
+    // \Shipeasy\BugReports\BugReportsModule::class  — createBug()/createFeatureRequest() (needs guzzle)
+]]);
+```
+
+Only listed modules fetch and load code. A read into an unlisted module never
+throws: it warns once naming the class to add and returns its default
+(`getFlag` → `$default`, `see()` → inert chain, `t()` → key). `overrideFlag()` /
+`overrideExperiment()` throw without their module. In Laravel set `modules` in
+`config/shipeasy.php`. Reference:
+<https://shipeasy-ai.github.io/sdk-php/pages/modules.md>
 
 **Quiet outside production.** All egress (fetch, `track`, exposures, `see()`,
 telemetry) **defaults ON in production and OFF everywhere else**, decided from
@@ -172,6 +193,9 @@ clearOverrides();                    // drop every override (incl. the seed)
 configureForOffline(['path' => 'shipeasy-snapshot.json']);
 ```
 
+Both start every module unless you pass `modules`; an override whose module is
+not configured throws `LogicException`.
+
 Reference: <https://shipeasy-ai.github.io/sdk-php/pages/testing.md>
 
 ## OpenFeature
@@ -191,7 +215,11 @@ configs. Reference: <https://shipeasy-ai.github.io/sdk-php/pages/openfeature.md>
 
 Server-side: translate with `t($key, $fallback, $variables, $profile)` (plurals
 via a numeric `count`; missing ⇒ the fallback, else the key; never throws; an
-array as 2nd arg is the variables), format in the profile's locale with `i18nFormat()`, and emit
+array as 2nd arg is the variables). Values/fallbacks are ICU-subset messages,
+rendered exactly like the browser SDK: `{{var}}`/`{var}`, `{n, number[, integer|percent]}`,
+`{d, date|time[, short|medium|long|full]}` (DateTimeInterface, epoch **ms**, ISO string),
+`{n, plural, [offset:k] =0 {…} one {# …} other {…}}`, `{n, selectordinal, …}`,
+`{g, select, … other {…}}`; anything missing/unparseable stays verbatim. Format in the profile's locale with `i18nFormat()`, and emit
 the head tags — inlined strings + loader (public client key), both for the same
 profile. The **browser** client SDK's `t()` handles client-rendered markup.
 
@@ -205,6 +233,7 @@ use function Shipeasy\t;
 echo t('cart.items', ['count' => 3]);                // cart.items.one/.few/.many/.other, {{count}}
 echo t('email.subject', 'Welcome, {{name}}', ['name' => $n]); // fallback for a missing key
 echo t('greeting', ['name' => $n], profile: 'ru:prod'); // per-call profile
+echo t('reply', '{g, select, female {She} other {They}} replied', ['g' => $g]); // ICU select
 echo i18nFormat()->currency(10, 'EUR');         // also date/time/number/list/relative
 
 // Every argument is optional — clientKey / profile / projectId / cdnBaseUrl all

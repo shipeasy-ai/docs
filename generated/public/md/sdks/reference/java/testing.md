@@ -53,6 +53,20 @@ not invent an experiment in an empty universe, and it is read by universe, not b
 experiment name. On an empty test-mode blob (no snapshot) `universe().assign()`
 returns not-enrolled regardless of the seed.
 
+### Only the modules production uses
+
+`testOptions()` (and `offlineOptions()`) take the same `.modules(...)` as
+`configure()`; the default is every module. Seeding or overriding a flag,
+config or experiment whose module is not listed throws
+`IllegalStateException`, so a misconfigured test fails loudly instead of
+reading the not-ready default. See [Modules](modules.md).
+
+```java
+Shipeasy.configureForTesting(Shipeasy.testOptions()
+    .modules(FlagsModule.INSTANCE)
+    .flags(Map.of("new_checkout", true)));
+```
+
 ## On-the-spot overrides
 
 Flip individual values mid-test on top of the seed with the package-level

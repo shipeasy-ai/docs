@@ -16,7 +16,7 @@ to embed in a shipped app), evaluates one device user server-side over
 ## Install
 
 ```bash
-.package(url: "https://github.com/shipeasy-ai/sdk-swift.git", from: "3.2.0")
+.package(url: "https://github.com/shipeasy-ai/sdk-swift.git", from: "3.4.0")
 ```
 
 Full wiring — frameworks, options, env vars — is in [Installation](https://docs.shipeasy.ai/sdks/reference/swift/installation).
@@ -64,10 +64,17 @@ fractional rollout on every launch. See
 | `client.track(_:properties:)` | Conversion telemetry (fire-and-forget). |
 | `see(_:)` family           | Structured error reporting. See [error-reporting](https://docs.shipeasy.ai/sdks/reference/swift/error-reporting). |
 
+Each feature is its own module — `ShipeasyFlags`, `ShipeasyExperiments`,
+`ShipeasyEvents`, `ShipeasyErrors`, `ShipeasyI18n` — on top of `ShipeasyCore`.
+Link only the ones you use and list them in
+`configureClient(clientKey:modules:)`; the `Shipeasy` product is the full
+barrel. See [modules](modules.md).
+
 ## Pages
 
 - [installation](https://docs.shipeasy.ai/sdks/reference/swift/installation) — SwiftPM dependency, platforms, where to call `configureClient`, and custom anon-id stores.
 - [configuration](https://docs.shipeasy.ai/sdks/reference/swift/configuration) — `configureClient(...)`, every option, the persisted anon-id, `shipeasyClient()`.
+- [modules](modules.md) — link only what you use: `ShipeasyCore` + module products, `configureClient(modules:)`.
 - [flags](https://docs.shipeasy.ai/sdks/reference/swift/flags) — `getFlag`, defaults.
 - [configs](https://docs.shipeasy.ai/sdks/reference/swift/configs) — `getConfig`, defaults, typed reads.
 - [killswitches](https://docs.shipeasy.ai/sdks/reference/swift/killswitches) — `getKillswitch` + named override switches.

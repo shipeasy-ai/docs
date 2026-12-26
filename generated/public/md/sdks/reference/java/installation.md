@@ -20,21 +20,39 @@ Generated from the SDK's own `/docs/` — also served raw at [`https://shipeasy-
 <dependency>
   <groupId>ai.shipeasy</groupId>
   <artifactId>shipeasy</artifactId>
-  <version>0.25.0</version>
+  <version>0.27.0</version>
 </dependency>
 ```
 
 ### Gradle (Kotlin DSL)
 
 ```kotlin
-implementation("ai.shipeasy:shipeasy:0.25.0")
+implementation("ai.shipeasy:shipeasy:0.27.0")
 ```
 
 ### Gradle (Groovy DSL)
 
 ```groovy
-implementation 'ai.shipeasy:shipeasy:0.25.0'
+implementation 'ai.shipeasy:shipeasy:0.27.0'
 ```
+
+## Modules — one artifact, start only what you use
+
+The artifact holds a small core plus five feature modules, each in its own
+package (`ai.shipeasy.flags`, `.experiments`, `.events`, `.errors`, `.i18n`).
+Name the ones you use in `configure()` and the JVM never loads the others:
+
+```java
+import ai.shipeasy.Shipeasy;
+import ai.shipeasy.errors.ErrorsModule;
+import ai.shipeasy.flags.FlagsModule;
+
+Shipeasy.configure(Shipeasy.options(System.getenv("SHIPEASY_SERVER_KEY"))
+    .modules(FlagsModule.INSTANCE, ErrorsModule.INSTANCE));
+```
+
+Leave `.modules(...)` out and every module starts, as before. See
+[Modules](modules.md).
 
 ## Optional, `provided`-scope dependencies
 
@@ -131,6 +149,7 @@ the result to `Shipeasy.configure(...)`:
 | `.privateAttributes(List)` | empty | Attribute keys usable for targeting but stripped from outbound events. See [Advanced](https://docs.shipeasy.ai/sdks/reference/java/advanced). |
 | `.stickyStore(StickyBucketStore)` | none | Pluggable sticky-bucketing store. See [Advanced](https://docs.shipeasy.ai/sdks/reference/java/advanced). |
 | `.attributes(Function)` | identity | Map your user object to the attribute map. |
+| `.modules(ShipeasyModule...)` | every module | The feature modules to start. See [Modules](modules.md). |
 
 ```java
 Shipeasy.configure(Shipeasy.options(System.getenv("SHIPEASY_SERVER_KEY"))

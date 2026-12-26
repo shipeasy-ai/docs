@@ -10,6 +10,8 @@ Generated from the SDK's own `/docs/` — also served raw at [`https://shipeasy-
 A dynamic config is a typed JSON value (string, number, bool, array, or object)
 fetched by name from the cached `/sdk/evaluate` response.
 
+> Module: `ShipeasyFlags` — `FlagsModule()`. See [modules](modules.md).
+
 ```swift
 let client = shipeasyClient()!
 await client.identify(["user_id": "u_123"])

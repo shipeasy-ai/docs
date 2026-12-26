@@ -30,7 +30,7 @@ Maven (`ai.shipeasy:shipeasy`):
 <dependency>
   <groupId>ai.shipeasy</groupId>
   <artifactId>shipeasy</artifactId>
-  <version>0.25.0</version>
+  <version>0.27.0</version>
 </dependency>
 ```
 
@@ -75,6 +75,30 @@ offline by default; opt back in with `.isNetworkEnabled(true)` (or set the env v
 Reference:
 <https://shipeasy-ai.github.io/sdk-java/pages/configuration.md> ·
 <https://shipeasy-ai.github.io/sdk-java/pages/flags.md>
+
+## Modules — start only what you use
+
+One artifact, five feature modules in their own packages. List the ones the app
+uses; the others never fetch, poll or even load. No list = every module.
+
+```java
+import ai.shipeasy.flags.FlagsModule;           // getFlag/getFlagDetail/getConfig/getKillswitch (+ overrides)
+import ai.shipeasy.experiments.ExperimentsModule; // universe().assign(), exposures, sticky bucketing
+import ai.shipeasy.events.EventsModule;         // track
+import ai.shipeasy.errors.ErrorsModule;         // See.see / See.violation
+import ai.shipeasy.i18n.I18nModule;             // Shipeasy.t, i18nFormat, i18n tags
+
+Shipeasy.configure(Shipeasy.options(System.getenv("SHIPEASY_SERVER_KEY"))
+    .modules(FlagsModule.INSTANCE, ErrorsModule.INSTANCE));
+```
+
+A read into an unlisted module never throws: one warning naming the module to
+add, then the not-ready default (`getFlag` false / your default, `getConfig`
+null / default, not-enrolled `assign()`, no-op `track`/`see`, `t` → fallback or
+key, tags → `""`). Test helpers (`overrideFlag`, `overrideConfig`,
+`overrideExperiment`, seeding `testOptions().flags(...)`) throw instead.
+`testOptions()`/`offlineOptions()` take the same `.modules(...)`. Reference:
+<https://shipeasy-ai.github.io/sdk-java/pages/modules.md>
 
 ## Experiments + track (Client-only, end to end)
 
@@ -209,13 +233,19 @@ Server-side rendering of translated copy, configured by the same `configure()`
 String title = Shipeasy.t("hero.title");                                 // missing key → the key
 String subj  = Shipeasy.t("email.subject", "Welcome, {{name}}", Map.of("name", n)); // missing → rendered fallback
 String n     = Shipeasy.t("inbox.count", Map.of("count", 5), "ru:prod"); // count → key.<plural form>, key.other, key
+String r     = Shipeasy.t("reply", "{g, select, female {She} other {They}} replied {d, date}", Map.of("g", g, "d", at));
 String head  = Shipeasy.i18nHeadTags("ru:prod");  // inline strings + loader tag, SAME profile
 I18nFormat f = Shipeasy.i18nFormat("ru:prod");    // f.date/time/number/currency/list/relative, never throw
 String loc   = Shipeasy.i18nLocale("ru:prod");    // "ru"
 ```
 
-`{{var}}` placeholders and ICU `{count, plural, ...}` blocks are expanded (in the
-fallback too; `t(key, null, null)` is ambiguous — cast the null); test mode
+Values and fallbacks are ICU messages, rendered exactly like sdk-ts / the CDN
+loader: `{{var}}` / `{var}`, `{n, number[, integer|percent]}`,
+`{d, date|time[, short|medium|long|full]}`, `{n, plural, [offset:k] =N {…} one {# …} other {…}}`,
+`{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}`,
+`{g, select, a {…} other {…}}`. A missing variable or malformed block renders as
+its source text (never throws; values are never parsed; no apostrophe quoting).
+`t(key, null, null)` is ambiguous — cast the null. Test mode
 (`configureForTesting`) returns keys verbatim; an offline (non-production default)
 process fetches no strings, so `t()` returns keys there. The browser client SDK
 takes over from the loader tag.

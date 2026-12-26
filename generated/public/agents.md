@@ -2674,94 +2674,96 @@ Full flags and arguments: https://docs.shipeasy.ai/get-started/cli-reference
 - `shipeasy mcp status`
 - `shipeasy mcp uninstall` — --client --scope
 - `shipeasy metrics`
-- `shipeasy metrics archive` — --data
+- `shipeasy metrics archive`
 - `shipeasy metrics create` — --default-min-effect-of-interest --direction --display --display-name --event-name --folder --query --query-ir --unit --winsorize-pct
 - `shipeasy metrics events`
 - `shipeasy metrics events approve` — --description --folder --properties
-- `shipeasy metrics events archive` — --data
+- `shipeasy metrics events archive`
 - `shipeasy metrics events create` — --description --folder --properties
-- `shipeasy metrics events get` — --data
-- `shipeasy metrics events list` — --data --q
+- `shipeasy metrics events get`
+- `shipeasy metrics events list` — --q
 - `shipeasy metrics events update` — --description --folder --properties
 - `shipeasy metrics grammar`
-- `shipeasy metrics list` — --data --q
+- `shipeasy metrics list` — --q
 - `shipeasy metrics series` — --bucket --from --to
-- `shipeasy metrics show` — --data
-- `shipeasy metrics unarchive` — --data
+- `shipeasy metrics show`
+- `shipeasy metrics unarchive`
 - `shipeasy metrics update` — --default-min-effect-of-interest --direction --display --display-name --event-name --folder --query --query-ir --unit --winsorize-pct
 - `shipeasy ops`
 - `shipeasy ops ack` — --agent --launch --run-id --session-id --takeover
 - `shipeasy ops activity`
-- `shipeasy ops activity list` — --data --field --item --limit --since --until
+- `shipeasy ops activity list` — --field --item --limit --since --until
 - `shipeasy ops agents`
-- `shipeasy ops agents list` — --data
+- `shipeasy ops agents list`
 - `shipeasy ops alerts`
-- `shipeasy ops alerts archive` — --data
-- `shipeasy ops alerts channels` — --data
+- `shipeasy ops alerts archive`
+- `shipeasy ops alerts channels`
 - `shipeasy ops alerts create` — --auto-resolve-minutes --bucket-minutes --comparator --composite --delay-minutes --direction --enabled --group-alerts --kind --max-groups --metric-id --name --no-data-minutes --notify --range-max --range-min --recovery-threshold --required-buckets --severity --sigma --sustained --threshold --warn-threshold --window-hours
-- `shipeasy ops alerts list` — --data --q
+- `shipeasy ops alerts list` — --q
 - `shipeasy ops alerts update` — --auto-resolve-minutes --bucket-minutes --comparator --composite --delay-minutes --direction --enabled --group-alerts --kind --max-groups --name --no-data-minutes --notify --range-max --range-min --recovery-threshold --required-buckets --severity --sigma --sustained --threshold --warn-threshold --window-hours
 - `shipeasy ops attachments`
 - `shipeasy ops attachments create` — --content-base64 --filename --kind --mime-type --url
 - `shipeasy ops brain`
-- `shipeasy ops brain coverage` — --data --depth --slug --topic
-- `shipeasy ops brain get` — --data --slug
-- `shipeasy ops brain graph` — --data --depth --limit --slug
+- `shipeasy ops brain brief` — --item --limit --paths --task
+- `shipeasy ops brain coverage` — --depth --slug --topic
+- `shipeasy ops brain decide` — --about --as-of --by --chosen --item --question --rejected --slug --supersedes --tags --trail --why
+- `shipeasy ops brain get` — --item
+- `shipeasy ops brain graph` — --depth --limit --slug
 - `shipeasy ops brain ingest` — --notes
-- `shipeasy ops brain search` — --data --limit --q --type
-- `shipeasy ops brain sources` — --data --limit
-- `shipeasy ops brain status` — --data
+- `shipeasy ops brain search` — --item --limit --status --type
+- `shipeasy ops brain sources` — --limit
+- `shipeasy ops brain status`
 - `shipeasy ops bug` — --actual-result --assignee-id --context --delegate-connector-id --expected-result --notify --page-url --priority --reporter-email --status --steps-to-reproduce --subscribers --tags --trail --user-agent --viewport
 - `shipeasy ops checklist`
 - `shipeasy ops checklist add` — --agent --text
-- `shipeasy ops checklist archive` — --data
-- `shipeasy ops checklist list` — --data
+- `shipeasy ops checklist archive`
+- `shipeasy ops checklist list`
 - `shipeasy ops checklist update` — --agent --note --position --status --text
 - `shipeasy ops comments`
 - `shipeasy ops comments create` — --body --parent-id
-- `shipeasy ops comments list` — --data
+- `shipeasy ops comments list`
 - `shipeasy ops comments upload-media` — --content-base64 --filename --kind --mime-type --url
 - `shipeasy ops create` — --actual-result --assignee-id --context --delegate-connector-id --description --expected-result --notify --page-url --priority --reporter-email --status --steps-to-reproduce --subscribers --tags --trail --type --use-case --user-agent --viewport
 - `shipeasy ops feature` — --assignee-id --context --delegate-connector-id --description --notify --page-url --priority --reporter-email --status --subscribers --tags --trail --use-case --user-agent
 - `shipeasy ops fired-alerts`
-- `shipeasy ops fired-alerts list` — --data --status
+- `shipeasy ops fired-alerts list` — --status
 - `shipeasy ops fired-alerts noise` — --relax --value
-- `shipeasy ops fired-alerts relax-options` — --data
+- `shipeasy ops fired-alerts relax-options`
 - `shipeasy ops fired-alerts update` — --agent --assignee-id --status
-- `shipeasy ops get` — --data --include
+- `shipeasy ops get` — --include
 - `shipeasy ops group` — --priority --status
 - `shipeasy ops investigations`
 - `shipeasy ops investigations create` — --agent --completed-at --confidence --connector-id --duration-ms --findings --kind --model --pr-number --pr-url --qa-notes --question --session-id --sources --started-at --summary --tokens-used --visibility
-- `shipeasy ops investigations list` — --data
+- `shipeasy ops investigations list`
 - `shipeasy ops investigations update` — --completed-at --confidence --duration-ms --findings --kind --model --pr-number --pr-url --qa-notes --question --session-id --sources --summary --tokens-used --visibility
 - `shipeasy ops link-pr` — --pr-number --pr-url --unlink
 - `shipeasy ops links` — --add-blocked-by --add-blocking --duplicate-of --remove-blocked-by --remove-blocking
-- `shipeasy ops list` — --closed-since --data --limit --offset --owner --priority --qa-questions --reporter --scope --status --type
+- `shipeasy ops list` — --closed-since --limit --offset --owner --priority --qa-questions --reporter --scope --status --type
 - `shipeasy ops memory`
-- `shipeasy ops memory search` — --data --item --kind --limit --paths --q --trail
+- `shipeasy ops memory search` — --item --kind --limit --paths --q --trail
 - `shipeasy ops notify` — --dedupe-key --href --steps --summary --title
 - `shipeasy ops qa-notes`
 - `shipeasy ops qa-notes create` — --agent --body --kind --verdict
-- `shipeasy ops qa-notes list` — --data --kind
+- `shipeasy ops qa-notes list` — --kind
 - `shipeasy ops qa-questions`
 - `shipeasy ops qa-questions answer` — --agent --answer
 - `shipeasy ops qa-questions ask` — --agent --question
-- `shipeasy ops qa-questions list` — --data --status
+- `shipeasy ops qa-questions list` — --status
 - `shipeasy ops questions`
 - `shipeasy ops questions answer` — --other --selected
 - `shipeasy ops questions ask` — --agent --delivery --questions --run-id
-- `shipeasy ops questions cancel` — --data
-- `shipeasy ops questions list` — --data --status
+- `shipeasy ops questions cancel`
+- `shipeasy ops questions list` — --status
 - `shipeasy ops review-agents`
-- `shipeasy ops review-agents archive` — --data
+- `shipeasy ops review-agents archive`
 - `shipeasy ops review-agents create` — --blocking --connector-id --description --enabled --instructions --key --name --polarity --preset --threshold --trigger --value-type
-- `shipeasy ops review-agents list` — --data
+- `shipeasy ops review-agents list`
 - `shipeasy ops review-agents update` — --blocking --connector-id --description --enabled --instructions --name --polarity --threshold --trigger --value-type
 - `shipeasy ops routing-rules`
 - `shipeasy ops routing-rules create` — --agent-prompt --connector --enabled --priority --skip-approval --status --subscribers --tags --types --user
-- `shipeasy ops routing-rules list` — --data
+- `shipeasy ops routing-rules list`
 - `shipeasy ops trail-gates`
-- `shipeasy ops trail-gates get` — --data
+- `shipeasy ops trail-gates get`
 - `shipeasy ops trail-gates set` — --agent-review --attribution-window-hours --autopilot --checks --copy --discovered --evals --fix-rounds --goal-window-days --guarded --human-review --intake-matching --max-goal-replans --max-parallel-runs --measured --plan --repos --require-plan --rollback --rollout --ships-dark --up-to-date
 - `shipeasy ops trigger`
 - `shipeasy ops trigger create`
@@ -2771,47 +2773,47 @@ Full flags and arguments: https://docs.shipeasy.ai/get-started/cli-reference
 - `shipeasy ops trigger prep` — --dry-run --frequency --json --model --name --project --repo
 - `shipeasy ops update` — --actual-result --description --expected-result --github-pr-number --notify --priority --status --steps-to-reproduce --title --use-case
 - `shipeasy projects`
-- `shipeasy projects current` — --data
+- `shipeasy projects current`
 - `shipeasy projects update` — --auto-rollback --ci-confidence --cuped-baseline-days --cuped-min-baseline-users --cuped-min-overlap --default-allocation-pct --default-env --default-holdout --default-mei --default-power --default-winsorize-pct --domain --error-autoclose-days --error-ticket-min-occurrences --min-runtime-days --min-sample-days --min-sample-size --module-configs --module-events --module-experiments --module-feedback --module-gates --module-translations --module-user --msprt-tau-mei-factor --msprt-tau-sd-factor --name --sig-threshold --slug --srm-threshold --stat-method --timezone
 - `shipeasy projects upsert` — --domain --name
 - `shipeasy release`
 - `shipeasy release configs`
-- `shipeasy release configs archive` — --data
+- `shipeasy release configs archive`
 - `shipeasy release configs create` — --description --dev --folder --prod --schema --staging --value
-- `shipeasy release configs get` — --data
-- `shipeasy release configs list` — --cursor --data --limit --q
+- `shipeasy release configs get`
+- `shipeasy release configs list` — --cursor --limit --q
 - `shipeasy release configs update` — --dev --folder --prod --schema --staging --value
 - `shipeasy release configs update-schema` — --schema
 - `shipeasy release flags`
-- `shipeasy release flags activity` — --data --limit
-- `shipeasy release flags archive` — --data
+- `shipeasy release flags activity` — --limit
+- `shipeasy release flags archive`
 - `shipeasy release flags attributes`
-- `shipeasy release flags attributes archive` — --data
+- `shipeasy release flags attributes archive`
 - `shipeasy release flags attributes create` — --description --enum-values --required --sdk-path --type
-- `shipeasy release flags attributes get` — --data
-- `shipeasy release flags attributes list` — --data --q
+- `shipeasy release flags attributes get`
+- `shipeasy release flags attributes list` — --q
 - `shipeasy release flags attributes update` — --description --enum-values --required --sdk-path --type
 - `shipeasy release flags create` — --description --enabled --folder --group --owner-email --rollout-pct --rollout-percent --rules --salt --stack --title --type
-- `shipeasy release flags disable` — --data
-- `shipeasy release flags enable` — --data
-- `shipeasy release flags get` — --data
-- `shipeasy release flags list` — --cursor --data --limit --q
+- `shipeasy release flags disable`
+- `shipeasy release flags enable`
+- `shipeasy release flags get`
+- `shipeasy release flags list` — --cursor --limit --q
 - `shipeasy release flags templates`
-- `shipeasy release flags templates archive` — --data
+- `shipeasy release flags templates archive`
 - `shipeasy release flags templates create` — --auto --category --description --icon-key --rules
-- `shipeasy release flags templates get` — --data
-- `shipeasy release flags templates list` — --data --q --query
+- `shipeasy release flags templates get`
+- `shipeasy release flags templates list` — --q --query
 - `shipeasy release flags templates update` — --auto --category --description --icon-key --name --rules
 - `shipeasy release flags update` — --description --enabled --folder --group --owner-email --rollout-pct --rollout-percent --rules --stack --title --type
-- `shipeasy release flags whitelist` — --data
+- `shipeasy release flags whitelist`
 - `shipeasy release flags whitelist-add` — --attr --entries
 - `shipeasy release flags whitelist-remove` — --entries
 - `shipeasy release flags whitelist-set` — --attr --entries
 - `shipeasy release killswitch`
-- `shipeasy release killswitch archive` — --data
+- `shipeasy release killswitch archive`
 - `shipeasy release killswitch create` — --description --folder --switches --value
-- `shipeasy release killswitch get` — --data
-- `shipeasy release killswitch list` — --cursor --data --limit --q
+- `shipeasy release killswitch get`
+- `shipeasy release killswitch list` — --cursor --limit --q
 - `shipeasy release killswitch set` — --env --switch-key --value
 - `shipeasy release killswitch set-value` — --env --value
 - `shipeasy release killswitch toggle` — --env --switch-key --value
@@ -2827,8 +2829,8 @@ Full flags and arguments: https://docs.shipeasy.ai/get-started/cli-reference
 - `shipeasy setup` — --agents --devtools --domain --dry-run --env --features --no-agent-run --no-bootstrap --no-claude-run --no-devtools --no-plan --no-triggers --plan --scope --skip-install --trigger-platform --triggers --yes
 - `shipeasy setup triggers` — --dry-run --platform
 - `shipeasy tags`
-- `shipeasy tags get` — --data
-- `shipeasy tags list` — --data --q
+- `shipeasy tags get`
+- `shipeasy tags list` — --q
 - `shipeasy tags set` — --tags
 - `shipeasy tags update` — --add --remove
 - `shipeasy trails`
@@ -2836,62 +2838,70 @@ Full flags and arguments: https://docs.shipeasy.ai/get-started/cli-reference
 - `shipeasy trails approve-plan` — --agent --connector-id --start-build
 - `shipeasy trails attribute` — --confidence --evidence
 - `shipeasy trails close` — --reason
-- `shipeasy trails confirm-suspect` — --data
+- `shipeasy trails confirm-suspect`
 - `shipeasy trails create` — --autopilot --body --goal --health --intake --origin-item --owner-connector-id --owner-id --priority --repos --start-date --target-date --type
-- `shipeasy trails get` — --data --files
+- `shipeasy trails get` — --files
 - `shipeasy trails items`
 - `shipeasy trails items add` — --item --milestone-id
 - `shipeasy trails items move` — --milestone-id
-- `shipeasy trails items remove` — --data
+- `shipeasy trails items remove`
 - `shipeasy trails link-pr` — --item
-- `shipeasy trails list` — --cursor --data --f --health --limit --merged-since --owner --phase --q --scope --sort --touches --type --view
+- `shipeasy trails list` — --cursor --f --health --limit --merged-since --owner --phase --q --scope --sort --touches --type --view
 - `shipeasy trails marketing`
-- `shipeasy trails marketing approve` — --data
-- `shipeasy trails marketing cancel` — --data
+- `shipeasy trails marketing approve`
+- `shipeasy trails marketing cancel`
 - `shipeasy trails marketing create` — --audience --channel --content --item-id --timing
-- `shipeasy trails marketing deliver` — --data
-- `shipeasy trails marketing get` — --data
-- `shipeasy trails marketing list` — --data
+- `shipeasy trails marketing deliver`
+- `shipeasy trails marketing get`
+- `shipeasy trails marketing list`
 - `shipeasy trails marketing mark-delivered` — --budget --campaign-url --post-url
-- `shipeasy trails marketing preview` — --data
+- `shipeasy trails marketing preview`
 - `shipeasy trails marketing request-changes` — --reason
-- `shipeasy trails marketing results` — --data
-- `shipeasy trails marketing submit` — --data
+- `shipeasy trails marketing results`
+- `shipeasy trails marketing submit`
 - `shipeasy trails marketing update` — --audience --content --timing
 - `shipeasy trails marketing-lists`
-- `shipeasy trails marketing-lists archive` — --data
-- `shipeasy trails marketing-lists list` — --data
+- `shipeasy trails marketing-lists archive`
+- `shipeasy trails marketing-lists list`
 - `shipeasy trails marketing-lists upload` — --attestation --contacts --csv
+- `shipeasy trails marketing-media`
+- `shipeasy trails marketing-media archive`
+- `shipeasy trails marketing-media generate` — --aspect-ratio --duration-seconds --image-url --input --kind --model --prompt
+- `shipeasy trails marketing-media generation`
+- `shipeasy trails marketing-media generations`
+- `shipeasy trails marketing-media generator`
+- `shipeasy trails marketing-media list`
+- `shipeasy trails marketing-media upload` — --content-base64 --filename --mime-type --url
 - `shipeasy trails merge` — --bypass --method --pr-url --reason
 - `shipeasy trails milestones`
 - `shipeasy trails milestones add` — --description --position --target-date
-- `shipeasy trails milestones remove` — --data
+- `shipeasy trails milestones remove`
 - `shipeasy trails milestones update` — --description --name --position --target-date
 - `shipeasy trails pause-autopilot` — --reason
 - `shipeasy trails pause-rollout` — --reason --resource
-- `shipeasy trails plan-revisions` — --data
+- `shipeasy trails plan-revisions`
 - `shipeasy trails promote-finding` — --reason --title --type
-- `shipeasy trails reject-suspect` — --data
-- `shipeasy trails release-facts` — --data --proxy
-- `shipeasy trails reopen` — --data
+- `shipeasy trails reject-suspect`
+- `shipeasy trails release-facts` — --proxy
+- `shipeasy trails reopen`
 - `shipeasy trails resources`
 - `shipeasy trails resources add` — --kind --resource-key --role
-- `shipeasy trails resources list` — --data
-- `shipeasy trails resources remove` — --data
+- `shipeasy trails resources list`
+- `shipeasy trails resources remove`
 - `shipeasy trails resume-autopilot` — --reason
 - `shipeasy trails resume-rollout` — --reason --resource
 - `shipeasy trails review` — --agent-keys --pr-url
 - `shipeasy trails start` — --agent --connector-id --kind --prompt
 - `shipeasy trails submit-eval` — --agent --agent-key --findings --head-sha --pr-url --rationale --resources --session-id --value
 - `shipeasy trails submit-plan` — --breakdown --goal --marketing --plan --release --sources --summary
-- `shipeasy trails timeline` — --before --data --decisions --limit
-- `shipeasy trails unlink-pr` — --data --pr-url
+- `shipeasy trails timeline` — --before --decisions --limit
+- `shipeasy trails unlink-pr` — --pr-url
 - `shipeasy trails update` — --autopilot --body --goal --health --owner-connector-id --owner-id --priority --repos --start-date --target-date --title --type
 - `shipeasy trails update-finding` — --agent --reason --status
 - `shipeasy trails update-plan` — --breakdown --marketing --plan --release
 - `shipeasy upgrade` — --agents --dry-run --only-installed --pm --scope --skip-cli --skip-sdk --yes
 - `shipeasy upgrade skills` — --agents --dry-run --only-installed --pm --scope --skip-cli
-- `shipeasy whoami` — --data
+- `shipeasy whoami`
 
 ## Every MCP tool
 
@@ -2978,7 +2988,9 @@ Parameters and error codes: https://docs.shipeasy.ai/get-started/mcp-reference
 - `ops_comments_upload_media`
 - `ops_activity_list`
 - `ops_memory_search`
+- `ops_brain_brief`
 - `ops_brain_coverage`
+- `ops_brain_decide`
 - `ops_brain_get`
 - `ops_brain_graph`
 - `ops_brain_ingest`
@@ -3038,6 +3050,13 @@ Parameters and error codes: https://docs.shipeasy.ai/get-started/mcp-reference
 - `trails_marketing_list`
 - `trails_marketing_lists_archive`
 - `trails_marketing_lists_list`
+- `trails_marketing_media_archive`
+- `trails_marketing_media_generate`
+- `trails_marketing_media_generation`
+- `trails_marketing_media_generations`
+- `trails_marketing_media_generator`
+- `trails_marketing_media_list`
+- `trails_marketing_media_upload`
 - `trails_marketing_preview`
 - `trails_marketing_request_changes`
 - `trails_marketing_results`

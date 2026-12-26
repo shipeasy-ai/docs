@@ -23,6 +23,23 @@ Shipeasy.configure(System.getenv("SHIPEASY_SERVER_KEY"));
 Call this once at startup — `main()`, an `@PostConstruct` bean, or a static
 initializer. After it returns, `new Client(user)` works anywhere downstream.
 
+## Modules
+
+`configure()` takes the list of feature modules to start. Only listed modules
+fetch, poll and answer, and the JVM never loads the others; a read into a
+module you did not list logs one warning and returns the not-ready default. No
+list means every module.
+
+```java
+import ai.shipeasy.flags.FlagsModule;
+import ai.shipeasy.events.EventsModule;
+
+Shipeasy.configure(Shipeasy.options(System.getenv("SHIPEASY_SERVER_KEY"))
+    .modules(FlagsModule.INSTANCE, EventsModule.INSTANCE));
+```
+
+The full table, defaults and fetch plan: [Modules](modules.md).
+
 ## The `attributes` transform
 
 If your domain user object is not already a Shipeasy attribute map, register a
@@ -72,6 +89,7 @@ them to `Shipeasy.configure(...)`:
 | `.stickyStore(StickyBucketStore)` | none | Pluggable sticky-bucketing store. See [Advanced](https://docs.shipeasy.ai/sdks/reference/java/advanced). |
 | `.logLevel(LogLevel)` | `WARN` | Verbosity of the SDK's own diagnostics. See below. |
 | `.attributes(Function)` | identity | Map your user object to the attribute map. |
+| `.modules(ShipeasyModule...)` | every module | The feature modules to start; only these fetch, poll and answer. See [Modules](modules.md). |
 | `.clientKey(String)` | none | **Public** client key (`sdk_client_…`) — the default the SSR i18n / devtools tags carry. Never the server key. See [Advanced](https://docs.shipeasy.ai/sdks/reference/java/advanced). |
 | `.projectId(String)` | none | Project id (`proj_…`) read by `Shipeasy.devtoolsScriptTag()`. See [Advanced](https://docs.shipeasy.ai/sdks/reference/java/advanced). |
 | `.cdnBaseUrl(String)` | `https://cdn.shipeasy.ai` | CDN origin the SSR tags are built against. |

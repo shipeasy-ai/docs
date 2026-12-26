@@ -2,10 +2,12 @@
 
 Source: https://docs.shipeasy.ai/sdks/reference/kotlin/error-reporting
 
-> The Kotlin SDK ships the see() structured-error surface (parity with @shipeasy/sdk and the Python reference). It reports a handled error along with its…
+> Needs ErrorsModule (ai.shipeasy.errors) when you pass a modules list to configure — see Modules.
 
 > **Note**
 Generated from the SDK's own `/docs/` — also served raw at [`https://shipeasy-ai.github.io/sdk-kotlin/pages/error-reporting.md`](https://shipeasy-ai.github.io/sdk-kotlin/pages/error-reporting.md).
+
+> Needs `ErrorsModule` (`ai.shipeasy.errors`) when you pass a `modules` list to `configure` — see [Modules](modules.md).
 
 The Kotlin SDK ships the `see()` structured-error surface (parity with
 `@shipeasy/sdk` and the Python reference). It reports a **handled** error along
