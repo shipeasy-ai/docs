@@ -2856,6 +2856,8 @@ Full flags and arguments: https://docs.shipeasy.ai/get-started/cli-reference
 - `shipeasy trails marketing list`
 - `shipeasy trails marketing mark-delivered` — --budget --campaign-url --post-url
 - `shipeasy trails marketing preview`
+- `shipeasy trails marketing publisher`
+- `shipeasy trails marketing publisher-accounts`
 - `shipeasy trails marketing request-changes` — --reason
 - `shipeasy trails marketing results`
 - `shipeasy trails marketing submit`
@@ -3058,6 +3060,8 @@ Parameters and error codes: https://docs.shipeasy.ai/get-started/mcp-reference
 - `trails_marketing_media_list`
 - `trails_marketing_media_upload`
 - `trails_marketing_preview`
+- `trails_marketing_publisher`
+- `trails_marketing_publisher_accounts`
 - `trails_marketing_request_changes`
 - `trails_marketing_results`
 - `trails_marketing_submit`

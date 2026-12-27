@@ -22,9 +22,18 @@ _openapi:
           the last open question of a `resume` run, that agent is re-fired on
           the
 
-          item with every answer. A person's action: never allow-listed for
+          item with every answer. Picking a platform action option (`action`
+          set)
 
-          restricted ops keys.
+          instead carries the action out right away — the asking run closes, its
+
+          other open questions are withdrawn, and no agent is re-fired; an
+          `other`
+
+          sent with it is posted on the item as a comment. A person's action:
+          never
+
+          allow-listed for restricted ops keys.
 
 
           **Use case:** Unblock an agent from the CLI instead of the dashboard.
@@ -36,8 +45,11 @@ Answer one open question on a queue item — pick option labels in
 `selected` (exactly one unless the question is `multiSelect`) and/or
 write a free-text `other`. The question moves to `completed`. When it was
 the last open question of a `resume` run, that agent is re-fired on the
-item with every answer. A person's action: never allow-listed for
-restricted ops keys.
+item with every answer. Picking a platform action option (`action` set)
+instead carries the action out right away — the asking run closes, its
+other open questions are withdrawn, and no agent is re-fired; an `other`
+sent with it is posted on the item as a comment. A person's action: never
+allow-listed for restricted ops keys.
 
 **Use case:** Unblock an agent from the CLI instead of the dashboard.
 

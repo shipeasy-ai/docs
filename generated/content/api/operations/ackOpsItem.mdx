@@ -31,8 +31,7 @@ _openapi:
 
           **AI ack.** Pass `agent` with your own agent type (`claude`, `cursor`,
 
-          `copilot`, `jules`; `gemini` is also accepted and is normalized to
-          `jules` on receipt) and, when you have one, the
+          `copilot`) and, when you have one, the
 
           run's `sessionId` so the dashboard can deep-link to the session. If
           the
@@ -99,6 +98,14 @@ _openapi:
           A human ack never replaces an open agent run.
 
 
+          **Brain.** The answer carries `brain`: the item's brain brief — up to
+
+          five decisions, pitfalls and conventions tied to it. Read them before
+          you
+
+          design (`ops brain brief --item <n>` returns more).
+
+
           **Use case:** Call this first when picking an item up, so the team
           sees
 
@@ -115,7 +122,7 @@ dashboard renders the open run as a live working indicator (which agent +
 time since the run started).
 
 **AI ack.** Pass `agent` with your own agent type (`claude`, `cursor`,
-`copilot`, `jules`; `gemini` is also accepted and is normalized to `jules` on receipt) and, when you have one, the
+`copilot`) and, when you have one, the
 run's `sessionId` so the dashboard can deep-link to the session. If the
 project has no connected trigger connector of that type the call fails
 with `AGENT_NOT_CONNECTED` — list the available agents with `ops agents
@@ -143,6 +150,10 @@ it; a previous ack returned it) or the same `sessionId`. A run a trigger
 fire claimed is adopted by the FIRST session to ack it. A run silent past
 the stuck-run threshold (6h), or `takeover: true`, is superseded instead.
 A human ack never replaces an open agent run.
+
+**Brain.** The answer carries `brain`: the item's brain brief — up to
+five decisions, pitfalls and conventions tied to it. Read them before you
+design (`ops brain brief --item <n>` returns more).
 
 **Use case:** Call this first when picking an item up, so the team sees
 who/what is working on it in real time.
