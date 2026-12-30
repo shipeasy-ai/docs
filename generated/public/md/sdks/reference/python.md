@@ -44,7 +44,7 @@ The package is one core plus six modules (flags, experiments, events, errors,
 i18n, bug reports). `import shipeasy` loads them all and `shipeasy.configure()`
 starts them all; import `shipeasy.core` plus the ones you use and list them in
 `configure(..., modules=[flags, errors])` to load nothing else. See
-[modules](modules.md).
+[modules](https://github.com/shipeasy-ai/sdk-python/blob/main/docs/pages/modules.md).
 
 ## What the bound `Client` does
 
@@ -73,11 +73,12 @@ After any of them, you read the same way: `shipeasy.Client(user)`.
 
 - [installation](https://docs.shipeasy.ai/sdks/reference/python/installation) — `pip install shipeasy`, frameworks, `configure()`
 - [configuration](https://docs.shipeasy.ai/sdks/reference/python/configuration) — `configure()`, keys, `attributes`, one-shot vs poll, options
-- [modules](modules.md) — load only what you use: `shipeasy.core` + `modules=[...]`
+- [modules](https://github.com/shipeasy-ai/sdk-python/blob/main/docs/pages/modules.md) — load only what you use: `shipeasy.core` + `modules=[...]`
 - [flags](https://docs.shipeasy.ai/sdks/reference/python/flags) — `get_flag`, `get_flag_detail`, defaults
 - [configs](https://docs.shipeasy.ai/sdks/reference/python/configs) — `get_config`, typed decode, defaults
 - [killswitches](https://docs.shipeasy.ai/sdks/reference/python/killswitches) — `get_killswitch`
 - [error-reporting](https://docs.shipeasy.ai/sdks/reference/python/error-reporting) — `see()` structured reporting
+- [bug and feature reports](https://docs.shipeasy.ai/sdks/reference/python/bug-reports) — file tickets from your app, `scope` for one customer
 - [testing](https://docs.shipeasy.ai/sdks/reference/python/testing) — `configure_for_testing`, `configure_for_offline`, overrides
 - [openfeature](https://docs.shipeasy.ai/sdks/reference/python/openfeature) — `ShipeasyProvider`
 - [advanced](https://docs.shipeasy.ai/sdks/reference/python/advanced) — anon-id middleware, private attrs, sticky bucketing, manual exposure, SSR

@@ -64,7 +64,8 @@ optional on the constructor — individual operations also accept an explicit
 
 > For intake alone, `Shipeasy::BugReports` (`require "shipeasy/bug_reports"`)
 > wraps these two operations behind the configured client key:
-> `Shipeasy::BugReports.create_bug(title: "…")`. See [modules](modules.md).
+> `Shipeasy::BugReports.create_bug(title: "…")`. See
+> [Bug and feature reports](https://docs.shipeasy.ai/sdks/reference/ruby/bug-reports).
 
 Two dedicated endpoints, so there is no discriminator to set and no fields from
 the other kind in the request. Both accept just a `title`.

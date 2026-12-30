@@ -9,7 +9,7 @@ Generated from the SDK's own `/docs/` — also served raw at [`https://shipeasy-
 
 A flag (a.k.a. a **gate**) evaluates to a `boolean` for a given user.
 
-> **Using modules?** Import from `@shipeasy/sdk/server/flags` / `@shipeasy/sdk/client/flags` and add `flagsModule` to `configure({ modules: [...] })` — see [Modules](./modules.md). The flags module also covers configs and killswitches.
+> **Using modules?** Import from `@shipeasy/sdk/server/flags` / `@shipeasy/sdk/client/flags` and add `flagsModule` to `configure({ modules: [...] })` — see [Modules](https://github.com/shipeasy-ai/sdk-ts/blob/main/docs/pages/modules.md). The flags module also covers configs and killswitches.
 
 ## Read a flag
 

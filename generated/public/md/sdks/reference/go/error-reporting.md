@@ -18,7 +18,7 @@ The Go SDK ships a structured error-reporting surface, `See()`, mirroring
 `See()` lives in the **errors** module. The all-in-one package includes it; with
 `core`, import `seerrors "github.com/shipeasy-ai/sdk-go/errors"`, add
 `seerrors.Module` to `Options.Modules`, and call `seerrors.See(...)` — an
-errors-only service fetches no flags or experiments. See [Modules](modules.md).
+errors-only service fetches no flags or experiments. See [Modules](https://github.com/shipeasy-ai/sdk-go/blob/main/docs/pages/modules.md).
 
 ## Reporting a handled error
 

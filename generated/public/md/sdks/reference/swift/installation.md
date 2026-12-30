@@ -72,7 +72,7 @@ configureClient(clientKey: "pk_live_…", modules: [FlagsModule(), ErrorsModule(
 
 Code and network calls for the modules you leave out never ship. The products
 are `ShipeasyFlags`, `ShipeasyExperiments`, `ShipeasyEvents`, `ShipeasyErrors`
-and `ShipeasyI18n` — see [modules](modules.md). The rest of this page uses the
+and `ShipeasyI18n` — see [modules](https://github.com/shipeasy-ai/sdk-swift/blob/main/docs/pages/modules.md). The rest of this page uses the
 `Shipeasy` barrel, which registers every module.
 
 ### SwiftPM — Xcode (Add Package)

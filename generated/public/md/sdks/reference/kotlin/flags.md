@@ -7,7 +7,7 @@ Source: https://docs.shipeasy.ai/sdks/reference/kotlin/flags
 > **Note**
 Generated from the SDK's own `/docs/` — also served raw at [`https://shipeasy-ai.github.io/sdk-kotlin/pages/flags.md`](https://shipeasy-ai.github.io/sdk-kotlin/pages/flags.md).
 
-> Needs `FlagsModule` (`ai.shipeasy.flags`) when you pass a `modules` list to `configure` — see [Modules](modules.md).
+> Needs `FlagsModule` (`ai.shipeasy.flags`) when you pass a `modules` list to `configure` — see [Modules](https://github.com/shipeasy-ai/sdk-kotlin/blob/main/docs/pages/modules.md).
 
 `getFlag(name)` returns a `Boolean` — whether the gate is **on** for the
 evaluated user.

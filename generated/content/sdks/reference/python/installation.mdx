@@ -54,7 +54,7 @@ configure(api_key=os.environ["SHIPEASY_SERVER_KEY"], modules=[flags, errors])
 Nothing from the other modules (or the packages they need) is imported, and the
 SDK fetches only what the listed modules use. A call into a module you did not
 configure warns once and returns its default — it never raises. See
-[modules](modules.md).
+[modules](https://github.com/shipeasy-ai/sdk-python/blob/main/docs/pages/modules.md).
 
 ### Optional extras
 
@@ -79,7 +79,7 @@ pip install "shipeasy[i18n]"
 
 Public bug / feature intake (`shipeasy.bug_reports`) runs on the Admin API
 client's dependencies — install them only if you file tickets. See
-[modules](modules.md#bug-and-feature-intake):
+[Bug and feature reports](/sdks/reference/python/bug-reports):
 
 ```bash
 pip install "shipeasy[bug-reports]"      # same packages as shipeasy[admin]

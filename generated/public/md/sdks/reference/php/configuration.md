@@ -39,7 +39,7 @@ configure(
 ```
 
 The SDK is modular: `modules` lists the modules to start (default: all). Only
-listed modules fetch and load code — see [Modules](modules.md).
+listed modules fetch and load code — see [Modules](https://github.com/shipeasy-ai/sdk-php/blob/main/docs/pages/modules.md).
 
 ## Arguments
 
@@ -63,7 +63,7 @@ listed modules fetch and load code — see [Modules](modules.md).
 | `stickyStore` | `null` | A `Shipeasy\StickyBucketStore` for durable experiment bucketing. See [Advanced](https://docs.shipeasy.ai/sdks/reference/php/advanced). |
 | `logLevel` | `'warn'` | The SDK's own diagnostic verbosity: `'silent'`, `'error'`, `'warn'`, `'info'`, `'debug'`. See below. |
 | `disableInternalErrorReporting` | `false` | Opt out of internal SDK-error self-reporting. See below. |
-| `modules` | `null` (all) | The modules to start: `FlagsModule::class`, `ExperimentsModule::class`, `EventsModule::class`, `ErrorsModule::class`, `I18nModule::class`, `BugReportsModule::class` (or `'flags'`, …). A call into an unlisted module warns once and returns its default. See [Modules](modules.md). |
+| `modules` | `null` (all) | The modules to start: `FlagsModule::class`, `ExperimentsModule::class`, `EventsModule::class`, `ErrorsModule::class`, `I18nModule::class`, `BugReportsModule::class` (or `'flags'`, …). A call into an unlisted module warns once and returns its default. See [Modules](https://github.com/shipeasy-ai/sdk-php/blob/main/docs/pages/modules.md). |
 | `profile` | `'en:prod'` | Default i18n profile for `t()`, the formatters and the tags. |
 | `projectId` | `null` | Project id for the devtools tag. |
 | `cdnBaseUrl` | `https://cdn.shipeasy.ai` | Origin of the loader scripts and the i18n strings. |

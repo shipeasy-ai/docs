@@ -42,7 +42,7 @@ flags.get_killswitch("payments")
 The gem is one core plus six modules (flags, experiments, events, errors, i18n,
 bug reports). `gem "shipeasy-sdk"` loads them all; require `shipeasy/core` plus
 the ones you use and list them in `c.modules` to load nothing else. See
-[modules](modules.md).
+[modules](https://github.com/shipeasy-ai/sdk-ruby/blob/main/docs/pages/modules.md).
 
 ## What the bound `Client` does
 
@@ -75,6 +75,7 @@ After any of them, you read the same way: `Shipeasy::Client.new(user)`.
 - [configs](https://docs.shipeasy.ai/sdks/reference/ruby/configs) — `get_config`
 - [killswitches](https://docs.shipeasy.ai/sdks/reference/ruby/killswitches) — `get_killswitch`, named switches
 - [error-reporting](https://docs.shipeasy.ai/sdks/reference/ruby/error-reporting) — `see()` structured reporting
+- [bug and feature reports](https://docs.shipeasy.ai/sdks/reference/ruby/bug-reports) — file tickets from your app, `scope` for one customer
 - [testing](https://docs.shipeasy.ai/sdks/reference/ruby/testing) — `configure_for_testing`, `configure_for_offline`, overrides
 - [openfeature](https://docs.shipeasy.ai/sdks/reference/ruby/openfeature) — `Shipeasy::OpenFeature::Provider`
 - [advanced](https://docs.shipeasy.ai/sdks/reference/ruby/advanced) — anon-id middleware, private attributes, sticky bucketing, manual exposure, SSR

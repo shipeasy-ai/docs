@@ -16,7 +16,7 @@ override helpers.
 Both take the same optional `modules` list as `configure()`. Omit it to start
 every module; pass it to test code that runs with fewer (seeding flags or
 configs needs `FlagsModule`, seeding experiments needs `ExperimentsModule`, and
-the override helpers throw without their module). See [Modules](modules.md).
+the override helpers throw without their module). See [Modules](https://github.com/shipeasy-ai/sdk-kotlin/blob/main/docs/pages/modules.md).
 
 ## `configureForTesting(...)` — seed values, zero network
 

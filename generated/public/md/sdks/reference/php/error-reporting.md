@@ -17,7 +17,7 @@ warning and returns a no-op chain. Assumes `Shipeasy\configure()` ran at startup
 — see [Installation](https://docs.shipeasy.ai/sdks/reference/php/installation).
 
 Module: `Shipeasy\Errors\ErrorsModule` (on by default). Without it, `see()` warns
-once and returns an inert chain — see [Modules](modules.md).
+once and returns an inert chain — see [Modules](https://github.com/shipeasy-ai/sdk-php/blob/main/docs/pages/modules.md).
 
 ## Report a caught throwable
 

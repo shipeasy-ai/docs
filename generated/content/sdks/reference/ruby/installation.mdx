@@ -55,7 +55,7 @@ end
 Nothing from the other modules (or the gems they need) is loaded, and the SDK
 fetches only what the listed modules use. A call into a module you did not
 configure warns once and returns its default — it never raises. See
-[modules](modules.md).
+[modules](https://github.com/shipeasy-ai/sdk-ruby/blob/main/docs/pages/modules.md).
 
 ### Optional: OpenFeature
 
@@ -125,7 +125,7 @@ are a no-op.
 | --- | --- | --- |
 | `api_key` | (required) | Server SDK key. Authenticates evaluation + ingestion. |
 | `attributes` | identity | Callable mapping your user object → the Shipeasy attribute hash. |
-| `modules` | all (`shipeasy-sdk`) / none (`shipeasy/core`) | The modules to start, e.g. `[Shipeasy::Flags, Shipeasy::Errors]`. See [modules](modules.md). |
+| `modules` | all (`shipeasy-sdk`) / none (`shipeasy/core`) | The modules to start, e.g. `[Shipeasy::Flags, Shipeasy::Errors]`. See [modules](https://github.com/shipeasy-ai/sdk-ruby/blob/main/docs/pages/modules.md). |
 | `init` | `true` | Fire the one-shot fetch fire-and-forget. |
 | `poll` | `false` | Start the background poll (refreshes the blob over time). |
 | `base_url` | `https://api.shipeasy.ai` | API base URL for the blobs. Override for local dev / staging. |

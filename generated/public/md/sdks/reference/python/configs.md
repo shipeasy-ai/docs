@@ -11,7 +11,7 @@ A config is a typed JSON value with targeting. After
 [`configure()`](https://docs.shipeasy.ai/sdks/reference/python/configuration), read it through the bound
 `shipeasy.Client(user)`.
 
-> **Module:** `shipeasy.flags` (configs ride the flags blob). See [modules](modules.md).
+> **Module:** `shipeasy.flags` (configs ride the flags blob). See [modules](https://github.com/shipeasy-ai/sdk-python/blob/main/docs/pages/modules.md).
 
 ```python
 # construct once per callsite (cheap; binds the user)

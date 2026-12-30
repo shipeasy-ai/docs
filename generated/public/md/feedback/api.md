@@ -97,10 +97,24 @@ that customer, it asks your team who should get it. Answer **Only for Acme Inc**
 a feature flag that is on for them and nobody else, then the agent builds the change behind it.
 
 - **One flag per customer.** Every change limited to the same `attr` and `value` shares one flag, in the `customers` folder. An existing flag is reused as it is, never edited.
+- **Any id field works.** `attr` can be `user_id`, `org_id`, `workspace_id` or another id your app sends. The flag is keyed on that field, so if you later roll it out by percentage, whole accounts switch together.
 - **Your app has to send the attribute.** A flag limited by `org_id` is only on for a user whose `org_id` you pass to the SDK.
 - **Nothing happens on its own.** The scope is what the caller sent, not a verified identity, so a person with write access to flags has to pick the answer.
 
 The same title from two scopes files two tickets.
+
+Your app reads that flag like any other. The key is on the ticket: `customers/org_id__acme` for the
+example above.
+
+```ts
+const client = new Client({ user_id: user.id, org_id: "acme" });
+client.getFlag("customers/org_id__acme"); // true for Acme Inc, false for everyone else
+```
+
+Setup, filing and reading the flag in your language:
+[TypeScript](https://docs.shipeasy.ai/sdks/reference/typescript/bug-reports) ·
+[Python](https://docs.shipeasy.ai/sdks/reference/python/bug-reports) · [Ruby](https://docs.shipeasy.ai/sdks/reference/ruby/bug-reports) ·
+[PHP](https://docs.shipeasy.ai/sdks/reference/php/bug-reports) · [Go](https://docs.shipeasy.ai/sdks/reference/go/bug-reports)
 
 ## In-page capture [#capture]
 

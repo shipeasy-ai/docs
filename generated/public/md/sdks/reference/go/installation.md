@@ -40,7 +40,7 @@ core.Configure(core.Options{
 ```
 
 Only listed modules fetch and answer; a call into one you did not list logs one
-warning and returns its not-ready default. See [Modules](modules.md).
+warning and returns its not-ready default. See [Modules](https://github.com/shipeasy-ai/sdk-go/blob/main/docs/pages/modules.md).
 
 ## Configure once, bind per request
 
@@ -79,7 +79,7 @@ Every field is optional except `APIKey`.
 | Field | Type | Default | Meaning |
 | --- | --- | --- | --- |
 | `APIKey` | `string` | — | Server key. Authenticates blob fetches and `/collect`. Keep it server-side. |
-| `Modules` | `[]Module` | every module (`shipeasy.Configure`); none, with a warning (`core.Configure`) | The modules to start — only these fetch, poll and answer. See [Modules](modules.md). |
+| `Modules` | `[]Module` | every module (`shipeasy.Configure`); none, with a warning (`core.Configure`) | The modules to start — only these fetch, poll and answer. See [Modules](https://github.com/shipeasy-ai/sdk-go/blob/main/docs/pages/modules.md). |
 | `Attributes` | `func(any) User` | identity | Transform from your user type to a `User`. Applied **once** in `NewClient(user)`. Omit it to pass a `User`/`map[string]any` straight through. |
 | `Poll` | `bool` | `false` | Background poll: an initial fetch plus periodic refresh for a long-running server. Default does a one-shot fetch (serverless-friendly). |
 | `NoInitialFetch` | `bool` | `false` | Suppress even the one-shot fetch (the `init=false` escape hatch). Ignored when `Poll` is true. |

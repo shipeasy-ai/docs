@@ -19,7 +19,7 @@ You then `await identify(...)` and assert against the ordinary reads. There is n
 With the `Shipeasy` barrel, `ShipeasyClient(clientKey:…)` builds every module.
 If your app links `ShipeasyCore` plus module products, pass the modules the code
 under test reads — `ShipeasyClient(clientKey: "pk_test", …, transport: stub,
-modules: [FlagsModule()])` — see [modules](modules.md).
+modules: [FlagsModule()])` — see [modules](https://github.com/shipeasy-ai/sdk-swift/blob/main/docs/pages/modules.md).
 
 ```swift
 import XCTest

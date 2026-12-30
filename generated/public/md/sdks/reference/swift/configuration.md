@@ -23,7 +23,7 @@ On first config it fire-and-forgets an anonymous `identify([:])`, so `getFlag`
 resolves for logged-out users without an explicit `identify`.
 
 With the modular products, pass the modules to run — only those fetch and
-answer (see [modules](modules.md)):
+answer (see [modules](https://github.com/shipeasy-ai/sdk-swift/blob/main/docs/pages/modules.md)):
 
 ```swift
 import ShipeasyCore
@@ -50,7 +50,7 @@ let client = configureClient(
 | `privateAttributes` | `[]`    | Attribute names usable for targeting but stripped from outbound `track()` / `see()` payloads. See [advanced](https://docs.shipeasy.ai/sdks/reference/swift/advanced#private-attributes). |
 | `session`           | shared `URLSession` | Optional `URLSession` for the HTTP calls. |
 | `transport`         | `URLSession`-backed | Optional low-level request transport. Injecting a stub is how tests run hermetically — see [testing](https://docs.shipeasy.ai/sdks/reference/swift/testing). |
-| `modules`           | every module (`Shipeasy` barrel, call without `modules:`) | The modules to run: `[FlagsModule(), ExperimentsModule(), EventsModule(), ErrorsModule(), I18nModule()]` or any subset. Required when you import `ShipeasyCore` instead of the barrel. See [modules](modules.md). |
+| `modules`           | every module (`Shipeasy` barrel, call without `modules:`) | The modules to run: `[FlagsModule(), ExperimentsModule(), EventsModule(), ErrorsModule(), I18nModule()]` or any subset. Required when you import `ShipeasyCore` instead of the barrel. See [modules](https://github.com/shipeasy-ai/sdk-swift/blob/main/docs/pages/modules.md). |
 | `cdnBaseURL`        | `https://cdn.shipeasy.ai` | Barrel call only (`I18nModule(cdnBaseURL:)`). Where i18n strings are fetched from (`GET /sdk/i18n/strings`). |
 | `i18nCacheTTL`      | `60` | Barrel call only (`I18nModule(cacheTTL:)`). Seconds a fetched i18n profile is reused before `t()` refreshes it in the background. |
 

@@ -62,11 +62,12 @@ everywhere you evaluate.
 | --- | --- |
 | [Installation](https://docs.shipeasy.ai/sdks/reference/typescript/installation) | install command, runtime versions, import lines |
 | [Configuration](https://docs.shipeasy.ai/sdks/reference/typescript/configuration) | `configure()`, `attributes`, env vars, SSR bootstrap |
-| [Modules](./modules.md) | import only the modules you use (`modules: [...]`) |
+| [Modules](https://github.com/shipeasy-ai/sdk-ts/blob/main/docs/pages/modules.md) | import only the modules you use (`modules: [...]`) |
 | [Flags](https://docs.shipeasy.ai/sdks/reference/typescript/flags) | `getFlag`, `getFlagDetail`, defaults |
 | [Configs](https://docs.shipeasy.ai/sdks/reference/typescript/configs) | `getConfig` typed values + defaults |
 | [Killswitches](https://docs.shipeasy.ai/sdks/reference/typescript/killswitches) | `getKillswitch` semantics |
 | [Error reporting](https://docs.shipeasy.ai/sdks/reference/typescript/error-reporting) | `see()` grammar |
+| [Bug and feature reports](https://docs.shipeasy.ai/sdks/reference/typescript/bug-reports) | file tickets from your app, `scope` for one customer |
 | [Testing](https://docs.shipeasy.ai/sdks/reference/typescript/testing) | `configureForTesting`/`configureForOffline`, `override*` |
 | [OpenFeature](https://docs.shipeasy.ai/sdks/reference/typescript/openfeature) | server + web providers |
 | [Advanced](https://docs.shipeasy.ai/sdks/reference/typescript/advanced) | manual exposure, private attrs, bucketBy, sticky |

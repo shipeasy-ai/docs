@@ -160,6 +160,7 @@ const PAGE_TITLES: Record<string, string> = {
   experiments: "Experiments",
   i18n: "Internationalization (i18n)",
   "error-reporting": "Error reporting",
+  "bug-reports": "Bug and feature reports",
   testing: "Testing",
   openfeature: "OpenFeature",
   advanced: "Advanced",
@@ -253,7 +254,14 @@ function rewriteLinks(md: string, slug: string): string {
       /\[([^\]]*)\]\((?:\.{1,2}\/)*(?:pages\/)?([a-z0-9-]+)\.md(#[^)\s]*)?\)/gi,
       (all, text: string, page: string, hash: string | undefined) => {
         if (HIDDEN_PAGES.has(page)) return text; // keep the words, drop the link
-        if (!PAGE_TITLES[page]) return all; // not a page we publish — leave as-is
+        if (!PAGE_TITLES[page]) {
+          // A manifest page this site doesn't publish (`modules`): send the reader to the
+          // SDK repo, since the relative link has nowhere to land here.
+          const repo = SDKS.find((s) => s.slug === slug)?.repo;
+          return repo
+            ? `[${text}](https://github.com/${GITHUB_ORG}/${repo}/blob/${GITHUB_REF}/docs/pages/${page}.md${hash ?? ""})`
+            : all;
+        }
         const href = page === "overview" ? base : `${base}/${page}`;
         return `[${text}](${href}${hash ?? ""})`;
       },

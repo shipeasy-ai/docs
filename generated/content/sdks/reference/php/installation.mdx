@@ -82,7 +82,7 @@ configure($_ENV['SHIPEASY_SERVER_KEY'], null, ['modules' => [
 ]]);
 ```
 
-See [Modules](modules.md).
+See [Modules](https://github.com/shipeasy-ai/sdk-php/blob/main/docs/pages/modules.md).
 
 After `configure()`, bind a user per request — no key, no per-call user argument:
 
@@ -114,7 +114,7 @@ $enabled = $client->getFlag('new_checkout');
 | `privateAttributes` | `[]` | Attribute names stripped from outbound event payloads (`privateAttributes`). See [Advanced](/sdks/reference/php/advanced). |
 | `stickyStore` | `null` | A `Shipeasy\StickyBucketStore` for durable experiment bucketing. See [Advanced](/sdks/reference/php/advanced). |
 | `logLevel` | `'warn'` | SDK diagnostic verbosity: `'silent'`, `'error'`, `'warn'`, `'info'`, `'debug'`. Runtime reads are fail-safe (never throw) and log at this level. See [Configuration](/sdks/reference/php/configuration). |
-| `modules` | `null` (all) | The modules to start — module classes (`\Shipeasy\Flags\FlagsModule::class`) or names (`'flags'`). Only listed modules fetch and answer. See [Modules](modules.md). |
+| `modules` | `null` (all) | The modules to start — module classes (`\Shipeasy\Flags\FlagsModule::class`) or names (`'flags'`). Only listed modules fetch and answer. See [Modules](https://github.com/shipeasy-ai/sdk-php/blob/main/docs/pages/modules.md). |
 
 The **public client key** (a separate value) is *not* passed to `configure()`.
 It is only used for the i18n loader `<script>` tag — see i18n.

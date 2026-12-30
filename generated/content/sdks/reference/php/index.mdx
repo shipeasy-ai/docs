@@ -67,7 +67,7 @@ all backed by the same configured SDK, so you never construct anything heavy:
 The SDK is **modular**: a core plus six modules (flags, experiments, events,
 errors, i18n, bug reports). Pass `'modules' => [...]` to `configure()` to load
 and fetch only what you use; leave it out and everything starts. See
-[Modules](modules.md).
+[Modules](https://github.com/shipeasy-ai/sdk-php/blob/main/docs/pages/modules.md).
 
 ## Pages
 
@@ -77,6 +77,7 @@ and fetch only what you use; leave it out and everything starts. See
 - [Configs](/sdks/reference/php/configs) — `getConfig`.
 - [Killswitches](/sdks/reference/php/killswitches) — `getKillswitch`.
 - [Error reporting](/sdks/reference/php/error-reporting) — `see()` / `controlFlowException()`.
+- [Bug and feature reports](/sdks/reference/php/bug-reports) — `createBug()` / `createFeatureRequest()`, `scope` for one customer.
 - [Testing](/sdks/reference/php/testing) — `configureForTesting()` / `configureForOffline()` + overrides.
 - [OpenFeature](/sdks/reference/php/openfeature) — `ShipeasyProvider`.
 - [Advanced](/sdks/reference/php/advanced) — manual exposure, private attributes, sticky bucketing, anonymous-id bucketing, snapshots.

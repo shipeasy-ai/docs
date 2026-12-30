@@ -66,7 +66,7 @@ configure(
 ```
 
 Without `modules`, `configure` starts every module, as below. See
-[Modules](modules.md).
+[Modules](https://github.com/shipeasy-ai/sdk-kotlin/blob/main/docs/pages/modules.md).
 
 ---
 
@@ -134,7 +134,7 @@ call. For a long-running server that should also **poll** for updates, pass
 | `privateAttributes` | `List`         | `[]`                          | Attrs usable for targeting but stripped from outbound `track()` / `see()` extras. |
 | `stickyStore`       | `StickyBucketStore?`   | `null`                        | Lock a unit to its first-assigned variant (see [Advanced](https://docs.shipeasy.ai/sdks/reference/kotlin/advanced)). |
 | `poll`              | `Boolean`              | `false`                       | `true` → fetch once **and** keep polling in the background; `false` → one-shot fetch only. |
-| `modules`           | `List` | every module                  | The modules to start (the overload that takes it). Only listed modules fetch, poll and answer. See [Modules](modules.md). |
+| `modules`           | `List` | every module                  | The modules to start (the overload that takes it). Only listed modules fetch, poll and answer. See [Modules](https://github.com/shipeasy-ai/sdk-kotlin/blob/main/docs/pages/modules.md). |
 
 > **Use the SERVER key.** It authenticates flag, experiment and SSR evaluation
 > and must never reach the browser. The public *client* key is only used by the

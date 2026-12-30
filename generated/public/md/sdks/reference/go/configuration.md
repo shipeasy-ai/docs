@@ -9,7 +9,7 @@ Generated from the SDK's own `/docs/` — also served raw at [`https://shipeasy-
 
 > Using only some features? Import `github.com/shipeasy-ai/sdk-go/core` plus the
 > module packages you need and list them in `Options.Modules` — see
-> [Modules](modules.md). Everything on this page works the same under `core`.
+> [Modules](https://github.com/shipeasy-ai/sdk-go/blob/main/docs/pages/modules.md). Everything on this page works the same under `core`.
 
 ## `Configure` — the front door
 

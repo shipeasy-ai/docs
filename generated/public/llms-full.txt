@@ -12419,11 +12419,12 @@ everywhere you evaluate.
 | --- | --- |
 | [Installation](https://docs.shipeasy.ai/sdks/reference/typescript/installation) | install command, runtime versions, import lines |
 | [Configuration](https://docs.shipeasy.ai/sdks/reference/typescript/configuration) | `configure()`, `attributes`, env vars, SSR bootstrap |
-| [Modules](./modules.md) | import only the modules you use (`modules: [...]`) |
+| [Modules](https://github.com/shipeasy-ai/sdk-ts/blob/main/docs/pages/modules.md) | import only the modules you use (`modules: [...]`) |
 | [Flags](https://docs.shipeasy.ai/sdks/reference/typescript/flags) | `getFlag`, `getFlagDetail`, defaults |
 | [Configs](https://docs.shipeasy.ai/sdks/reference/typescript/configs) | `getConfig` typed values + defaults |
 | [Killswitches](https://docs.shipeasy.ai/sdks/reference/typescript/killswitches) | `getKillswitch` semantics |
 | [Error reporting](https://docs.shipeasy.ai/sdks/reference/typescript/error-reporting) | `see()` grammar |
+| [Bug and feature reports](https://docs.shipeasy.ai/sdks/reference/typescript/bug-reports) | file tickets from your app, `scope` for one customer |
 | [Testing](https://docs.shipeasy.ai/sdks/reference/typescript/testing) | `configureForTesting`/`configureForOffline`, `override*` |
 | [OpenFeature](https://docs.shipeasy.ai/sdks/reference/typescript/openfeature) | server + web providers |
 | [Advanced](https://docs.shipeasy.ai/sdks/reference/typescript/advanced) | manual exposure, private attrs, bucketBy, sticky |
@@ -12725,7 +12726,7 @@ network call on the hot path.
 
 The SDK is one core package plus six modules (flags, experiments, events,
 errors, i18n, bugreports). The examples use the all-in-one package, which links
-and starts all of them; to link only what you use, see [Modules](modules.md).
+and starts all of them; to link only what you use, see [Modules](https://github.com/shipeasy-ai/sdk-go/blob/main/docs/pages/modules.md).
 
 ### Install
 
@@ -12792,6 +12793,7 @@ lives in the global config — failing loudly surfaces the misconfiguration).
 - [Configs](https://docs.shipeasy.ai/sdks/reference/go/configs) — `GetConfig`, `GetConfigOr`.
 - [Killswitches](https://docs.shipeasy.ai/sdks/reference/go/killswitches) — `GetKillswitch`, named switches.
 - [Error reporting](https://docs.shipeasy.ai/sdks/reference/go/error-reporting) — the `See()` surface.
+- [Bug and feature reports](https://docs.shipeasy.ai/sdks/reference/go/bug-reports) — `SubmitPublicBug`, `SubmitPublicFeature`, `Scope` for one customer.
 - [Testing](https://docs.shipeasy.ai/sdks/reference/go/testing) — `ConfigureForTesting`, `ConfigureForOffline`, the `Override*` helpers.
 - [OpenFeature](https://docs.shipeasy.ai/sdks/reference/go/openfeature) — `NewGlobalProvider()`.
 - [Advanced](https://docs.shipeasy.ai/sdks/reference/go/advanced) — manual exposure, private attributes, bucketBy, sticky bucketing, anon-id middleware.
@@ -12990,7 +12992,7 @@ The package is one core plus six modules (flags, experiments, events, errors,
 i18n, bug reports). `import shipeasy` loads them all and `shipeasy.configure()`
 starts them all; import `shipeasy.core` plus the ones you use and list them in
 `configure(..., modules=[flags, errors])` to load nothing else. See
-[modules](modules.md).
+[modules](https://github.com/shipeasy-ai/sdk-python/blob/main/docs/pages/modules.md).
 
 ### What the bound `Client` does
 
@@ -13019,11 +13021,12 @@ After any of them, you read the same way: `shipeasy.Client(user)`.
 
 - [installation](https://docs.shipeasy.ai/sdks/reference/python/installation) — `pip install shipeasy`, frameworks, `configure()`
 - [configuration](https://docs.shipeasy.ai/sdks/reference/python/configuration) — `configure()`, keys, `attributes`, one-shot vs poll, options
-- [modules](modules.md) — load only what you use: `shipeasy.core` + `modules=[...]`
+- [modules](https://github.com/shipeasy-ai/sdk-python/blob/main/docs/pages/modules.md) — load only what you use: `shipeasy.core` + `modules=[...]`
 - [flags](https://docs.shipeasy.ai/sdks/reference/python/flags) — `get_flag`, `get_flag_detail`, defaults
 - [configs](https://docs.shipeasy.ai/sdks/reference/python/configs) — `get_config`, typed decode, defaults
 - [killswitches](https://docs.shipeasy.ai/sdks/reference/python/killswitches) — `get_killswitch`
 - [error-reporting](https://docs.shipeasy.ai/sdks/reference/python/error-reporting) — `see()` structured reporting
+- [bug and feature reports](https://docs.shipeasy.ai/sdks/reference/python/bug-reports) — file tickets from your app, `scope` for one customer
 - [testing](https://docs.shipeasy.ai/sdks/reference/python/testing) — `configure_for_testing`, `configure_for_offline`, overrides
 - [openfeature](https://docs.shipeasy.ai/sdks/reference/python/openfeature) — `ShipeasyProvider`
 - [advanced](https://docs.shipeasy.ai/sdks/reference/python/advanced) — anon-id middleware, private attrs, sticky bucketing, manual exposure, SSR
@@ -13235,7 +13238,7 @@ flags.get_killswitch("payments")
 The gem is one core plus six modules (flags, experiments, events, errors, i18n,
 bug reports). `gem "shipeasy-sdk"` loads them all; require `shipeasy/core` plus
 the ones you use and list them in `c.modules` to load nothing else. See
-[modules](modules.md).
+[modules](https://github.com/shipeasy-ai/sdk-ruby/blob/main/docs/pages/modules.md).
 
 ### What the bound `Client` does
 
@@ -13268,6 +13271,7 @@ After any of them, you read the same way: `Shipeasy::Client.new(user)`.
 - [configs](https://docs.shipeasy.ai/sdks/reference/ruby/configs) — `get_config`
 - [killswitches](https://docs.shipeasy.ai/sdks/reference/ruby/killswitches) — `get_killswitch`, named switches
 - [error-reporting](https://docs.shipeasy.ai/sdks/reference/ruby/error-reporting) — `see()` structured reporting
+- [bug and feature reports](https://docs.shipeasy.ai/sdks/reference/ruby/bug-reports) — file tickets from your app, `scope` for one customer
 - [testing](https://docs.shipeasy.ai/sdks/reference/ruby/testing) — `configure_for_testing`, `configure_for_offline`, overrides
 - [openfeature](https://docs.shipeasy.ai/sdks/reference/ruby/openfeature) — `Shipeasy::OpenFeature::Provider`
 - [advanced](https://docs.shipeasy.ai/sdks/reference/ruby/advanced) — anon-id middleware, private attributes, sticky bucketing, manual exposure, SSR
@@ -13465,12 +13469,12 @@ Constructing a `Client` before `configure()` has run throws
 
 The SDK is modular: pass `.modules(FlagsModule.INSTANCE, ErrorsModule.INSTANCE)`
 to the configure options to start only what you use — no other module fetches
-or is even loaded. With no list every module starts. See [Modules](modules.md).
+or is even loaded. With no list every module starts. See [Modules](https://github.com/shipeasy-ai/sdk-java/blob/main/docs/pages/modules.md).
 
 ### Pages
 
 - [Installation](https://docs.shipeasy.ai/sdks/reference/java/installation) — Maven/Gradle coordinates, per-framework wiring, and the canonical `configure()` setup with its options table.
-- [Modules](modules.md) — start only the feature modules you use (`.modules(FlagsModule.INSTANCE, ...)`); the rest never load.
+- [Modules](https://github.com/shipeasy-ai/sdk-java/blob/main/docs/pages/modules.md) — start only the feature modules you use (`.modules(FlagsModule.INSTANCE, ...)`); the rest never load.
 - [Configuration](https://docs.shipeasy.ai/sdks/reference/java/configuration) — `configure()`, the `attributes` transform, one-shot vs background poll, env vars.
 - [Flags](https://docs.shipeasy.ai/sdks/reference/java/flags) — `getFlag`, defaults, `getFlagDetail`.
 - [Configs](https://docs.shipeasy.ai/sdks/reference/java/configs) — `getConfig`, typed values, defaults.
@@ -13643,7 +13647,7 @@ The SDK is a small core plus five modules — flags, experiments, events, errors
 and i18n — each in its own package (`ai.shipeasy.flags`, …). Pass the ones you
 use to `configure(apiKey, modules = listOf(FlagsModule, ErrorsModule))` and the
 others are never loaded, fetched or polled. Without `modules` every module
-starts. See [Modules](modules.md).
+starts. See [Modules](https://github.com/shipeasy-ai/sdk-kotlin/blob/main/docs/pages/modules.md).
 
 ### Shipping in an Android app? Use `ShipeasyClient`
 
@@ -13660,7 +13664,7 @@ users bucket identically across launches. It ships in the companion artifact
 
 - [Installation](https://docs.shipeasy.ai/sdks/reference/kotlin/installation) — Gradle/Maven dependency, runtime, imports, and the canonical `configure()` reference.
 - [Configuration](https://docs.shipeasy.ai/sdks/reference/kotlin/configuration) — `configure()` in full, the `attributes` transform, init/poll.
-- [Modules](modules.md) — the core + five modules, and the `modules` list that picks them.
+- [Modules](https://github.com/shipeasy-ai/sdk-kotlin/blob/main/docs/pages/modules.md) — the core + five modules, and the `modules` list that picks them.
 - [Flags](https://docs.shipeasy.ai/sdks/reference/kotlin/flags) — `getFlag` / `getFlagDetail`.
 - [Configs](https://docs.shipeasy.ai/sdks/reference/kotlin/configs) — `getConfig`.
 - [Killswitches](https://docs.shipeasy.ai/sdks/reference/kotlin/killswitches) — `getKillswitch`.
@@ -13847,7 +13851,7 @@ all backed by the same configured SDK, so you never construct anything heavy:
 The SDK is **modular**: a core plus six modules (flags, experiments, events,
 errors, i18n, bug reports). Pass `'modules' => [...]` to `configure()` to load
 and fetch only what you use; leave it out and everything starts. See
-[Modules](modules.md).
+[Modules](https://github.com/shipeasy-ai/sdk-php/blob/main/docs/pages/modules.md).
 
 ### Pages
 
@@ -13857,6 +13861,7 @@ and fetch only what you use; leave it out and everything starts. See
 - [Configs](https://docs.shipeasy.ai/sdks/reference/php/configs) — `getConfig`.
 - [Killswitches](https://docs.shipeasy.ai/sdks/reference/php/killswitches) — `getKillswitch`.
 - [Error reporting](https://docs.shipeasy.ai/sdks/reference/php/error-reporting) — `see()` / `controlFlowException()`.
+- [Bug and feature reports](https://docs.shipeasy.ai/sdks/reference/php/bug-reports) — `createBug()` / `createFeatureRequest()`, `scope` for one customer.
 - [Testing](https://docs.shipeasy.ai/sdks/reference/php/testing) — `configureForTesting()` / `configureForOffline()` + overrides.
 - [OpenFeature](https://docs.shipeasy.ai/sdks/reference/php/openfeature) — `ShipeasyProvider`.
 - [Advanced](https://docs.shipeasy.ai/sdks/reference/php/advanced) — manual exposure, private attributes, sticky bucketing, anonymous-id bucketing, snapshots.
@@ -14029,13 +14034,13 @@ Each feature is its own module — `ShipeasyFlags`, `ShipeasyExperiments`,
 `ShipeasyEvents`, `ShipeasyErrors`, `ShipeasyI18n` — on top of `ShipeasyCore`.
 Link only the ones you use and list them in
 `configureClient(clientKey:modules:)`; the `Shipeasy` product is the full
-barrel. See [modules](modules.md).
+barrel. See [modules](https://github.com/shipeasy-ai/sdk-swift/blob/main/docs/pages/modules.md).
 
 ### Pages
 
 - [installation](https://docs.shipeasy.ai/sdks/reference/swift/installation) — SwiftPM dependency, platforms, where to call `configureClient`, and custom anon-id stores.
 - [configuration](https://docs.shipeasy.ai/sdks/reference/swift/configuration) — `configureClient(...)`, every option, the persisted anon-id, `shipeasyClient()`.
-- [modules](modules.md) — link only what you use: `ShipeasyCore` + module products, `configureClient(modules:)`.
+- [modules](https://github.com/shipeasy-ai/sdk-swift/blob/main/docs/pages/modules.md) — link only what you use: `ShipeasyCore` + module products, `configureClient(modules:)`.
 - [flags](https://docs.shipeasy.ai/sdks/reference/swift/flags) — `getFlag`, defaults.
 - [configs](https://docs.shipeasy.ai/sdks/reference/swift/configs) — `getConfig`, defaults, typed reads.
 - [killswitches](https://docs.shipeasy.ai/sdks/reference/swift/killswitches) — `getKillswitch` + named override switches.
@@ -21716,10 +21721,24 @@ that customer, it asks your team who should get it. Answer **Only for Acme Inc**
 a feature flag that is on for them and nobody else, then the agent builds the change behind it.
 
 - **One flag per customer.** Every change limited to the same `attr` and `value` shares one flag, in the `customers` folder. An existing flag is reused as it is, never edited.
+- **Any id field works.** `attr` can be `user_id`, `org_id`, `workspace_id` or another id your app sends. The flag is keyed on that field, so if you later roll it out by percentage, whole accounts switch together.
 - **Your app has to send the attribute.** A flag limited by `org_id` is only on for a user whose `org_id` you pass to the SDK.
 - **Nothing happens on its own.** The scope is what the caller sent, not a verified identity, so a person with write access to flags has to pick the answer.
 
 The same title from two scopes files two tickets.
+
+Your app reads that flag like any other. The key is on the ticket: `customers/org_id__acme` for the
+example above.
+
+```ts
+const client = new Client({ user_id: user.id, org_id: "acme" });
+client.getFlag("customers/org_id__acme"); // true for Acme Inc, false for everyone else
+```
+
+Setup, filing and reading the flag in your language:
+[TypeScript](https://docs.shipeasy.ai/sdks/reference/typescript/bug-reports) ·
+[Python](https://docs.shipeasy.ai/sdks/reference/python/bug-reports) · [Ruby](https://docs.shipeasy.ai/sdks/reference/ruby/bug-reports) ·
+[PHP](https://docs.shipeasy.ai/sdks/reference/php/bug-reports) · [Go](https://docs.shipeasy.ai/sdks/reference/go/bug-reports)
 
 ### In-page capture [#capture]
 

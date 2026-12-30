@@ -11,7 +11,7 @@ A **flag** (gate) is a boolean that resolves per user against rollout +
 targeting rules defined in the Shipeasy dashboard.
 
 Module: `Shipeasy\Flags\FlagsModule` (on by default; also covers configs and kill
-switches) — see [Modules](modules.md).
+switches) — see [Modules](https://github.com/shipeasy-ai/sdk-php/blob/main/docs/pages/modules.md).
 
 ## Read a flag
 

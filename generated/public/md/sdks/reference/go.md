@@ -15,7 +15,7 @@ network call on the hot path.
 
 The SDK is one core package plus six modules (flags, experiments, events,
 errors, i18n, bugreports). The examples use the all-in-one package, which links
-and starts all of them; to link only what you use, see [Modules](modules.md).
+and starts all of them; to link only what you use, see [Modules](https://github.com/shipeasy-ai/sdk-go/blob/main/docs/pages/modules.md).
 
 ## Quickstart
 
@@ -74,6 +74,7 @@ lives in the global config — failing loudly surfaces the misconfiguration).
 - [Configs](https://docs.shipeasy.ai/sdks/reference/go/configs) — `GetConfig`, `GetConfigOr`.
 - [Killswitches](https://docs.shipeasy.ai/sdks/reference/go/killswitches) — `GetKillswitch`, named switches.
 - [Error reporting](https://docs.shipeasy.ai/sdks/reference/go/error-reporting) — the `See()` surface.
+- [Bug and feature reports](https://docs.shipeasy.ai/sdks/reference/go/bug-reports) — `SubmitPublicBug`, `SubmitPublicFeature`, `Scope` for one customer.
 - [Testing](https://docs.shipeasy.ai/sdks/reference/go/testing) — `ConfigureForTesting`, `ConfigureForOffline`, the `Override*` helpers.
 - [OpenFeature](https://docs.shipeasy.ai/sdks/reference/go/openfeature) — `NewGlobalProvider()`.
 - [Advanced](https://docs.shipeasy.ai/sdks/reference/go/advanced) — manual exposure, private attributes, bucketBy, sticky bucketing, anon-id middleware.

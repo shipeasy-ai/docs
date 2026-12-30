@@ -35,7 +35,7 @@ the first `Client(user).get_flag(...)` resolves against real rules.
 ## Modular configure
 
 `shipeasy.configure()` starts every module. To load and start only some, use the
-modular entry and list them — see [modules](modules.md):
+modular entry and list them — see [modules](https://github.com/shipeasy-ai/sdk-python/blob/main/docs/pages/modules.md):
 
 ```python
 from shipeasy.core import configure
@@ -67,7 +67,7 @@ Any of these pass straight through `configure(...)` as keyword arguments:
 | keyword | type | default | what it does |
 | --- | --- | --- | --- |
 | `attributes` | `Callable` | identity | YOUR user object → the Shipeasy attribute map. |
-| `modules` | `list` | all (`shipeasy.configure`) / none (`shipeasy.core.configure`) | The modules to start, e.g. `[flags, errors]` (module entries or names). Only listed modules fetch, poll and answer. See [modules](modules.md). |
+| `modules` | `list` | all (`shipeasy.configure`) / none (`shipeasy.core.configure`) | The modules to start, e.g. `[flags, errors]` (module entries or names). Only listed modules fetch, poll and answer. See [modules](https://github.com/shipeasy-ai/sdk-python/blob/main/docs/pages/modules.md). |
 | `init` | `bool` | `True` | Fire the one-shot fetch fire-and-forget. |
 | `poll` | `bool` | `False` | Start the background poll (refreshes the blob over time). |
 | `base_url` | `str` | `https://api.shipeasy.ai` | API base URL for the blobs. Override for a self-hosted edge or in tests. |

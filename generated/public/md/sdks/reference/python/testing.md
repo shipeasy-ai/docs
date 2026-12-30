@@ -167,7 +167,7 @@ list as `configure`. Omitted, they start every module whose entry you imported
 started — `flags=` without `shipeasy.flags`, `experiments=` without
 `shipeasy.experiments` — raises `RuntimeError`, as do `override_flag` /
 `override_config` / `override_experiment`: a silently ignored override hides a
-broken test. See [modules](modules.md).
+broken test. See [modules](https://github.com/shipeasy-ai/sdk-python/blob/main/docs/pages/modules.md).
 
 ```python
 from shipeasy.core import configure_for_testing, Client

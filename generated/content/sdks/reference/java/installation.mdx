@@ -50,7 +50,7 @@ Shipeasy.configure(Shipeasy.options(System.getenv("SHIPEASY_SERVER_KEY"))
 ```
 
 Leave `.modules(...)` out and every module starts, as before. See
-[Modules](modules.md).
+[Modules](https://github.com/shipeasy-ai/sdk-java/blob/main/docs/pages/modules.md).
 
 ## Optional, `provided`-scope dependencies
 
@@ -149,7 +149,7 @@ the result to `Shipeasy.configure(...)`:
 | `.privateAttributes(List)` | empty | Attribute keys usable for targeting but stripped from outbound events. See [Advanced](/sdks/reference/java/advanced). |
 | `.stickyStore(StickyBucketStore)` | none | Pluggable sticky-bucketing store. See [Advanced](/sdks/reference/java/advanced). |
 | `.attributes(Function)` | identity | Map your user object to the attribute map. |
-| `.modules(ShipeasyModule...)` | every module | The feature modules to start. See [Modules](modules.md). |
+| `.modules(ShipeasyModule...)` | every module | The feature modules to start. See [Modules](https://github.com/shipeasy-ai/sdk-java/blob/main/docs/pages/modules.md). |
 
 ```java
 Shipeasy.configure(Shipeasy.options(System.getenv("SHIPEASY_SERVER_KEY"))

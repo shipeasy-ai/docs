@@ -59,7 +59,7 @@ returns not-enrolled regardless of the seed.
 `configure()`; the default is every module. Seeding or overriding a flag,
 config or experiment whose module is not listed throws
 `IllegalStateException`, so a misconfigured test fails loudly instead of
-reading the not-ready default. See [Modules](modules.md).
+reading the not-ready default. See [Modules](https://github.com/shipeasy-ai/sdk-java/blob/main/docs/pages/modules.md).
 
 ```java
 Shipeasy.configureForTesting(Shipeasy.testOptions()

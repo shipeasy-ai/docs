@@ -49,7 +49,7 @@ _ = a.Get("primary_label", "Sign up") // variant ?? universe default ?? fallback
 | `Configs` | `map[string]any` | forced `GetConfig` results |
 | `Experiments` | `map[string]ExperimentOverride` | forced enrolment for an experiment that exists in a universe (see below) |
 | `Attributes` | `func(any) User` | same transform as `Configure` (default identity) |
-| `Modules` | `[]Module` | the modules to start; `shipeasy.ConfigureForTesting` defaults it to every module (see [Modules](modules.md)) |
+| `Modules` | `[]Module` | the modules to start; `shipeasy.ConfigureForTesting` defaults it to every module (see [Modules](https://github.com/shipeasy-ai/sdk-go/blob/main/docs/pages/modules.md)) |
 
 Under `core.ConfigureForTesting`, list the modules your code under test uses.
 Seeding `Flags` / `Configs` without `flags.Module`, or `Experiments` without
