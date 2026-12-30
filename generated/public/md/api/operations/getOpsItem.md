@@ -17,6 +17,8 @@ An item linked to others (blocked by / blocking / duplicate of) carries its `gro
 
 Read it before you investigate. A bug that only some users hit is often caused by one of those. It is a snapshot from filing time, so check the entity's current state too.
 
+A public report filed for one user or account carries `scope`. While `scope.flag` is `null`, nobody has decided whether the change is for them alone: if it reads as specific to them, ask with the `limit_to_scope` action before you build. Once `scope.flag` is set, build the whole change behind that flag's `key`.
+
 **Use cases**
 
 - **Inspect one item** before updating its status or linking a PR.

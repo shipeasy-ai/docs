@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@shipeasy/openapi':
-        specifier: ^3.13.0
-        version: 3.13.0
+        specifier: ^3.14.0
+        version: 3.14.0
       '@types/hast':
         specifier: ^3.0.4
         version: 3.0.5
@@ -1268,8 +1268,8 @@ packages:
   '@shikijs/vscode-textmate@10.0.2':
     resolution: {integrity: sha512-83yeghZ2xxin3Nj8z1NMd/NCuca+gsYXswywDy5bHvwlWL8tpTQmzGeUuHd9FC3E/SBEMvzJRwWEOz5gGes9Qg==}
 
-  '@shipeasy/openapi@3.13.0':
-    resolution: {integrity: sha512-iocriu81ZStKoC63L+x+8tg0S9Q298AY1e6T449JHujTU7GHkL8sCEm1DkzYsb4J4uyYpMVCnCsrKcfCYlJDQQ==}
+  '@shipeasy/openapi@3.14.0':
+    resolution: {integrity: sha512-7gmnnxTIYmaxVrmqkSx5LAwrwivAI5ZgqgYjOsQOhi623ey2/Edg47AlWf0zIc/uS81ft9emnrf4lvnvxz6ssA==}
     engines: {node: '>=20'}
 
   '@sindresorhus/is@7.2.0':
@@ -4915,7 +4915,7 @@ snapshots:
 
   '@shikijs/vscode-textmate@10.0.2': {}
 
-  '@shipeasy/openapi@3.13.0':
+  '@shipeasy/openapi@3.14.0':
     dependencies:
       zod: 4.6.7
 

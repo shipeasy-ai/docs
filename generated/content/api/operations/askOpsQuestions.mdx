@@ -52,6 +52,23 @@ _openapi:
           (2+ of them, no options of your own). Items only, not trails.
 
 
+          **For one customer only.** An item with a `scope` was filed for one
+          user
+
+          or account. When what it asks for reads as specific to them, offer
+
+          `limit_to_scope` next to your own "for everyone" option before you
+          build.
+
+          Picking it creates (or reuses) that scope's feature flag, limits it to
+          the
+
+          scope and ties it to the item. The answer then comes back to you like
+          any
+
+          other: read `scope.flag` and build the whole change behind it.
+
+
           **Delivery.** `resume` re-fires your trigger-connector run on the item
 
           once every question it asked is answered, continuing the same run
@@ -105,6 +122,13 @@ platform's labels, and picking one settles the item without re-firing
 you: no run is spent on "close it" or "send it to QA". Offer them when an
 answer would end your work on the item; a question may be all actions
 (2+ of them, no options of your own). Items only, not trails.
+
+**For one customer only.** An item with a `scope` was filed for one user
+or account. When what it asks for reads as specific to them, offer
+`limit_to_scope` next to your own "for everyone" option before you build.
+Picking it creates (or reuses) that scope's feature flag, limits it to the
+scope and ties it to the item. The answer then comes back to you like any
+other: read `scope.flag` and build the whole change behind it.
 
 **Delivery.** `resume` re-fires your trigger-connector run on the item
 once every question it asked is answered, continuing the same run record
