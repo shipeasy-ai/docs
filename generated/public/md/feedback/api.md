@@ -71,6 +71,37 @@ curl https://api.shipeasy.ai/ops/bug \
   -d '{ "title": "Checkout button overlaps the footer on iOS Safari" }'
 ```
 
+### File it for one customer [#scope]
+
+When a report comes from one of your own users or accounts and may only make sense for them, say who
+it is for with `scope`. It works on both endpoints:
+
+```bash
+curl https://api.shipeasy.ai/ops/feature-request \
+  -H "X-SDK-Key: sdk_client_..." \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "PO number on invoices",
+    "scope": { "attr": "org_id", "value": "acme", "label": "Acme Inc" }
+  }'
+```
+
+| Field   | Meaning                                                                                               |
+| ------- | ----------------------------------------------------------------------------------------------------- |
+| `value` | Required. The id of the user or account, as a string                                                  |
+| `attr`  | The user attribute your app passes to the SDK that holds that id. Defaults to `user_id`, one end user |
+| `label` | The name to show on the ticket. Defaults to `value`                                                   |
+
+The ticket shows who it was filed for. When an agent picks it up and the request reads as specific to
+that customer, it asks your team who should get it. Answer **Only for Acme Inc** and Shipeasy creates
+a feature flag that is on for them and nobody else, then the agent builds the change behind it.
+
+- **One flag per customer.** Every change limited to the same `attr` and `value` shares one flag, in the `customers` folder. An existing flag is reused as it is, never edited.
+- **Your app has to send the attribute.** A flag limited by `org_id` is only on for a user whose `org_id` you pass to the SDK.
+- **Nothing happens on its own.** The scope is what the caller sent, not a verified identity, so a person with write access to flags has to pick the answer.
+
+The same title from two scopes files two tickets.
+
 ## In-page capture [#capture]
 
 The devtools overlay (`@shipeasy/devtools`) files bugs and feature requests with a short-lived
